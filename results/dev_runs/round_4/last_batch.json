@@ -1,0 +1,14 @@
+{
+ "plan": "expand20_c30",
+ "wall_clock_s": 433.0,
+ "live_calls": 87,
+ "failed": {},
+ "stopped": null,
+ "prompt_hashes": {
+  "analyst": "638e069e3866ff2fd4c711a77c690cd9f8e877b543b880390453791c75f32e75",
+  "counterfactual": "21aee9618163e5714025795c26deeb913c63baf496c3fb07ca6e3bba17d6ff8e",
+  "requester": "9264eb20b78506e804db837030d0762931f804fa8587482adf5ff3b055256c22",
+  "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c",
+  "baseline_conf": "62eff608a02ec55eacc3ca8dbf9d47d3481e08fd8c667bed292013183f3d2f52"
+ }
+}

@@ -1,0 +1,13 @@
+# Plain meanings (spec Appendix A). Used for tooltips and the sidebar glossary.
+flow: "One summary row for one conversation between two computers (who, to whom, when, how long, how much). It does not contain the content. Like one line in a phone-call log."
+port: "The numbered door on a computer that a service listens on (22 remote login, 21 file transfer, 80/443 websites, 53 name lookup)."
+brute force: "Trying many password guesses against a login. FTP-Patator and SSH-Patator are tools that do this to FTP and SSH."
+NAT: "Address translation at a firewall; many attacks appear to come from one internal address."
+scenario: "One case file: a window of events plus context, with the true answer sealed away."
+twin pair: "Two cases with identical events but different paperwork, so only the context decides the truth."
+corruption: "Deliberate damage to the logs: drop (missing), blur (vague), conflict (two sources disagree)."
+abstain: "Choose not to decide yet, and say which extra record is needed."
+counterfactual: "A what-if version of the case with one factor changed (for example, a different approval), to see whether the verdict flips."
+minimal evidence: "The smallest set of events the verdict really depends on."
+F1: "A score from 0 to 1 combining precision and recall; 1 is perfect."
+cache hit: "The AI reply was reused from an earlier identical call, so it was instant and free."

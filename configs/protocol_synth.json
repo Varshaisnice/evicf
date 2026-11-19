@@ -1,0 +1,118 @@
+{
+  "parameters": {
+    "seed": 42,
+    "pairs_per_cell": 5,
+    "templates": 5,
+    "factors_per_template": 4,
+    "dev_fraction": 0.3,
+    "split_unit": "pair (both twins always in the same split)",
+    "split_stratified_by": "template, balanced across factors (+-1 pair)",
+    "week1_pairs": 30,
+    "week1_rule": "30 TEST pairs (60 scenarios) drawn by seed, stratified by template (6 each) and, inside a template, spread over its 4 factors (+-1); pairs kept intact. The full 140-scenario test split is kept for later runs.",
+    "real_windows_excluded": "every window already used in the real headline/ambiguous sets (data/processed/manifest.csv)",
+    "span_rule_minutes": 60
+  },
+  "outcome": {
+    "pool_sizes": {
+      "authorized_scan": 19842,
+      "scheduled_backup": 1680,
+      "approved_load_test": 31437,
+      "authorized_integration": 31,
+      "config_polling_jump_host": 711
+    },
+    "counts": {
+      "pairs": 100,
+      "scenarios": 200,
+      "by_split": {
+        "test": 140,
+        "dev": 60
+      },
+      "by_template_split": {
+        "approved_load_test/dev": 12,
+        "approved_load_test/test": 28,
+        "authorized_integration/dev": 12,
+        "authorized_integration/test": 28,
+        "authorized_scan/dev": 12,
+        "authorized_scan/test": 28,
+        "config_polling_jump_host/dev": 12,
+        "config_polling_jump_host/test": 28,
+        "scheduled_backup/dev": 12,
+        "scheduled_backup/test": 28
+      }
+    },
+    "week1_subset": {
+      "pairs": 30,
+      "scenarios": 60,
+      "by_template": {
+        "approved_load_test": 6,
+        "authorized_integration": 6,
+        "authorized_scan": 6,
+        "config_polling_jump_host": 6,
+        "scheduled_backup": 6
+      },
+      "by_factor": {
+        "authorization_missing": 7,
+        "authorization_other_host": 9,
+        "authorization_scope": 4,
+        "authorization_window": 5,
+        "role_mismatch": 5
+      },
+      "by_template_factor": {
+        "approved_load_test/authorization_missing": 1,
+        "approved_load_test/authorization_other_host": 2,
+        "approved_load_test/authorization_scope": 2,
+        "approved_load_test/authorization_window": 1,
+        "authorized_integration/authorization_missing": 2,
+        "authorized_integration/authorization_other_host": 1,
+        "authorized_integration/authorization_scope": 1,
+        "authorized_integration/role_mismatch": 2,
+        "authorized_scan/authorization_missing": 1,
+        "authorized_scan/authorization_other_host": 2,
+        "authorized_scan/authorization_scope": 1,
+        "authorized_scan/authorization_window": 2,
+        "config_polling_jump_host/authorization_missing": 1,
+        "config_polling_jump_host/authorization_other_host": 2,
+        "config_polling_jump_host/authorization_window": 1,
+        "config_polling_jump_host/role_mismatch": 2,
+        "scheduled_backup/authorization_missing": 2,
+        "scheduled_backup/authorization_other_host": 2,
+        "scheduled_backup/authorization_window": 1,
+        "scheduled_backup/role_mismatch": 1
+      },
+      "twin_ids": [
+        "pair-001",
+        "pair-002",
+        "pair-007",
+        "pair-009",
+        "pair-020",
+        "pair-023",
+        "pair-025",
+        "pair-028",
+        "pair-032",
+        "pair-035",
+        "pair-041",
+        "pair-043",
+        "pair-044",
+        "pair-049",
+        "pair-050",
+        "pair-054",
+        "pair-056",
+        "pair-064",
+        "pair-065",
+        "pair-067",
+        "pair-073",
+        "pair-076",
+        "pair-078",
+        "pair-083",
+        "pair-087",
+        "pair-089",
+        "pair-091",
+        "pair-095",
+        "pair-096",
+        "pair-098"
+      ]
+    },
+    "manifest_sha256": "2a097c7bf0a1b0aa50628f234693a5e2b6a1da6d776935530066183d5c44d6ab",
+    "scenarios_sha256": "5bd7ec8663153757efd53f1f3be671c1a91b6de00c9bb62201c3e7ae5a220eaf"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn-0475",
+  "system": "baseline_conf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "baseline_conf": "62eff608a02ec55eacc3ca8dbf9d47d3481e08fd8c667bed292013183f3d2f52"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "scn-0475-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47312,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 10817773,
+        "fwd_pkts": 21,
+        "bwd_pkts": 32,
+        "fwd_bytes": 2024,
+        "bwd_bytes": 2745,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0475-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47314,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 10807915,
+        "fwd_pkts": 21,
+        "bwd_pkts": 32,
+        "fwd_bytes": 2008,
+        "bwd_bytes": 2745,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0475-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47290,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 89,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0475-e03",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47288,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 79,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0475-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47292,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 80,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0475-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47294,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 76,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0475-e06",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47304,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 11398811,
+        "fwd_pkts": 22,
+        "bwd_pkts": 32,
+        "fwd_bytes": 2008,
+        "bwd_bytes": 2745,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0475-e07",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 47306,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 11372774,
+        "fwd_pkts": 21,
+        "bwd_pkts": 32,
+        "fwd_bytes": 2024,
+        "bwd_bytes": 2745,
+        "notes": []
+      }
+    ],
+    "context": {
+      "source_dataset": "CIC-IDS2017"
+    }
+  },
+  "final": {
+    "verdict": "BENIGN",
+    "rationale": "The network flows show standard SSH connections between host-A and host-B without indicators of malicious brute-forcing or exploitation.",
+    "minimal_evidence_event_ids": [
+      "scn-0475-e00"
+    ],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "BENIGN",
+    "gate_reasons": [],
+    "confidence": 0.8,
+    "claims_made": 1
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "scn-0475",
+      "system": "baseline_conf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "baseline_conf": "62eff608a02ec55eacc3ca8dbf9d47d3481e08fd8c667bed292013183f3d2f52"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_conf"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_conf",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nThe context contains only: source_dataset. A key such as source_dataset only names where the data came from; it is not evidence.\nThis case has NO authorisation records of any kind (no device roles, approved changes, scheduled jobs or access policy exist for it), so there is\nnothing to look up and nothing to request. Judge the activity from the events alone: what the flows look like (ports, counts, timing, sizes,\nrepetition). Gaps can only be about event cells (missing, blurred or conflicting values); never list a record type as a gap and never ask for one.\nChoose ABSTAIN only if an event cell you really need is missing or blurred.\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nAnswer ALERT (malicious) or BENIGN (harmless) and give your confidence as a number from 0 to 1 (1 = certain). Cite the evidence you\nrely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_conf\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"scn-0475\",\n  \"context\": {\n    \"source_dataset\": \"CIC-IDS2017\"\n  },\n  \"events\": [\n    {\n      \"event_id\": \"scn-0475-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47312,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 10817773,\n      \"fwd_pkts\": 21,\n      \"bwd_pkts\": 32,\n      \"fwd_bytes\": 2024,\n      \"bwd_bytes\": 2745,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0475-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47314,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 10807915,\n      \"fwd_pkts\": 21,\n      \"bwd_pkts\": 32,\n      \"fwd_bytes\": 2008,\n      \"bwd_bytes\": 2745,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0475-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 89,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0475-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47288,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 79,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0475-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47292,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 80,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0475-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47294,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0475-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47304,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 11398811,\n      \"fwd_pkts\": 22,\n      \"bwd_pkts\": 32,\n      \"fwd_bytes\": 2008,\n      \"bwd_bytes\": 2745,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0475-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 47306,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 11372774,\n      \"fwd_pkts\": 21,\n      \"bwd_pkts\": 32,\n      \"fwd_bytes\": 2024,\n      \"bwd_bytes\": 2745,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN\", \"confidence\": 0.0, \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\n  \"verdict\": \"BENIGN\",\n  \"confidence\": 0.8,\n  \"rationale\": \"The network flows show standard SSH connections between host-A and host-B without indicators of malicious brute-forcing or exploitation.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"scn-0475-e00\",\n      \"field\": \"dst_port\",\n      \"value\": 22\n    }\n  ]\n}",
+      "in_tokens": 2089,
+      "out_tokens": 115,
+      "latency_s": 1.3366,
+      "cache_hit": false,
+      "cost_usd": 0.000914,
+      "cost_usd_total": 0.000914,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "BENIGN"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 2089,
+    "out_tokens": 115,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.000914,
+    "cost_usd_total": 0.000914,
+    "cache_hits": 0,
+    "latency_s": 1.3366
+  },
+  "ground_truth": {
+    "label": "malicious",
+    "family": "SSH-Patator",
+    "expected_decision": "ALERT",
+    "decisive_context_keys": [],
+    "twin_id": null,
+    "differs_in": null,
+    "source": "cic",
+    "template": null,
+    "decisive_event_fields": [],
+    "corrupted_cells": []
+  },
+  "correct": false,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-02",
+    "seed": 42,
+    "fallback": null
+  }
+}

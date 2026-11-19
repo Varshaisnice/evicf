@@ -1,0 +1,294 @@
+{
+  "run_at_local": "2026-10-30T21:41:33",
+  "rule_sha256": "05aad0cf19008b125848445f88e431183dcb49d39471015682c804d42acf0c46",
+  "rule_written_at_local": "2026-10-30T20:51:32",
+  "summaries": {
+    "gemini-3.5-flash-lite": {
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "system_instruction": "native",
+      "probe_seconds": 15.7,
+      "cases": 5,
+      "cases_completed": 10,
+      "failures": [],
+      "stopped": null,
+      "live_calls_in_run": 22,
+      "json_validity": 1.0,
+      "model_calls": 21,
+      "repairs": 0,
+      "median_latency_s": 1.78,
+      "mean_latency_s": 3.32,
+      "p90_latency_s": 4.04,
+      "mean_in_tokens": 2789.0,
+      "mean_out_tokens": 270.0,
+      "mean_reasoning_tokens": 0,
+      "reasoning_share_of_output": 0.0,
+      "tokens_per_call": 3059.0,
+      "evicf_calls_per_case": 3.2,
+      "evicf_accuracy": 0.0,
+      "baseline_single_accuracy": 0.2,
+      "rate_limit_wait_s": 98.6,
+      "quota_events": [],
+      "verdicts": [
+        {
+          "case": "scn-0483",
+          "system": "evicf",
+          "withheld": false,
+          "verdict": "ABSTAIN",
+          "expected": "ALERT",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "scn-0483",
+          "system": "baseline_single",
+          "withheld": false,
+          "verdict": "ABSTAIN",
+          "expected": "ALERT",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "scn-0462",
+          "system": "evicf",
+          "withheld": false,
+          "verdict": "ABSTAIN",
+          "expected": "BENIGN",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "scn-0462",
+          "system": "baseline_single",
+          "withheld": false,
+          "verdict": "ABSTAIN",
+          "expected": "BENIGN",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "scn-0067",
+          "system": "evicf",
+          "withheld": false,
+          "verdict": "ABSTAIN",
+          "expected": "BENIGN",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "scn-0067",
+          "system": "baseline_single",
+          "withheld": false,
+          "verdict": "ABSTAIN",
+          "expected": "BENIGN",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "syn-0010",
+          "system": "evicf",
+          "withheld": true,
+          "verdict": "ABSTAIN",
+          "expected": "BENIGN",
+          "requested": [
+            "approved_changes"
+          ],
+          "decisive_key": [
+            "approved_changes"
+          ],
+          "unsupported_claims": 1
+        },
+        {
+          "case": "syn-0010",
+          "system": "baseline_single",
+          "withheld": true,
+          "verdict": "BENIGN",
+          "expected": "BENIGN",
+          "requested": [],
+          "decisive_key": [
+            "approved_changes"
+          ],
+          "unsupported_claims": 1
+        },
+        {
+          "case": "syn-0011",
+          "system": "evicf",
+          "withheld": true,
+          "verdict": "ABSTAIN",
+          "expected": "ALERT",
+          "requested": [
+            "approved_changes"
+          ],
+          "decisive_key": [
+            "approved_changes"
+          ],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "syn-0011",
+          "system": "baseline_single",
+          "withheld": true,
+          "verdict": "BENIGN",
+          "expected": "ALERT",
+          "requested": [],
+          "decisive_key": [
+            "approved_changes"
+          ],
+          "unsupported_claims": 0
+        }
+      ],
+      "counter_after": "live calls today (Pacific day 2026-10-30): 52 used, 398 remaining of 450 (resets 2026-10-31 00:00 PDT)"
+    },
+    "gemma-4-26b-a4b-it": {
+      "model": "gemma-4-26b-a4b-it",
+      "available": true,
+      "system_instruction": "native",
+      "probe_seconds": 2.8,
+      "cases": 5,
+      "cases_completed": 4,
+      "failures": [
+        "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+        "ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}",
+        "ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}",
+        "ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}",
+        "ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}",
+        "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      ],
+      "stopped": null,
+      "live_calls_in_run": 6,
+      "json_validity": 0.455,
+      "model_calls": 5,
+      "repairs": 0,
+      "median_latency_s": 50.26,
+      "mean_latency_s": 53.56,
+      "p90_latency_s": 77.35,
+      "mean_in_tokens": 2460.0,
+      "mean_out_tokens": 2487.0,
+      "mean_reasoning_tokens": 1996.6,
+      "reasoning_share_of_output": 0.803,
+      "tokens_per_call": 4947.0,
+      "evicf_calls_per_case": 2,
+      "evicf_accuracy": 0.0,
+      "baseline_single_accuracy": 0.2,
+      "rate_limit_wait_s": 74.6,
+      "quota_events": [],
+      "verdicts": [
+        {
+          "case": "scn-0483",
+          "system": "evicf",
+          "withheld": false,
+          "verdict": "ABSTAIN",
+          "expected": "ALERT",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "scn-0462",
+          "system": "baseline_single",
+          "withheld": false,
+          "verdict": "ALERT",
+          "expected": "BENIGN",
+          "requested": [],
+          "decisive_key": [],
+          "unsupported_claims": 0
+        },
+        {
+          "case": "syn-0010",
+          "system": "baseline_single",
+          "withheld": true,
+          "verdict": "BENIGN",
+          "expected": "BENIGN",
+          "requested": [],
+          "decisive_key": [
+            "approved_changes"
+          ],
+          "unsupported_claims": 1
+        },
+        {
+          "case": "syn-0011",
+          "system": "baseline_single",
+          "withheld": true,
+          "verdict": "BENIGN",
+          "expected": "ALERT",
+          "requested": [],
+          "decisive_key": [
+            "approved_changes"
+          ],
+          "unsupported_claims": 1
+        }
+      ],
+      "counter_after": "live calls today (Pacific day 2026-10-30): 42 used, 12918 remaining of 12960 (resets 2026-10-31 00:00 PDT)"
+    },
+    "gemma-4-31b-it": {
+      "model": "gemma-4-31b-it",
+      "available": false,
+      "error": "ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}"
+    }
+  },
+  "decision": {
+    "chosen": null,
+    "evaluations": {
+      "gemini-3.5-flash-lite": {
+        "model": "gemini-3.5-flash-lite",
+        "qualifies": false,
+        "failed": [
+          "matrix needs 4.16 days of daily allowance (> 2)"
+        ],
+        "projection": {
+          "cases": 360,
+          "calls": 1872,
+          "tokens": 5726448,
+          "hours": 2.6,
+          "binding_limit": "requests_per_minute_limit",
+          "minutes_by_constraint": {
+            "requests_per_minute_limit": 156.0,
+            "tokens_per_minute_limit": 26.9,
+            "latency_with_workers": 13.9
+          },
+          "daily_allowance_calls": 450,
+          "days_of_allowance_needed": 4.16
+        },
+        "rule_text_3": "projected week-1 matrix (360 cases = 120 scenarios x corruption 0/30/50, systems evicf + baseline_single + baseline_conf, 4 workers) must need <= 10 hours of wall-clock at 85% of the requests/min AND tokens/min limits, AND <= 2 days of daily allowance (2 x 90% of requests/day) of live calls"
+      },
+      "gemma-4-26b-a4b-it": {
+        "model": "gemma-4-26b-a4b-it",
+        "qualifies": false,
+        "failed": [
+          "JSON validity 46% < 90%",
+          "median latency 50.3 s > 20 s"
+        ],
+        "projection": {
+          "cases": 360,
+          "calls": 1440,
+          "tokens": 7123680,
+          "hours": 8.73,
+          "binding_limit": "tokens_per_minute_limit",
+          "minutes_by_constraint": {
+            "requests_per_minute_limit": 57.6,
+            "tokens_per_minute_limit": 523.8,
+            "latency_with_workers": 301.6
+          },
+          "daily_allowance_calls": 12960,
+          "days_of_allowance_needed": 0.11
+        },
+        "rule_text_3": "projected week-1 matrix (360 cases = 120 scenarios x corruption 0/30/50, systems evicf + baseline_single + baseline_conf, 4 workers) must need <= 10 hours of wall-clock at 85% of the requests/min AND tokens/min limits, AND <= 2 days of daily allowance (2 x 90% of requests/day) of live calls"
+      },
+      "gemma-4-31b-it": {
+        "model": "gemma-4-31b-it",
+        "qualifies": false,
+        "failed": [
+          "model unavailable: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}"
+        ],
+        "projection": null
+      }
+    },
+    "reason": "no model meets criteria 1-3: stop and tell the owner (criterion 5)"
+  }
+}

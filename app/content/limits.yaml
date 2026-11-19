@@ -1,0 +1,32 @@
+# Facts and limits screen. {placeholders} come from results/site_data.json; the required limitation wording comes from docs/CLAIMS.md.
+intro: "What the data is, how the test was set up, and what this work cannot tell you."
+sections:
+  - title: "Dataset"
+    items:
+      - "Real data: CIC-IDS2017, the original labelled flows with IPs and timestamps: {flows} flows over five days, {families_total} attack families."
+      - "A scenario is a window of {window} consecutive flows from one source host. The headline set uses pure windows only. Mixed windows are kept apart and left out of headline metrics."
+      - "Windows longer than {max_span} minutes are rejected. At most {benign_cap} benign windows per source IP, plus {attacker_benign} benign windows from the attacker address as a named stratum."
+      - "Headline set: {headline_total} scenarios, {headline_mal} malicious across {headline_families} attack families and {headline_ben} benign; {headline_dev} dev and {headline_test} test, stratified, fixed seed. Case-study families only: {case_study_families}."
+      - "Synthetic set: {syn_scenarios} scenarios from {syn_pairs} twin pairs, built by seeded code from {syn_templates} templates, not by an LLM."
+  - title: "Evaluation setup"
+    items:
+      - "Final run: {week1_real} real and {week1_syn} synthetic test scenarios ({week1_pairs} twin pairs) at corruption {levels}. Model: {model}. Seed {seed}."
+      - "Systems: single-prompt baseline, confidence-only baseline, EviCF, and one ablation without the Counterfactual call. Withheld-record cases ran at every level; a small raw-IP block ran with no corruption."
+      - "{jobs_done} of {jobs_total} planned jobs finished."
+      - "Corruption is nested (cells hit at a low level stay hit at higher levels) with three modes: drop, blur and conflict."
+      - "Agents never see the label, attack family, expected decision, twin id, differing factor, or which record is decisive. Events carry relative time only."
+  - title: "Reading rule for paperwork"
+    items:
+      - "A visible empty list means the record was checked and holds nothing. A record type missing from the context means unknown, and it can be requested."
+extra_title: "Also keep in mind"
+extra:
+  - "CIC-IDS2017 has a single victim host and NAT effects, and its attack mix is heavy on brute force."
+  - "Some choices (span rule, benign cap, attacker-address stratum) were made after seeing the data audit but before any LLM run."
+  - "Per-family test sets are small, so prefer the overall numbers."
+limits_title: "Limitations (required wording)"
+skip_topics: ["Scope"]
+replay_note: "Replay files show saved results, not a live system."
+cost_title: "Cost"
+references_title: "References"
+references_status: "UNVERIFIED"
+references_note: "Every reference below is unverified and must be checked before citing."

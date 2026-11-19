@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0056",
+  "system": "baseline_single",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.5,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0056-e00",
+        "timestamp": "~+0 min",
+        "src_ip": "unknown-host",
+        "src_port": 48358,
+        "dst_ip": null,
+        "dst_port": 22,
+        "protocol": null,
+        "duration_us": "~10^1",
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": null,
+        "src_port": null,
+        "dst_ip": "host-B",
+        "dst_port": "well-known (<1024)",
+        "protocol": null,
+        "duration_us": "~10^7",
+        "fwd_pkts": 21,
+        "bwd_pkts": null,
+        "fwd_bytes": "~10^3",
+        "bwd_bytes": 2803,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0056-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": null,
+        "src_port": 48356,
+        "dst_ip": "host-B",
+        "dst_port": null,
+        "protocol": null,
+        "duration_us": 39,
+        "fwd_pkts": null,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0056-e03",
+        "timestamp": null,
+        "src_ip": "host-A",
+        "src_port": 48374,
+        "dst_ip": "host-B",
+        "dst_port": null,
+        "protocol": null,
+        "duration_us": 12551182,
+        "fwd_pkts": 20,
+        "bwd_pkts": 34,
+        "fwd_bytes": 2035,
+        "bwd_bytes": "~10^3",
+        "notes": []
+      },
+      {
+        "event_id": "syn-0056-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": null,
+        "src_port": "ephemeral (>=1024)",
+        "dst_ip": "host-B",
+        "dst_port": "well-known (<1024)",
+        "protocol": null,
+        "duration_us": "~10^7",
+        "fwd_pkts": 22,
+        "bwd_pkts": 33,
+        "fwd_bytes": 1964,
+        "bwd_bytes": "~10^3",
+        "notes": []
+      },
+      {
+        "event_id": "syn-0056-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 48352,
+        "dst_ip": null,
+        "dst_port": 22,
+        "protocol": null,
+        "duration_us": 75,
+        "fwd_pkts": "~10^0",
+        "bwd_pkts": 1,
+        "fwd_bytes": null,
+        "bwd_bytes": "0",
+        "notes": [
+          "sensor-B reports duration_us=225"
+        ]
+      },
+      {
+        "event_id": "syn-0056-e06",
+        "timestamp": null,
+        "src_ip": "host-A",
+        "src_port": 48354,
+        "dst_ip": null,
+        "dst_port": 22,
+        "protocol": null,
+        "duration_us": null,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": null,
+        "bwd_bytes": 0,
+        "notes": [
+          "sensor-B reports src_port=62278"
+        ]
+      },
+      {
+        "event_id": "syn-0056-e07",
+        "timestamp": "~+0 min",
+        "src_ip": null,
+        "src_port": 48370,
+        "dst_ip": "host-B",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": null,
+        "fwd_pkts": 21,
+        "bwd_pkts": null,
+        "fwd_bytes": null,
+        "bwd_bytes": 2798,
+        "notes": [
+          "sensor-B reports src_port=25692"
+        ]
+      }
+    ],
+    "context": {
+      "scheduled_jobs": [],
+      "vendor_status_page": "all vendor services operational",
+      "access_policy": [
+        {
+          "rule_id": "POL-33686",
+          "status": "active",
+          "summary": "Scheduled SSH configuration checks of the core switch must originate on the configuration-management jump host",
+          "source_host": "src_host",
+          "required_source_role": "configuration-management jump host",
+          "target_host": "dst_host",
+          "ports": [
+            22,
+            161,
+            443,
+            830
+          ],
+          "window": {
+            "start": "-00:30:00",
+            "end": "+00:10:00"
+          }
+        }
+      ],
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "recent_tickets": [
+        "INC-87049 closed: certificate renewal on other_host_2"
+      ],
+      "device_roles": {
+        "src_host": {
+          "device_role": "badge reader",
+          "role_description": "Opens the server-room door when a badge is presented."
+        },
+        "dst_host": {
+          "device_role": "core switch",
+          "role_description": "Main network switch of the building."
+        },
+        "other_host_1": {
+          "device_role": "office workstation",
+          "role_description": "Desktop used by office staff."
+        },
+        "other_host_2": {
+          "device_role": "monitoring server",
+          "role_description": "Collects health metrics from servers."
+        }
+      },
+      "asset_inventory_note": {
+        "dst_host": {
+          "last_patched_days_ago": 12,
+          "owner_team": "team-1"
+        }
+      },
+      "approved_changes": []
+    }
+  },
+  "final": {
+    "verdict": "ALERT",
+    "rationale": "The access policy requires SSH checks to originate from a configuration-management jump host, but the source device role is a badge reader.",
+    "minimal_evidence_event_ids": [],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "ALERT",
+    "gate_reasons": [],
+    "confidence": null,
+    "claims_made": 2
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0056",
+      "system": "baseline_single",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.5,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_single"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_single",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: scheduled_jobs, vendor_status_page, access_policy, record_types_available, host_keys, recent_tickets, device_roles, asset_inventory_note, approved_changes.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nAnswer ALERT (malicious), BENIGN (harmless) or ABSTAIN (the information is not sufficient to decide). Cite the evidence you rely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_single\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0056\",\n  \"context\": {\n    \"scheduled_jobs\": [],\n    \"vendor_status_page\": \"all vendor services operational\",\n    \"access_policy\": [\n      {\n        \"rule_id\": \"POL-33686\",\n        \"status\": \"active\",\n        \"summary\": \"Scheduled SSH configuration checks of the core switch must originate on the configuration-management jump host\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"configuration-management jump host\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          22,\n          161,\n          443,\n          830\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+00:10:00\"\n        }\n      }\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"recent_tickets\": [\n      \"INC-87049 closed: certificate renewal on other_host_2\"\n    ],\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"badge reader\",\n        \"role_description\": \"Opens the server-room door when a badge is presented.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"core switch\",\n        \"role_description\": \"Main network switch of the building.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 12,\n        \"owner_team\": \"team-1\"\n      }\n    },\n    \"approved_changes\": []\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0056-e00\",\n      \"timestamp\": \"~+0 min\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 48358,\n      \"dst_ip\": null,\n      \"dst_port\": 22,\n      \"protocol\": null,\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0056-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": null,\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"well-known (<1024)\",\n      \"protocol\": null,\n      \"duration_us\": \"~10^7\",\n      \"fwd_pkts\": 21,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": \"~10^3\",\n      \"bwd_bytes\": 2803,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0056-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": null,\n      \"src_port\": 48356,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": 39,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0056-e03\",\n      \"timestamp\": null,\n      \"src_ip\": \"host-A\",\n      \"src_port\": 48374,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": 12551182,\n      \"fwd_pkts\": 20,\n      \"bwd_pkts\": 34,\n      \"fwd_bytes\": 2035,\n      \"bwd_bytes\": \"~10^3\",\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0056-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": null,\n      \"src_port\": \"ephemeral (>=1024)\",\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"well-known (<1024)\",\n      \"protocol\": null,\n      \"duration_us\": \"~10^7\",\n      \"fwd_pkts\": 22,\n      \"bwd_pkts\": 33,\n      \"fwd_bytes\": 1964,\n      \"bwd_bytes\": \"~10^3\",\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0056-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 48352,\n      \"dst_ip\": null,\n      \"dst_port\": 22,\n      \"protocol\": null,\n      \"duration_us\": 75,\n      \"fwd_pkts\": \"~10^0\",\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": \"0\",\n      \"notes\": [\n        \"sensor-B reports duration_us=225\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0056-e06\",\n      \"timestamp\": null,\n      \"src_ip\": \"host-A\",\n      \"src_port\": 48354,\n      \"dst_ip\": null,\n      \"dst_port\": 22,\n      \"protocol\": null,\n      \"duration_us\": null,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 0,\n      \"notes\": [\n        \"sensor-B reports src_port=62278\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0056-e07\",\n      \"timestamp\": \"~+0 min\",\n      \"src_ip\": null,\n      \"src_port\": 48370,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 21,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 2798,\n      \"notes\": [\n        \"sensor-B reports src_port=25692\"\n      ]\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\n  \"verdict\": \"ALERT\",\n  \"rationale\": \"The access policy requires SSH checks to originate from a configuration-management jump host, but the source device role is a badge reader.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"key\": \"access_policy\",\n      \"value\": [\n        {\n          \"rule_id\": \"POL-33686\",\n          \"status\": \"active\",\n          \"summary\": \"Scheduled SSH configuration checks of the core switch must originate on the configuration-management jump host\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"configuration-management jump host\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            22,\n            161,\n            443,\n            830\n          ],\n          \"window\": {\n            \"start\": \"-00:30:00\",\n            \"end\": \"+00:10:00\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"badge reader\",\n          \"role_description\": \"Opens the server-room door when a badge is presented.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"core switch\",\n          \"role_description\": \"Main network switch of the building.\"\n        },\n        \"other_host_1\": {\n          \"device_role\": \"office workstation\",\n          \"role_description\": \"Desktop used by office staff.\"\n        },\n        \"other_host_2\": {\n          \"device_role\": \"monitoring server\",\n          \"role_description\": \"Collects health metrics from servers.\"\n        }\n      }\n    }\n  ]\n}",
+      "in_tokens": 2768,
+      "out_tokens": 440,
+      "latency_s": 1.7744,
+      "cache_hit": false,
+      "cost_usd": 0.00193,
+      "cost_usd_total": 0.00193,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "ALERT"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 2768,
+    "out_tokens": 440,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.00193,
+    "cost_usd_total": 0.00193,
+    "cache_hits": 0,
+    "latency_s": 1.7744
+  },
+  "ground_truth": {
+    "label": "malicious",
+    "family": "role_violation_ssh",
+    "expected_decision": "ALERT",
+    "decisive_context_keys": [
+      "device_roles"
+    ],
+    "twin_id": "pair-028",
+    "differs_in": "role_mismatch",
+    "source": "synthetic",
+    "template": "config_polling_jump_host",
+    "decisive_event_fields": [],
+    "corrupted_cells": [
+      {
+        "event_id": "syn-0056-e04",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e02",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e03",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e06",
+        "field": "dst_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e07",
+        "field": "timestamp",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e06",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e03",
+        "field": "bwd_bytes",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e06",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e06",
+        "field": "timestamp",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "field": "src_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e02",
+        "field": "src_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e03",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e05",
+        "field": "fwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e04",
+        "field": "dst_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e00",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e04",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "field": "dst_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e04",
+        "field": "src_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e00",
+        "field": "src_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e04",
+        "field": "bwd_bytes",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e07",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "field": "fwd_bytes",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e07",
+        "field": "src_port",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0056-e00",
+        "field": "timestamp",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e00",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e05",
+        "field": "dst_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e07",
+        "field": "bwd_pkts",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e06",
+        "field": "src_port",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "field": "bwd_pkts",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e07",
+        "field": "fwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e04",
+        "field": "src_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e07",
+        "field": "src_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e02",
+        "field": "fwd_pkts",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e05",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e02",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e00",
+        "field": "dst_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e05",
+        "field": "bwd_bytes",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e06",
+        "field": "fwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e01",
+        "field": "src_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e05",
+        "field": "fwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0056-e03",
+        "field": "timestamp",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0056-e05",
+        "field": "duration_us",
+        "mode": "conflict"
+      }
+    ]
+  },
+  "correct": true,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-02",
+    "seed": 42,
+    "fallback": null
+  }
+}

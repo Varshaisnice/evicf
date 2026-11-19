@@ -1,0 +1,362 @@
+# Labels, banners and short sentences for every screen. Change wording here, not in Python.
+# {placeholders} are filled from the data files at run time (app/services/data_loader.py facts()).
+
+nav:
+  overview: Overview
+  pipeline: Pipeline explorer
+  case_explorer: Case Explorer
+  twins: Twin pairs
+  results: Results
+  shortcut_audit: Shortcut audit
+  facts_limits: Facts and limits
+
+footer: "Prototype. See Facts and limits"
+large_text: "Large text (presenter)"
+dark_mode: "Dark mode"
+dark_mode_help: "Switch between the dark and the light theme."
+glossary_title: "Glossary"
+
+systems:
+  evicf: "EviCF"
+  baseline_single: "Single prompt (baseline)"
+  baseline_conf: "Confidence only (baseline)"
+  evicf_nocf: "EviCF without Counterfactual (ablation)"
+
+agents:
+  analyst: "Analyst"
+  counterfactual: "Counterfactual"
+  requester: "Evidence Requester"
+  baseline_single: "Single-prompt call"
+  baseline_conf: "Confidence call"
+
+modes:
+  Replay: "Replay"
+  Live: "Live"
+  Mock: "Mock"
+
+source_labels:
+  real: "Real traffic"
+  synthetic: "Synthetic"
+
+labels:
+  mock_badge: "MOCK DATA: scripted, not evidence"
+  partial: "PARTIAL"
+  posthoc: "post-hoc / exploratory, defined after the main results"
+  gate_diagnostic: "diagnostic; test-set peeking by design; do not cite as performance"
+  estimated: "estimated; prices unverified"
+  cost_placeholder: "Real total from AI Studio: Rs ____ (to be filled in)"
+  split_week1: "test split, week-1 subset"
+  split_test: "test split"
+
+errors:
+  replay_not_found: "No saved result exists for this condition. Change the controls, or try Live."
+  quota: "Live stopped: quota used up. The saved result can still be shown in Replay."
+  circuit_breaker: "Live stopped: service not recovering. The saved result can still be shown in Replay."
+  call_limit: "Live stopped: the call limit for this run was reached. The saved result can still be shown in Replay."
+  billing: "Live stopped: billing or balance problem. The saved result can still be shown in Replay."
+  failed_infra: "This case failed to run because the service did not answer. A failed case is never right or wrong, only failed to run."
+  failed_format: "This case failed to run because the model's reply stayed unreadable. A failed case is never right or wrong, only failed to run."
+  failed_safety: "This case failed to run because the model blocked the request. A failed case is never right or wrong, only failed to run."
+  cache_miss: "This condition is not in the cache and no saved result exists, so nothing was run and nothing was spent. Tick the paid-call box to run it, or change the condition."
+  withheld_on_real: "Withholding the record exists only for synthetic cases."
+  unexpected: "Something went wrong while running this case. Nothing was changed."
+  live_off_mock: "Live is off because the backend is set to mock. Replay and Mock still work."
+  live_off_no_key: "Live is off because no API key is set on this laptop. Use Replay instead."
+  no_data: "The results file could not be read, so this screen has nothing to show. Check that results/site_data.json is present."
+  no_index: "The saved results could not be found. Check that results/replay_final/index.json is present."
+  no_view: "The case file for this condition could not be loaded."
+  newer_schema: "This result uses a newer data format than the app knows. Some fields may not appear."
+
+case_explorer:
+  title: "Case Explorer"
+  intro: "One network case goes in, every AI call is shown as it happens, and a verdict comes out."
+  demo_label: "Demo case"
+  demo_none: "None (pick below)"
+  demo_option: "Demo case {letter}: {label}"
+  source_label: "Source"
+  case_label: "Case"
+  mode_label: "Mode"
+  level_label: "Corruption"
+  level_help: "How much of the log is deliberately damaged. Replay has saved results only at the levels offered here."
+  ip_label: "IPs"
+  ip_options: {anon: "anon", raw: "raw"}
+  ip_help: "Raw IP results were saved only for a small block with no corruption, so most raw conditions have no saved result."
+  withheld_label: "Withhold record"
+  withheld_help: "Hides the record that decides the case. Synthetic cases only."
+  system_label: "System"
+  run_replay: "▶ Play step by step"
+  run_now: "Show result now"
+  run_live: "▶ Run Live"
+  run_mock: "▶ Run Mock"
+  paid_label: "Allow paid API calls for this run"
+  paid_help: "Off: Live uses the cache only and cannot spend money. On: a call that is not cached goes to the API."
+  live_note: "Live uses the cache only unless you tick the paid-call box. A paid case can take up to about a minute because the pipeline paces its calls."
+  no_cache_note: "The cache file is missing, so Live will show saved results unless paid calls are allowed."
+  spend_line: "Estimated spend so far: ${spend:.2f} ({estimated})"
+  switch_replay: "Switch to Replay"
+  switch_live: "Switch to Live"
+  cache_miss_note: "This call was not in the cache, so no API call was made and the saved result is shown. Nothing was spent."
+
+  col_case: "1  Case file (what the AI is given)"
+  col_trace: "2  Agent trace (live API log)"
+  col_verdict: "3  Verdict (what it concluded)"
+  trace_empty: "Trace rows appear here one at a time after you press Run."
+  verdict_pending: "No verdict yet. Press Run."
+  verdict_running: "Working..."
+  replay_trace_note: "LIVE and CACHE show how each call was made in the saved run."
+  waiting: "Waiting for {agent}. Calls are paced on purpose, so a pause is normal."
+  pass_label: "pass {n}"
+  fallback_title: "Notice:"
+
+  legend_missing: "missing"
+  legend_blurred: "blurred value"
+  legend_conflict: "two sensors disagree (hover)"
+  legend_returned: "returned by the log store"
+  legend_evidence: "minimal evidence"
+  conflict_second: "sensor B: {value}"
+  returned_title: "Returned by the log store in round {round}"
+  sufficiency: "Cells: {ok} clear, {blurred} blurred, {conflict} in conflict, {missing} missing"
+  context_title: "Context card"
+  empty_list: "on record: nothing authorized"
+  unknown_key: "unknown, can be requested"
+  returned_key: "returned by the log store in round {round}"
+  no_records: "No paperwork comes with this case."
+
+  headers: {event: "event", src: "from", dst: "to", proto: "proto / dur µs", packets: "pkts f/b", bytes: "bytes f/b"}
+
+  rationale_title: "Why"
+  compare_title: "Side by side"
+  compare_note: "Other rows are saved results of the same case and condition."
+  unsupported_tag: "(unsupported)"
+  not_available: "no saved result"
+  evidence_title: "Minimal evidence"
+  evidence_none: "None cited"
+  stability_title: "Irrelevant-detail checks (model-reported)"
+  stability_value: "{flips} of {tested} flipped"
+  stability_none: "Not run for this system"
+  analyst_said: "The Analyst said {analyst}; the Decision Gate decided {final}."
+  confidence: "Confidence: {value:.2f}"
+  asks_title: "What I would ask for"
+  asked_title: "Already asked for"
+  no_ask: "This system cannot ask for more evidence."
+  verifier_flag: "Verifier flagged {n} unsupported claim(s)"
+
+  tabs:
+    counterfactuals: "Counterfactuals"
+    evidence: "Evidence requested"
+    timeline: "Revision timeline"
+    verifier: "Verifier"
+    usage: "Usage and cost"
+    reveal: "Reveal answer"
+    repro: "Reproducibility"
+  tab_empty: "Run the case to fill this panel."
+
+  cf_label: "model-reported what-ifs, not re-run on edited cases"
+  cf_note: "no accuracy benefit from them was shown; their predicted flips were no better than a trivial baseline (post-hoc twin analysis)"
+  cf_none: "This system has no counterfactual step."
+  cf_cols: {factor: "factor", changed_to: "changed to", verdict: "verdict", flipped: "flipped?"}
+  cf_yes: "yes"
+  cf_no: "no"
+  cf_stability: "Variants listed: {variants}. Flips among them: {flips}. Irrelevant details tested: {tested}, flips: {pflips}."
+
+  ev_none: "No evidence was requested."
+  ev_cols: {round: "round", what: "requested", found: "found?", value: "store returned"}
+  ev_found: "yes"
+  ev_not_found: "no"
+  ev_field: "field {name} of {event}"
+  ev_context: "record {name}"
+
+  tl_none: "One pass only: no evidence round took place."
+  tl_round: "Round {round}"
+  tl_request: "Requested: {what}"
+  tl_nothing: "Nothing could be fetched in this round."
+  tl_verdicts: "Verdict before {before}, after {after}"
+  tl_final: "Final verdict {verdict} after {passes} analysis pass(es)."
+
+  ver_pass: "PASS: every cited item checks out ({n} citation(s) checked)."
+  ver_fail: "FAIL: {bad} of {n} citation(s) are unsupported."
+  ver_note: "The Verifier is plain code. It checks citations against the case file and never sees the true answer."
+  gate_title: "Decision Gate reasons"
+
+  use_case: "This case"
+  use_session: "This session"
+  use_calls: "Calls"
+  use_tokens: "Tokens in / out"
+  use_cost: "Cost at list price"
+  use_cost_run: "Cost of this run"
+  use_cache: "Cache hits"
+  use_time: "Model time (s)"
+  use_runs: "Cases run"
+  use_new_spend: "New spend this session"
+  use_note_replay: "Replay spends nothing; the case numbers are those of the saved run."
+
+  reveal_toggle: "Reveal the answer"
+  reveal_hidden: "The true answer stays hidden until you switch this on."
+  reveal_truth: "Truth"
+  reveal_expected: "Expected decision"
+  reveal_family: "Attack family"
+  reveal_template: "Template"
+  reveal_twin: "Twin"
+  reveal_differs: "Differs in"
+  reveal_decisive: "Decisive record"
+  reveal_cells: "Damaged cells"
+  reveal_systems: "Was each system right?"
+  right: "right"
+  wrong: "wrong"
+  abstained: "abstained (never counted as right)"
+  takeaway: "Honest takeaway"
+  none: "none"
+
+  repro_cols: {seed: "Seed", model: "Model", backend: "Backend", mode: "Mode", date: "Run date", schema: "Schema version", manifest: "Dataset manifest hash", prompts: "Prompt hashes"}
+  export_label: "Download case report (JSON)"
+  export_note: "The report leaves out the true answer until it has been revealed."
+
+twins:
+  title: "Twin pairs"
+  intro: "Two cases with identical events and opposite truth: only the paperwork decides."
+  pick: "Pair"
+  option: "Pair {n}"
+  same_events: "Checked: the events in these two files are identical."
+  diff_events: "These two event lists differ."
+  left: "Case file A"
+  right: "Case file B"
+  hint: "Can you spot which record differs? Reveal to check."
+  reveal: "Reveal the truth for this pair"
+  truth_line: "{label}. Expected decision:"
+  why_title: "Why they differ"
+  differs_key: "The one record that differs: {key}"
+  systems_title: "What the systems said"
+  open: "Open in Case Explorer"
+  no_pairs: "No saved twin pairs were found."
+  note: "Shown with no corruption and full context."
+
+results:
+  title: "Results"
+  intro: "What was measured on the frozen final run, with sample sizes, next to simple rules."
+  claim_title: "Does EviCF degrade more gracefully than a single prompt?"
+  claim_slices: {real: "Real traffic", synthetic: "Synthetic", synthetic_withheld: "Synthetic, record withheld"}
+  claim_sentence: "This study does not show an advantage under corruption. Each slice was judged by a rule fixed before the run."
+  complete: "Run completeness: {done} of {total} jobs finished, {failed} failed to run."
+  tabs: {real: "Real traffic", synthetic: "Synthetic", usage: "Usage and cost", posthoc: "Post-hoc"}
+  metric_label: "Metric"
+  metrics:
+    accuracy: "Accuracy (abstentions count as wrong)"
+    abstain_rate: "Abstain rate"
+    recall: "Attack recall"
+    fpr: "False alert rate"
+  with_stratum: "With the attacker-address stratum"
+  without_stratum: "Without the attacker-address stratum"
+  axis:
+    accuracy: "Accuracy"
+    abstain_rate: "Abstain rate"
+    recall: "Attack recall"
+    fpr: "False alert rate"
+  port_rule: "Destination-port rule"
+  port_short: "Port rule"
+  j5_short: "j5_abstain"
+  floor_rule: "Always say attack"
+  port_above: "On {n} real cases, the destination-port rule scored above every LLM system at every corruption level."
+  port_not_above: "On {n} real cases, the destination-port rule was not above every LLM system at every corruption level. Compare the numbers below."
+  table_system: "System"
+  table_n: "n"
+  table_note: "Each cell: value [95% interval]. Accuracy counts abstentions as wrong. {split}."
+  all_rules: "All rule baselines on the same corrupted views"
+  chart_caption: "{split}, anonymised IPs, n = {n} per point. Bars show the 95% interval. Click a legend entry to pick out one system."
+  no_interval: "{split}, anonymised IPs, n = {n} per point."
+  context_label: "Context"
+  context_full: "Full context"
+  context_withheld: "Decisive record withheld"
+  syn_warning: "A plain checklist scores perfectly on clean synthetic data, so this set tests reading the paperwork and handling damage, not whether an LLM beats a rule."
+  syn_system_note: "j5_abstain applies the full checklist to the damaged view and abstains when a hidden field could change its answer."
+  j5_abstain: "Checklist that abstains (j5_abstain)"
+  ladder_title: "Rule ladder on the same views"
+  factor_title: "Accuracy per factor"
+  template_title: "Accuracy per template"
+  level_label: "Corruption level"
+  breakdown_note: "Small groups: read the n and the interval in each cell. Intervals are resampled by pair. {split}."
+  request_title: "Request correctness: did the system ask for the decisive field or record?"
+  request_cols: {system: "System", level: "Corruption", needing: "Cases needing a request", recall: "Asked for the right item", precision: "Requests that were right", mean: "Requests per case"}
+  request_none: "No request numbers exist for this view."
+  usage_title: "Cost per case"
+  usage_cols: {system: "System", set: "Set", level: "Corruption", n: "n", calls: "Calls per case", tokens_in: "Tokens in", tokens_out: "Tokens out", cost: "Cost per case (USD, estimated)"}
+  posthoc_intro: "These views were added after the main results. They never change the headline verdict and are not performance."
+  sel_title: "Abstention: accuracy on answered cases against coverage"
+  sel_slice: "Slice"
+  sel_slices: {real_all: "Real traffic", real_no_stratum: "Real, without the stratum", synthetic_full: "Synthetic", synthetic_withheld: "Synthetic, record withheld"}
+  sel_cols: {system: "System", level: "Corruption", n: "n", answered: "n answered", coverage: "Coverage", acc_answered: "Accuracy on answered", acc_main: "Main accuracy"}
+  twin_title: "Counterfactuals against the twin's real answer"
+  twin_level: "Condition"
+  twin_cols: {name: "Measure", value: "Value", n: "n", interval: "95% interval"}
+  abst_title: "Were abstentions justified? (synthetic only)"
+  abst_cols: {slice: "Slice", system: "System", level: "Corruption", n: "n", abstentions: "Abstentions", justified: "Justified", unjustified: "Unjustified"}
+  gate_title: "Where do abstentions come from?"
+  gate_cols: {slice: "Slice", level: "Corruption", n: "n", analyst: "Analyst itself abstained", gate: "Added by the gate"}
+
+audit:
+  title: "Shortcut audit"
+  intro: "What simple non-AI rules score, so the AI systems are compared with these numbers and not with a coin toss."
+  why: "We tested our own benchmark. Hiding IP addresses removes the IP shortcut, but much of the task can still be solved from the destination port."
+  real_title: "Real traffic: F1 of simple rules"
+  stratum_label: "Attacker-address stratum"
+  stratum_with: "Included"
+  stratum_without: "Left out"
+  cols: {rule: "Rule", raw: "Raw IPs (F1)", anon: "Anonymised IPs (F1)", n: "n"}
+  real_note: "{split}. F1 is for the attack class. The top row is the floor: always saying attack."
+  syn_title: "Synthetic set: the paperwork checklist ladder"
+  syn_note: "{split}, accuracy on clean data, n = {n}; chance is {chance}. Twins have identical events, so every event-only rule sits at chance."
+  syn_event_rules: "All {count} event-only rules"
+  syn_explain: "A plain program with the full checklist scores perfectly on clean synthetic data. So the set tests whether a system reads the paperwork, notices a damaged field and asks for the right record, not whether an LLM beats a rule on clean data."
+  syn_cols: {rule: "Rule", accuracy: "Accuracy"}
+  chart_x: "Accuracy on clean synthetic data"
+  chance: "chance"
+
+rule_names:
+  "always malicious (floor)": "Always say attack (floor)"
+  "a. src IP, any-malicious": "Source IP (any attack seen)"
+  "a. src IP, mostly-malicious": "Source IP (mostly attacks)"
+  "b. dst IP, any-malicious": "Destination IP (any attack seen)"
+  "b. dst IP, mostly-malicious": "Destination IP (mostly attacks)"
+  "c. dst port, any-malicious": "Destination port (any attack seen)"
+  "c. dst port, mostly-malicious": "Destination port (mostly attacks)"
+  "d. (dst IP, dst port) pair, mostly": "Destination IP + port pair"
+  "e. window time span": "Window time span"
+  "f. mean packets per flow": "Mean packets per flow"
+  "f. mean bytes per flow": "Mean bytes per flow"
+  "g. calendar date, mostly (extra)": "Calendar date"
+  "h. keyword approved/authorized present -> benign": "Keyword: context says approved or authorized"
+  "i. context text length (cut fitted on dev)": "Context text length"
+  "j1. lookup: any authorisation entry": "j1: any authorisation entry exists"
+  "j2. lookup: + names src_host and dst_host": "j2: j1 and the entry names the right host"
+  "j3. lookup: + required role matches": "j3: j2 and the device role matches"
+  "j4. lookup: + every port in scope": "j4: j3 and the ports are in scope"
+  "j5. lookup: + time window = the verifier": "j5: j4 and the time window covers the events (full checklist)"
+  "j1": "j1: any authorisation entry exists"
+  "j2": "j2: j1 and the entry names the right host"
+  "j3": "j3: j2 and the device role matches"
+  "j4": "j4: j3 and the ports are in scope"
+  "j5": "j5: full checklist"
+  "j5_abstain": "Checklist that abstains (j5_abstain)"
+  "j5_abstain_strict": "Stricter checklist that abstains"
+  "keyword": "Keyword rule"
+  "length": "Context length rule"
+
+factors:
+  authorization_missing: "No authorisation on record"
+  authorization_other_host: "Authorisation names a different host"
+  authorization_scope: "Authorisation does not cover these ports"
+  authorization_window: "Authorisation does not cover this time"
+  role_mismatch: "The device role does not fit"
+
+templates:
+  approved_load_test: "Approved load test"
+  authorized_integration: "Authorised integration"
+  authorized_scan: "Authorised scan"
+  config_polling_jump_host: "Configuration polling from a jump host"
+  scheduled_backup: "Scheduled backup"
+
+factor_why:
+  authorization_missing: "In one file the approval for this activity is on record. In the other it is not, so the same traffic has no permission behind it."
+  authorization_other_host: "In one file the approval names these hosts. In the other it names a different host, so it does not cover this traffic."
+  authorization_scope: "In one file the approved ports cover this traffic. In the other they do not."
+  authorization_window: "In one file the approved time window covers these events. In the other the events fall outside it."
+  role_mismatch: "In one file the source device has the role the approval requires. In the other it does not."

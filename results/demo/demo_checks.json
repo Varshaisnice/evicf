@@ -1,0 +1,27 @@
+{
+ "a": {
+  "replay": "OK: loaded, re-emitted all 14 trace events in order",
+  "live_cache": "fully cached: 4 cache hits, 0 live calls, verdict identical to the saved one",
+  "api_attempts_blocked_by_guard": 0
+ },
+ "b": {
+  "replay": "OK: loaded, re-emitted all 21 trace events in order",
+  "live_cache": "fully cached: 8 cache hits, 0 live calls, verdict identical to the saved one",
+  "api_attempts_blocked_by_guard": 0
+ },
+ "c": {
+  "replay": "OK: loaded, re-emitted all 7 trace events in order",
+  "live_cache": "fully cached: 2 cache hits, 0 live calls, verdict identical to the saved one",
+  "api_attempts_blocked_by_guard": 0
+ },
+ "d": {
+  "replay": "OK: loaded, re-emitted all 21 trace events in order",
+  "live_cache": "fully cached: 7 cache hits, 0 live calls, verdict identical to the saved one",
+  "api_attempts_blocked_by_guard": 0
+ },
+ "e": {
+  "replay": "OK: loaded, re-emitted all 16 trace events in order",
+  "live_cache": "fully cached: 5 cache hits, 0 live calls, verdict identical to the saved one",
+  "api_attempts_blocked_by_guard": 0
+ }
+}

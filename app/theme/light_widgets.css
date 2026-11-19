@@ -1,0 +1,51 @@
+/* Light mode only. Streamlit draws its widgets from the dark base theme in config.toml; these rules repaint them from the light tokens.
+   Selectors follow Streamlit 1.67's markup (react-aria widgets with data-testid and data-selected). Check them after a Streamlit upgrade. */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { color: var(--ink); }
+[data-testid="stSidebar"], [data-testid="stSidebarContent"], [data-testid="stSidebarHeader"] { background: var(--surface) !important; }
+[data-testid="stSidebarNav"] a span, [data-testid="stSidebarNav"] a [data-testid="stIconMaterial"] { color: var(--ink) !important; }
+[data-testid="stSidebarCollapseButton"] button, [data-testid="stSidebarCollapseButton"] svg, [data-testid="stExpandSidebarButton"] svg { color: var(--muted) !important; }
+
+/* text Streamlit writes itself (our own HTML already uses the tokens) */
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong, [data-testid="stMarkdownContainer"] em,
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] p,
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p { color: var(--ink) !important; }
+[data-testid="stCaptionContainer"] { color: var(--muted) !important; }
+
+/* radio buttons: the unselected ring and dot */
+[data-testid="stRadioOption"]:not([data-selected="true"]) > div > div:first-child { background: var(--surface) !important; border: 1.5px solid var(--muted) !important; }
+[data-testid="stRadioOption"]:not([data-selected="true"]) > div > div:first-child > div { background: transparent !important; }
+[data-testid="stRadioOption"]:not([data-selected="true"]):hover > div > div:first-child { border-color: var(--accent) !important; }
+
+/* select boxes and their dropdown */
+[data-testid="stSelectbox"] [role="group"] { background: var(--surface) !important; border-color: var(--border) !important; }
+[data-testid="stSelectbox"] [role="group"]:hover, [data-testid="stSelectbox"] [role="group"]:focus-within { border-color: var(--accent) !important; }
+[data-testid="stSelectbox"] input { background: transparent !important; color: var(--ink) !important; }
+[data-testid="stSelectbox"] [role="group"] button, [data-testid="stSelectbox"] [role="group"] svg { color: var(--ink) !important; }
+[data-testid="stSelectboxVirtualDropdown"] { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(22, 18, 31, 0.12); }
+[role="option"] { color: var(--ink) !important; }
+[role="option"][data-focused="true"] > div, [role="option"][data-selected="true"] > div, [role="option"]:hover > div { background: var(--accent-tint) !important; }
+
+/* switches (off state) and checkboxes */
+label:has(input[role="switch"]):not([data-selected="true"]) > div:first-of-type { background: var(--border) !important; }
+label:has(input[role="switch"]):not([data-selected="true"]) > div:first-of-type > div { background: var(--surface) !important; box-shadow: 0 1px 3px rgba(22, 18, 31, 0.3); }
+label:has(input[type="checkbox"]:not([role="switch"])):not([data-selected="true"]) > div:first-of-type { background: var(--surface) !important; border-color: var(--muted) !important; }
+
+/* buttons */
+[data-testid="stBaseButton-secondary"], [data-testid="stDownloadButton"] button { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--border) !important; }
+[data-testid="stBaseButton-secondary"] p, [data-testid="stDownloadButton"] button p { color: var(--ink) !important; }
+
+/* tabs, expanders, code */
+[data-testid="stTab"]:not([aria-selected="true"]) p { color: var(--muted) !important; }
+[role="tablist"] { border-bottom-color: var(--border) !important; }
+[data-testid="stExpander"] details, [data-testid="stExpander"] summary { background: var(--surface) !important; }
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary p, [data-testid="stExpander"] summary svg { color: var(--ink) !important; }
+[data-testid="stCode"] pre, [data-testid="stCode"] code { background-color: var(--surface2) !important; color: var(--ink) !important; }
+[data-testid="stCode"] code span { color: inherit !important; }
+
+/* help icons and tooltips */
+[data-testid="stTooltipHoverTarget"] svg, [data-testid="stTooltipHoverTarget"] svg * { color: var(--muted) !important; stroke: var(--muted) !important; opacity: 1 !important; }
+[data-testid="stTooltipContent"] { background: var(--ink) !important; color: var(--surface) !important; }
+
+/* alerts: Streamlit picks text colours for a dark page, so use ink on the tinted fill */
+[data-testid="stAlertContainer"] [data-testid="stMarkdownContainer"] p { color: var(--ink) !important; }

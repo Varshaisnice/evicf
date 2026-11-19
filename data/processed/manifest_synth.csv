@@ -1,0 +1,201 @@
+scenario_id,twin_id,split,source,template,differs_in,expected_decision,label,attack_family,window_id,origin_family,decisive_context_keys,irrelevant_context_keys,decisive_event_fields,week1,n_events,off_target_removed
+syn-0000,pair-000,dev,synthetic,config_polling_jump_host,role_mismatch,BENIGN,benign,,256458,SSH-Patator,device_roles,recent_tickets|contact_directory|asset_inventory_note,,False,8,0
+syn-0001,pair-000,dev,synthetic,config_polling_jump_host,role_mismatch,ALERT,malicious,role_violation_ssh,256458,SSH-Patator,device_roles,recent_tickets|contact_directory|asset_inventory_note,,False,8,0
+syn-0002,pair-001,test,synthetic,scheduled_backup,authorization_missing,ALERT,malicious,credential_brute_force,255044,FTP-Patator,scheduled_jobs,asset_inventory_note|vendor_status_page|traffic_baseline_note,,True,8,0
+syn-0003,pair-001,test,synthetic,scheduled_backup,authorization_missing,BENIGN,benign,,255044,FTP-Patator,scheduled_jobs,asset_inventory_note|vendor_status_page|traffic_baseline_note,,True,8,0
+syn-0004,pair-002,test,synthetic,config_polling_jump_host,authorization_other_host,BENIGN,benign,,256133,SSH-Patator,access_policy,maintenance_notices|asset_inventory_note,,True,8,0
+syn-0005,pair-002,test,synthetic,config_polling_jump_host,authorization_other_host,ALERT,malicious,role_violation_ssh,256133,SSH-Patator,access_policy,maintenance_notices|asset_inventory_note,,True,8,0
+syn-0006,pair-003,dev,synthetic,scheduled_backup,authorization_other_host,BENIGN,benign,,255845,SSH-Patator,scheduled_jobs,asset_inventory_note|recent_tickets|vendor_status_page,,False,8,0
+syn-0007,pair-003,dev,synthetic,scheduled_backup,authorization_other_host,ALERT,malicious,credential_brute_force,255845,SSH-Patator,scheduled_jobs,asset_inventory_note|recent_tickets|vendor_status_page,,False,8,0
+syn-0008,pair-004,dev,synthetic,approved_load_test,authorization_window,ALERT,malicious,http_flood,276956,DoS Hulk,approved_changes,recent_tickets|unrelated_approvals,timestamp,False,8,0
+syn-0009,pair-004,dev,synthetic,approved_load_test,authorization_window,BENIGN,benign,,276956,DoS Hulk,approved_changes,recent_tickets|unrelated_approvals,timestamp,False,8,0
+syn-0010,pair-005,dev,synthetic,authorized_scan,authorization_window,BENIGN,benign,,293720,PortScan,approved_changes,vendor_status_page|traffic_baseline_note,timestamp,False,8,0
+syn-0011,pair-005,dev,synthetic,authorized_scan,authorization_window,ALERT,malicious,rogue_port_scan,293720,PortScan,approved_changes,vendor_status_page|traffic_baseline_note,timestamp,False,8,0
+syn-0012,pair-006,test,synthetic,scheduled_backup,authorization_window,BENIGN,benign,,256013,SSH-Patator,scheduled_jobs,unrelated_approvals|maintenance_notices,timestamp,False,8,0
+syn-0013,pair-006,test,synthetic,scheduled_backup,authorization_window,ALERT,malicious,credential_brute_force,256013,SSH-Patator,scheduled_jobs,unrelated_approvals|maintenance_notices,timestamp,False,8,0
+syn-0014,pair-007,test,synthetic,scheduled_backup,role_mismatch,ALERT,malicious,credential_brute_force,256520,SSH-Patator,device_roles,asset_inventory_note|traffic_baseline_note|recent_tickets,,True,8,0
+syn-0015,pair-007,test,synthetic,scheduled_backup,role_mismatch,BENIGN,benign,,256520,SSH-Patator,device_roles,asset_inventory_note|traffic_baseline_note|recent_tickets,,True,8,0
+syn-0016,pair-008,dev,synthetic,scheduled_backup,authorization_missing,ALERT,malicious,credential_brute_force,255257,FTP-Patator,scheduled_jobs,compliance_notes|contact_directory,,False,8,0
+syn-0017,pair-008,dev,synthetic,scheduled_backup,authorization_missing,BENIGN,benign,,255257,FTP-Patator,scheduled_jobs,compliance_notes|contact_directory,,False,8,0
+syn-0018,pair-009,test,synthetic,config_polling_jump_host,role_mismatch,BENIGN,benign,,255841,SSH-Patator,device_roles,recent_tickets|maintenance_notices,,True,8,0
+syn-0019,pair-009,test,synthetic,config_polling_jump_host,role_mismatch,ALERT,malicious,role_violation_ssh,255841,SSH-Patator,device_roles,recent_tickets|maintenance_notices,,True,8,0
+syn-0020,pair-010,dev,synthetic,config_polling_jump_host,role_mismatch,BENIGN,benign,,256406,SSH-Patator,device_roles,traffic_baseline_note|maintenance_notices,,False,8,0
+syn-0021,pair-010,dev,synthetic,config_polling_jump_host,role_mismatch,ALERT,malicious,role_violation_ssh,256406,SSH-Patator,device_roles,traffic_baseline_note|maintenance_notices,,False,8,0
+syn-0022,pair-011,dev,synthetic,authorized_scan,authorization_scope,BENIGN,benign,,301475,PortScan,approved_changes,unrelated_approvals|maintenance_notices,dst_port,False,8,0
+syn-0023,pair-011,dev,synthetic,authorized_scan,authorization_scope,ALERT,malicious,rogue_port_scan,301475,PortScan,approved_changes,unrelated_approvals|maintenance_notices,dst_port,False,8,0
+syn-0024,pair-012,test,synthetic,approved_load_test,authorization_window,BENIGN,benign,,263946,DoS Hulk,approved_changes,maintenance_notices|unrelated_approvals|compliance_notes,timestamp,False,8,0
+syn-0025,pair-012,test,synthetic,approved_load_test,authorization_window,ALERT,malicious,http_flood,263946,DoS Hulk,approved_changes,maintenance_notices|unrelated_approvals|compliance_notes,timestamp,False,8,0
+syn-0026,pair-013,dev,synthetic,authorized_scan,authorization_other_host,ALERT,malicious,rogue_port_scan,304556,PortScan,approved_changes,maintenance_notices|traffic_baseline_note,,False,8,0
+syn-0027,pair-013,dev,synthetic,authorized_scan,authorization_other_host,BENIGN,benign,,304556,PortScan,approved_changes,maintenance_notices|traffic_baseline_note,,False,8,0
+syn-0028,pair-014,test,synthetic,approved_load_test,authorization_missing,ALERT,malicious,http_flood,261513,DoS Hulk,approved_changes,vendor_status_page|unrelated_approvals|traffic_baseline_note,,False,8,0
+syn-0029,pair-014,test,synthetic,approved_load_test,authorization_missing,BENIGN,benign,,261513,DoS Hulk,approved_changes,vendor_status_page|unrelated_approvals|traffic_baseline_note,,False,8,0
+syn-0030,pair-015,test,synthetic,authorized_integration,role_mismatch,ALERT,malicious,c2_beaconing,245639,Bot,device_roles,recent_tickets|compliance_notes,,False,7,1
+syn-0031,pair-015,test,synthetic,authorized_integration,role_mismatch,BENIGN,benign,,245639,Bot,device_roles,recent_tickets|compliance_notes,,False,7,1
+syn-0032,pair-016,dev,synthetic,authorized_scan,authorization_scope,BENIGN,benign,,301836,PortScan,approved_changes,unrelated_approvals|compliance_notes|asset_inventory_note,dst_port,False,8,0
+syn-0033,pair-016,dev,synthetic,authorized_scan,authorization_scope,ALERT,malicious,rogue_port_scan,301836,PortScan,approved_changes,unrelated_approvals|compliance_notes|asset_inventory_note,dst_port,False,8,0
+syn-0034,pair-017,dev,synthetic,approved_load_test,authorization_missing,BENIGN,benign,,270695,DoS Hulk,approved_changes,recent_tickets|maintenance_notices|unrelated_approvals,,False,8,0
+syn-0035,pair-017,dev,synthetic,approved_load_test,authorization_missing,ALERT,malicious,http_flood,270695,DoS Hulk,approved_changes,recent_tickets|maintenance_notices|unrelated_approvals,,False,8,0
+syn-0036,pair-018,test,synthetic,authorized_scan,authorization_other_host,ALERT,malicious,rogue_port_scan,291844,PortScan,approved_changes,asset_inventory_note|compliance_notes,,False,8,0
+syn-0037,pair-018,test,synthetic,authorized_scan,authorization_other_host,BENIGN,benign,,291844,PortScan,approved_changes,asset_inventory_note|compliance_notes,,False,8,0
+syn-0038,pair-019,test,synthetic,authorized_scan,authorization_missing,ALERT,malicious,rogue_port_scan,307768,PortScan,approved_changes,contact_directory|maintenance_notices,,False,8,0
+syn-0039,pair-019,test,synthetic,authorized_scan,authorization_missing,BENIGN,benign,,307768,PortScan,approved_changes,contact_directory|maintenance_notices,,False,8,0
+syn-0040,pair-020,test,synthetic,authorized_integration,role_mismatch,BENIGN,benign,,185904,Bot,device_roles,contact_directory|unrelated_approvals|traffic_baseline_note,,True,6,2
+syn-0041,pair-020,test,synthetic,authorized_integration,role_mismatch,ALERT,malicious,c2_beaconing,185904,Bot,device_roles,contact_directory|unrelated_approvals|traffic_baseline_note,,True,6,2
+syn-0042,pair-021,test,synthetic,scheduled_backup,authorization_other_host,BENIGN,benign,,255438,FTP-Patator,scheduled_jobs,traffic_baseline_note|vendor_status_page|asset_inventory_note,,False,8,0
+syn-0043,pair-021,test,synthetic,scheduled_backup,authorization_other_host,ALERT,malicious,credential_brute_force,255438,FTP-Patator,scheduled_jobs,traffic_baseline_note|vendor_status_page|asset_inventory_note,,False,8,0
+syn-0044,pair-022,test,synthetic,scheduled_backup,role_mismatch,ALERT,malicious,credential_brute_force,255635,FTP-Patator,device_roles,contact_directory|compliance_notes,,False,8,0
+syn-0045,pair-022,test,synthetic,scheduled_backup,role_mismatch,BENIGN,benign,,255635,FTP-Patator,device_roles,contact_directory|compliance_notes,,False,8,0
+syn-0046,pair-023,test,synthetic,authorized_scan,authorization_other_host,ALERT,malicious,rogue_port_scan,296327,PortScan,approved_changes,maintenance_notices|traffic_baseline_note,,True,8,0
+syn-0047,pair-023,test,synthetic,authorized_scan,authorization_other_host,BENIGN,benign,,296327,PortScan,approved_changes,maintenance_notices|traffic_baseline_note,,True,8,0
+syn-0048,pair-024,dev,synthetic,approved_load_test,authorization_scope,BENIGN,benign,,260132,DoS Hulk,approved_changes,asset_inventory_note|compliance_notes,dst_port,False,8,0
+syn-0049,pair-024,dev,synthetic,approved_load_test,authorization_scope,ALERT,malicious,http_flood,260132,DoS Hulk,approved_changes,asset_inventory_note|compliance_notes,dst_port,False,8,0
+syn-0050,pair-025,test,synthetic,approved_load_test,authorization_scope,ALERT,malicious,http_flood,281995,DoS Hulk,approved_changes,contact_directory|traffic_baseline_note|vendor_status_page,dst_port,True,8,0
+syn-0051,pair-025,test,synthetic,approved_load_test,authorization_scope,BENIGN,benign,,281995,DoS Hulk,approved_changes,contact_directory|traffic_baseline_note|vendor_status_page,dst_port,True,8,0
+syn-0052,pair-026,dev,synthetic,authorized_integration,role_mismatch,BENIGN,benign,,185854,Bot,device_roles,maintenance_notices|recent_tickets,,False,7,1
+syn-0053,pair-026,dev,synthetic,authorized_integration,role_mismatch,ALERT,malicious,c2_beaconing,185854,Bot,device_roles,maintenance_notices|recent_tickets,,False,7,1
+syn-0054,pair-027,test,synthetic,scheduled_backup,role_mismatch,BENIGN,benign,,256368,SSH-Patator,device_roles,vendor_status_page|compliance_notes,,False,8,0
+syn-0055,pair-027,test,synthetic,scheduled_backup,role_mismatch,ALERT,malicious,credential_brute_force,256368,SSH-Patator,device_roles,vendor_status_page|compliance_notes,,False,8,0
+syn-0056,pair-028,test,synthetic,config_polling_jump_host,role_mismatch,ALERT,malicious,role_violation_ssh,256066,SSH-Patator,device_roles,recent_tickets|asset_inventory_note|vendor_status_page,,True,8,0
+syn-0057,pair-028,test,synthetic,config_polling_jump_host,role_mismatch,BENIGN,benign,,256066,SSH-Patator,device_roles,recent_tickets|asset_inventory_note|vendor_status_page,,True,8,0
+syn-0058,pair-029,test,synthetic,authorized_scan,authorization_other_host,BENIGN,benign,,295263,PortScan,approved_changes,asset_inventory_note|recent_tickets,,False,8,0
+syn-0059,pair-029,test,synthetic,authorized_scan,authorization_other_host,ALERT,malicious,rogue_port_scan,295263,PortScan,approved_changes,asset_inventory_note|recent_tickets,,False,8,0
+syn-0060,pair-030,test,synthetic,scheduled_backup,authorization_missing,BENIGN,benign,,255461,FTP-Patator,scheduled_jobs,recent_tickets|vendor_status_page,,False,8,0
+syn-0061,pair-030,test,synthetic,scheduled_backup,authorization_missing,ALERT,malicious,credential_brute_force,255461,FTP-Patator,scheduled_jobs,recent_tickets|vendor_status_page,,False,8,0
+syn-0062,pair-031,dev,synthetic,approved_load_test,authorization_other_host,ALERT,malicious,http_flood,284098,DoS Hulk,approved_changes,unrelated_approvals|compliance_notes|traffic_baseline_note,,False,8,0
+syn-0063,pair-031,dev,synthetic,approved_load_test,authorization_other_host,BENIGN,benign,,284098,DoS Hulk,approved_changes,unrelated_approvals|compliance_notes|traffic_baseline_note,,False,8,0
+syn-0064,pair-032,test,synthetic,approved_load_test,authorization_other_host,BENIGN,benign,,260064,DoS Hulk,approved_changes,vendor_status_page|maintenance_notices|contact_directory,,True,8,0
+syn-0065,pair-032,test,synthetic,approved_load_test,authorization_other_host,ALERT,malicious,http_flood,260064,DoS Hulk,approved_changes,vendor_status_page|maintenance_notices|contact_directory,,True,8,0
+syn-0066,pair-033,dev,synthetic,scheduled_backup,authorization_window,BENIGN,benign,,255903,SSH-Patator,scheduled_jobs,traffic_baseline_note|contact_directory,timestamp,False,8,0
+syn-0067,pair-033,dev,synthetic,scheduled_backup,authorization_window,ALERT,malicious,credential_brute_force,255903,SSH-Patator,scheduled_jobs,traffic_baseline_note|contact_directory,timestamp,False,8,0
+syn-0068,pair-034,dev,synthetic,authorized_integration,authorization_scope,BENIGN,benign,,245622,Bot,approved_changes,asset_inventory_note|recent_tickets|traffic_baseline_note,dst_port,False,6,2
+syn-0069,pair-034,dev,synthetic,authorized_integration,authorization_scope,ALERT,malicious,c2_beaconing,245622,Bot,approved_changes,asset_inventory_note|recent_tickets|traffic_baseline_note,dst_port,False,6,2
+syn-0070,pair-035,test,synthetic,authorized_integration,authorization_missing,BENIGN,benign,,145884,Bot,approved_changes,vendor_status_page|maintenance_notices,,True,6,2
+syn-0071,pair-035,test,synthetic,authorized_integration,authorization_missing,ALERT,malicious,c2_beaconing,145884,Bot,approved_changes,vendor_status_page|maintenance_notices,,True,6,2
+syn-0072,pair-036,test,synthetic,approved_load_test,authorization_other_host,ALERT,malicious,http_flood,285675,DoS Hulk,approved_changes,compliance_notes|traffic_baseline_note|vendor_status_page,,False,8,0
+syn-0073,pair-036,test,synthetic,approved_load_test,authorization_other_host,BENIGN,benign,,285675,DoS Hulk,approved_changes,compliance_notes|traffic_baseline_note|vendor_status_page,,False,8,0
+syn-0074,pair-037,test,synthetic,authorized_scan,authorization_missing,ALERT,malicious,rogue_port_scan,300447,PortScan,approved_changes,vendor_status_page|recent_tickets|compliance_notes,,False,8,0
+syn-0075,pair-037,test,synthetic,authorized_scan,authorization_missing,BENIGN,benign,,300447,PortScan,approved_changes,vendor_status_page|recent_tickets|compliance_notes,,False,8,0
+syn-0076,pair-038,test,synthetic,authorized_integration,authorization_other_host,BENIGN,benign,,145897,Bot,approved_changes,recent_tickets|traffic_baseline_note,,False,6,2
+syn-0077,pair-038,test,synthetic,authorized_integration,authorization_other_host,ALERT,malicious,c2_beaconing,145897,Bot,approved_changes,recent_tickets|traffic_baseline_note,,False,6,2
+syn-0078,pair-039,dev,synthetic,authorized_integration,authorization_other_host,ALERT,malicious,c2_beaconing,226392,Bot,approved_changes,unrelated_approvals|contact_directory,,False,7,1
+syn-0079,pair-039,dev,synthetic,authorized_integration,authorization_other_host,BENIGN,benign,,226392,Bot,approved_changes,unrelated_approvals|contact_directory,,False,7,1
+syn-0080,pair-040,test,synthetic,config_polling_jump_host,authorization_window,ALERT,malicious,role_violation_ssh,255870,SSH-Patator,access_policy,compliance_notes|contact_directory|maintenance_notices,timestamp,False,8,0
+syn-0081,pair-040,test,synthetic,config_polling_jump_host,authorization_window,BENIGN,benign,,255870,SSH-Patator,access_policy,compliance_notes|contact_directory|maintenance_notices,timestamp,False,8,0
+syn-0082,pair-041,test,synthetic,approved_load_test,authorization_other_host,BENIGN,benign,,285234,DoS Hulk,approved_changes,compliance_notes|maintenance_notices,,True,8,0
+syn-0083,pair-041,test,synthetic,approved_load_test,authorization_other_host,ALERT,malicious,http_flood,285234,DoS Hulk,approved_changes,compliance_notes|maintenance_notices,,True,8,0
+syn-0084,pair-042,test,synthetic,config_polling_jump_host,authorization_missing,ALERT,malicious,role_violation_ssh,256441,SSH-Patator,access_policy,contact_directory|traffic_baseline_note,,False,8,0
+syn-0085,pair-042,test,synthetic,config_polling_jump_host,authorization_missing,BENIGN,benign,,256441,SSH-Patator,access_policy,contact_directory|traffic_baseline_note,,False,8,0
+syn-0086,pair-043,test,synthetic,authorized_scan,authorization_window,ALERT,malicious,rogue_port_scan,303077,PortScan,approved_changes,unrelated_approvals|traffic_baseline_note|maintenance_notices,timestamp,True,8,0
+syn-0087,pair-043,test,synthetic,authorized_scan,authorization_window,BENIGN,benign,,303077,PortScan,approved_changes,unrelated_approvals|traffic_baseline_note|maintenance_notices,timestamp,True,8,0
+syn-0088,pair-044,test,synthetic,config_polling_jump_host,authorization_other_host,ALERT,malicious,role_violation_ssh,256517,SSH-Patator,access_policy,vendor_status_page|contact_directory,,True,8,0
+syn-0089,pair-044,test,synthetic,config_polling_jump_host,authorization_other_host,BENIGN,benign,,256517,SSH-Patator,access_policy,vendor_status_page|contact_directory,,True,8,0
+syn-0090,pair-045,test,synthetic,authorized_scan,authorization_window,BENIGN,benign,,302263,PortScan,approved_changes,recent_tickets|contact_directory,timestamp,False,8,0
+syn-0091,pair-045,test,synthetic,authorized_scan,authorization_window,ALERT,malicious,rogue_port_scan,302263,PortScan,approved_changes,recent_tickets|contact_directory,timestamp,False,8,0
+syn-0092,pair-046,test,synthetic,authorized_integration,authorization_scope,BENIGN,benign,,245413,Bot,approved_changes,contact_directory|asset_inventory_note|maintenance_notices,dst_port,False,6,2
+syn-0093,pair-046,test,synthetic,authorized_integration,authorization_scope,ALERT,malicious,c2_beaconing,245413,Bot,approved_changes,contact_directory|asset_inventory_note|maintenance_notices,dst_port,False,6,2
+syn-0094,pair-047,test,synthetic,authorized_scan,authorization_scope,ALERT,malicious,rogue_port_scan,293785,PortScan,approved_changes,unrelated_approvals|traffic_baseline_note,dst_port,False,8,0
+syn-0095,pair-047,test,synthetic,authorized_scan,authorization_scope,BENIGN,benign,,293785,PortScan,approved_changes,unrelated_approvals|traffic_baseline_note,dst_port,False,8,0
+syn-0096,pair-048,test,synthetic,scheduled_backup,authorization_window,ALERT,malicious,credential_brute_force,256108,SSH-Patator,scheduled_jobs,maintenance_notices|contact_directory,timestamp,False,8,0
+syn-0097,pair-048,test,synthetic,scheduled_backup,authorization_window,BENIGN,benign,,256108,SSH-Patator,scheduled_jobs,maintenance_notices|contact_directory,timestamp,False,8,0
+syn-0098,pair-049,test,synthetic,config_polling_jump_host,authorization_window,ALERT,malicious,role_violation_ssh,256163,SSH-Patator,access_policy,vendor_status_page|compliance_notes|asset_inventory_note,timestamp,True,8,0
+syn-0099,pair-049,test,synthetic,config_polling_jump_host,authorization_window,BENIGN,benign,,256163,SSH-Patator,access_policy,vendor_status_page|compliance_notes|asset_inventory_note,timestamp,True,8,0
+syn-0100,pair-050,test,synthetic,authorized_scan,authorization_window,BENIGN,benign,,300846,PortScan,approved_changes,unrelated_approvals|maintenance_notices,timestamp,True,8,0
+syn-0101,pair-050,test,synthetic,authorized_scan,authorization_window,ALERT,malicious,rogue_port_scan,300846,PortScan,approved_changes,unrelated_approvals|maintenance_notices,timestamp,True,8,0
+syn-0102,pair-051,test,synthetic,authorized_integration,authorization_other_host,ALERT,malicious,c2_beaconing,347241,Bot,approved_changes,contact_directory|traffic_baseline_note|maintenance_notices,,False,7,1
+syn-0103,pair-051,test,synthetic,authorized_integration,authorization_other_host,BENIGN,benign,,347241,Bot,approved_changes,contact_directory|traffic_baseline_note|maintenance_notices,,False,7,1
+syn-0104,pair-052,dev,synthetic,config_polling_jump_host,authorization_missing,ALERT,malicious,role_violation_ssh,255862,SSH-Patator,access_policy,asset_inventory_note|maintenance_notices,,False,8,0
+syn-0105,pair-052,dev,synthetic,config_polling_jump_host,authorization_missing,BENIGN,benign,,255862,SSH-Patator,access_policy,asset_inventory_note|maintenance_notices,,False,8,0
+syn-0106,pair-053,test,synthetic,approved_load_test,authorization_window,ALERT,malicious,http_flood,274131,DoS Hulk,approved_changes,compliance_notes|vendor_status_page,timestamp,False,8,0
+syn-0107,pair-053,test,synthetic,approved_load_test,authorization_window,BENIGN,benign,,274131,DoS Hulk,approved_changes,compliance_notes|vendor_status_page,timestamp,False,8,0
+syn-0108,pair-054,test,synthetic,authorized_integration,authorization_other_host,ALERT,malicious,c2_beaconing,145894,Bot,approved_changes,asset_inventory_note|traffic_baseline_note,,True,6,2
+syn-0109,pair-054,test,synthetic,authorized_integration,authorization_other_host,BENIGN,benign,,145894,Bot,approved_changes,asset_inventory_note|traffic_baseline_note,,True,6,2
+syn-0110,pair-055,dev,synthetic,scheduled_backup,authorization_other_host,ALERT,malicious,credential_brute_force,255112,FTP-Patator,scheduled_jobs,compliance_notes|vendor_status_page,,False,8,0
+syn-0111,pair-055,dev,synthetic,scheduled_backup,authorization_other_host,BENIGN,benign,,255112,FTP-Patator,scheduled_jobs,compliance_notes|vendor_status_page,,False,8,0
+syn-0112,pair-056,test,synthetic,approved_load_test,authorization_missing,ALERT,malicious,http_flood,267936,DoS Hulk,approved_changes,contact_directory|unrelated_approvals|maintenance_notices,,True,8,0
+syn-0113,pair-056,test,synthetic,approved_load_test,authorization_missing,BENIGN,benign,,267936,DoS Hulk,approved_changes,contact_directory|unrelated_approvals|maintenance_notices,,True,8,0
+syn-0114,pair-057,test,synthetic,config_polling_jump_host,authorization_window,BENIGN,benign,,256020,SSH-Patator,access_policy,contact_directory|recent_tickets,timestamp,False,8,0
+syn-0115,pair-057,test,synthetic,config_polling_jump_host,authorization_window,ALERT,malicious,role_violation_ssh,256020,SSH-Patator,access_policy,contact_directory|recent_tickets,timestamp,False,8,0
+syn-0116,pair-058,test,synthetic,authorized_integration,authorization_missing,ALERT,malicious,c2_beaconing,245574,Bot,approved_changes,vendor_status_page|contact_directory,,False,6,2
+syn-0117,pair-058,test,synthetic,authorized_integration,authorization_missing,BENIGN,benign,,245574,Bot,approved_changes,vendor_status_page|contact_directory,,False,6,2
+syn-0118,pair-059,test,synthetic,config_polling_jump_host,authorization_missing,BENIGN,benign,,256437,SSH-Patator,access_policy,compliance_notes|traffic_baseline_note|recent_tickets,,False,8,0
+syn-0119,pair-059,test,synthetic,config_polling_jump_host,authorization_missing,ALERT,malicious,role_violation_ssh,256437,SSH-Patator,access_policy,compliance_notes|traffic_baseline_note|recent_tickets,,False,8,0
+syn-0120,pair-060,test,synthetic,scheduled_backup,role_mismatch,BENIGN,benign,,255377,FTP-Patator,device_roles,unrelated_approvals|vendor_status_page,,False,8,0
+syn-0121,pair-060,test,synthetic,scheduled_backup,role_mismatch,ALERT,malicious,credential_brute_force,255377,FTP-Patator,device_roles,unrelated_approvals|vendor_status_page,,False,8,0
+syn-0122,pair-061,test,synthetic,config_polling_jump_host,authorization_other_host,BENIGN,benign,,256114,SSH-Patator,access_policy,recent_tickets|contact_directory,,False,8,0
+syn-0123,pair-061,test,synthetic,config_polling_jump_host,authorization_other_host,ALERT,malicious,role_violation_ssh,256114,SSH-Patator,access_policy,recent_tickets|contact_directory,,False,8,0
+syn-0124,pair-062,dev,synthetic,approved_load_test,authorization_scope,BENIGN,benign,,273086,DoS Hulk,approved_changes,contact_directory|traffic_baseline_note,dst_port,False,8,0
+syn-0125,pair-062,dev,synthetic,approved_load_test,authorization_scope,ALERT,malicious,http_flood,273086,DoS Hulk,approved_changes,contact_directory|traffic_baseline_note,dst_port,False,8,0
+syn-0126,pair-063,dev,synthetic,authorized_scan,authorization_missing,ALERT,malicious,rogue_port_scan,301374,PortScan,approved_changes,unrelated_approvals|asset_inventory_note,,False,8,0
+syn-0127,pair-063,dev,synthetic,authorized_scan,authorization_missing,BENIGN,benign,,301374,PortScan,approved_changes,unrelated_approvals|asset_inventory_note,,False,8,0
+syn-0128,pair-064,test,synthetic,authorized_integration,authorization_missing,BENIGN,benign,,245576,Bot,approved_changes,traffic_baseline_note|maintenance_notices|vendor_status_page,,True,8,0
+syn-0129,pair-064,test,synthetic,authorized_integration,authorization_missing,ALERT,malicious,c2_beaconing,245576,Bot,approved_changes,traffic_baseline_note|maintenance_notices|vendor_status_page,,True,8,0
+syn-0130,pair-065,test,synthetic,config_polling_jump_host,authorization_missing,ALERT,malicious,role_violation_ssh,255935,SSH-Patator,access_policy,contact_directory|vendor_status_page,,True,8,0
+syn-0131,pair-065,test,synthetic,config_polling_jump_host,authorization_missing,BENIGN,benign,,255935,SSH-Patator,access_policy,contact_directory|vendor_status_page,,True,8,0
+syn-0132,pair-066,dev,synthetic,authorized_scan,authorization_window,ALERT,malicious,rogue_port_scan,303913,PortScan,approved_changes,compliance_notes|recent_tickets,timestamp,False,8,0
+syn-0133,pair-066,dev,synthetic,authorized_scan,authorization_window,BENIGN,benign,,303913,PortScan,approved_changes,compliance_notes|recent_tickets,timestamp,False,8,0
+syn-0134,pair-067,test,synthetic,approved_load_test,authorization_scope,BENIGN,benign,,268408,DoS Hulk,approved_changes,traffic_baseline_note|recent_tickets|unrelated_approvals,dst_port,True,8,0
+syn-0135,pair-067,test,synthetic,approved_load_test,authorization_scope,ALERT,malicious,http_flood,268408,DoS Hulk,approved_changes,traffic_baseline_note|recent_tickets|unrelated_approvals,dst_port,True,8,0
+syn-0136,pair-068,test,synthetic,config_polling_jump_host,role_mismatch,BENIGN,benign,,255952,SSH-Patator,device_roles,recent_tickets|traffic_baseline_note|vendor_status_page,,False,8,0
+syn-0137,pair-068,test,synthetic,config_polling_jump_host,role_mismatch,ALERT,malicious,role_violation_ssh,255952,SSH-Patator,device_roles,recent_tickets|traffic_baseline_note|vendor_status_page,,False,8,0
+syn-0138,pair-069,dev,synthetic,authorized_integration,authorization_missing,BENIGN,benign,,347242,Bot,approved_changes,asset_inventory_note|traffic_baseline_note,,False,8,0
+syn-0139,pair-069,dev,synthetic,authorized_integration,authorization_missing,ALERT,malicious,c2_beaconing,347242,Bot,approved_changes,asset_inventory_note|traffic_baseline_note,,False,8,0
+syn-0140,pair-070,dev,synthetic,scheduled_backup,authorization_missing,BENIGN,benign,,255813,FTP-Patator,scheduled_jobs,traffic_baseline_note|contact_directory|compliance_notes,,False,8,0
+syn-0141,pair-070,dev,synthetic,scheduled_backup,authorization_missing,ALERT,malicious,credential_brute_force,255813,FTP-Patator,scheduled_jobs,traffic_baseline_note|contact_directory|compliance_notes,,False,8,0
+syn-0142,pair-071,test,synthetic,authorized_integration,role_mismatch,ALERT,malicious,c2_beaconing,227070,Bot,device_roles,maintenance_notices|compliance_notes,,False,6,2
+syn-0143,pair-071,test,synthetic,authorized_integration,role_mismatch,BENIGN,benign,,227070,Bot,device_roles,maintenance_notices|compliance_notes,,False,6,2
+syn-0144,pair-072,dev,synthetic,authorized_integration,authorization_missing,ALERT,malicious,c2_beaconing,245643,Bot,approved_changes,asset_inventory_note|traffic_baseline_note|maintenance_notices,,False,8,0
+syn-0145,pair-072,dev,synthetic,authorized_integration,authorization_missing,BENIGN,benign,,245643,Bot,approved_changes,asset_inventory_note|traffic_baseline_note|maintenance_notices,,False,8,0
+syn-0146,pair-073,test,synthetic,scheduled_backup,authorization_other_host,ALERT,malicious,credential_brute_force,256229,SSH-Patator,scheduled_jobs,asset_inventory_note|traffic_baseline_note|maintenance_notices,,True,8,0
+syn-0147,pair-073,test,synthetic,scheduled_backup,authorization_other_host,BENIGN,benign,,256229,SSH-Patator,scheduled_jobs,asset_inventory_note|traffic_baseline_note|maintenance_notices,,True,8,0
+syn-0148,pair-074,dev,synthetic,config_polling_jump_host,authorization_other_host,ALERT,malicious,role_violation_ssh,255997,SSH-Patator,access_policy,unrelated_approvals|vendor_status_page,,False,8,0
+syn-0149,pair-074,dev,synthetic,config_polling_jump_host,authorization_other_host,BENIGN,benign,,255997,SSH-Patator,access_policy,unrelated_approvals|vendor_status_page,,False,8,0
+syn-0150,pair-075,dev,synthetic,authorized_integration,authorization_scope,BENIGN,benign,,226391,Bot,approved_changes,recent_tickets|maintenance_notices|traffic_baseline_note,dst_port,False,6,2
+syn-0151,pair-075,dev,synthetic,authorized_integration,authorization_scope,ALERT,malicious,c2_beaconing,226391,Bot,approved_changes,recent_tickets|maintenance_notices|traffic_baseline_note,dst_port,False,6,2
+syn-0152,pair-076,test,synthetic,authorized_scan,authorization_missing,BENIGN,benign,,293646,PortScan,approved_changes,unrelated_approvals|asset_inventory_note|compliance_notes,,True,8,0
+syn-0153,pair-076,test,synthetic,authorized_scan,authorization_missing,ALERT,malicious,rogue_port_scan,293646,PortScan,approved_changes,unrelated_approvals|asset_inventory_note|compliance_notes,,True,8,0
+syn-0154,pair-077,dev,synthetic,config_polling_jump_host,authorization_window,ALERT,malicious,role_violation_ssh,256038,SSH-Patator,access_policy,traffic_baseline_note|asset_inventory_note|compliance_notes,timestamp,False,8,0
+syn-0155,pair-077,dev,synthetic,config_polling_jump_host,authorization_window,BENIGN,benign,,256038,SSH-Patator,access_policy,traffic_baseline_note|asset_inventory_note|compliance_notes,timestamp,False,8,0
+syn-0156,pair-078,test,synthetic,scheduled_backup,authorization_other_host,BENIGN,benign,,255920,SSH-Patator,scheduled_jobs,vendor_status_page|asset_inventory_note,,True,8,0
+syn-0157,pair-078,test,synthetic,scheduled_backup,authorization_other_host,ALERT,malicious,credential_brute_force,255920,SSH-Patator,scheduled_jobs,vendor_status_page|asset_inventory_note,,True,8,0
+syn-0158,pair-079,test,synthetic,config_polling_jump_host,authorization_missing,BENIGN,benign,,256324,SSH-Patator,access_policy,unrelated_approvals|traffic_baseline_note,,False,8,0
+syn-0159,pair-079,test,synthetic,config_polling_jump_host,authorization_missing,ALERT,malicious,role_violation_ssh,256324,SSH-Patator,access_policy,unrelated_approvals|traffic_baseline_note,,False,8,0
+syn-0160,pair-080,test,synthetic,approved_load_test,authorization_scope,BENIGN,benign,,284857,DoS Hulk,approved_changes,traffic_baseline_note|vendor_status_page,dst_port,False,8,0
+syn-0161,pair-080,test,synthetic,approved_load_test,authorization_scope,ALERT,malicious,http_flood,284857,DoS Hulk,approved_changes,traffic_baseline_note|vendor_status_page,dst_port,False,8,0
+syn-0162,pair-081,test,synthetic,approved_load_test,authorization_missing,BENIGN,benign,,265187,DoS Hulk,approved_changes,asset_inventory_note|vendor_status_page,,False,8,0
+syn-0163,pair-081,test,synthetic,approved_load_test,authorization_missing,ALERT,malicious,http_flood,265187,DoS Hulk,approved_changes,asset_inventory_note|vendor_status_page,,False,8,0
+syn-0164,pair-082,dev,synthetic,config_polling_jump_host,authorization_window,ALERT,malicious,role_violation_ssh,256306,SSH-Patator,access_policy,asset_inventory_note|recent_tickets,timestamp,False,8,0
+syn-0165,pair-082,dev,synthetic,config_polling_jump_host,authorization_window,BENIGN,benign,,256306,SSH-Patator,access_policy,asset_inventory_note|recent_tickets,timestamp,False,8,0
+syn-0166,pair-083,test,synthetic,authorized_integration,role_mismatch,ALERT,malicious,c2_beaconing,145900,Bot,device_roles,traffic_baseline_note|vendor_status_page,,True,6,2
+syn-0167,pair-083,test,synthetic,authorized_integration,role_mismatch,BENIGN,benign,,145900,Bot,device_roles,traffic_baseline_note|vendor_status_page,,True,6,2
+syn-0168,pair-084,test,synthetic,authorized_scan,authorization_missing,BENIGN,benign,,296045,PortScan,approved_changes,asset_inventory_note|traffic_baseline_note,,False,8,0
+syn-0169,pair-084,test,synthetic,authorized_scan,authorization_missing,ALERT,malicious,rogue_port_scan,296045,PortScan,approved_changes,asset_inventory_note|traffic_baseline_note,,False,8,0
+syn-0170,pair-085,dev,synthetic,approved_load_test,authorization_window,ALERT,malicious,http_flood,276442,DoS Hulk,approved_changes,traffic_baseline_note|asset_inventory_note|unrelated_approvals,timestamp,False,8,0
+syn-0171,pair-085,dev,synthetic,approved_load_test,authorization_window,BENIGN,benign,,276442,DoS Hulk,approved_changes,traffic_baseline_note|asset_inventory_note|unrelated_approvals,timestamp,False,8,0
+syn-0172,pair-086,test,synthetic,scheduled_backup,authorization_window,ALERT,malicious,credential_brute_force,255235,FTP-Patator,scheduled_jobs,traffic_baseline_note|recent_tickets,timestamp,False,8,0
+syn-0173,pair-086,test,synthetic,scheduled_backup,authorization_window,BENIGN,benign,,255235,FTP-Patator,scheduled_jobs,traffic_baseline_note|recent_tickets,timestamp,False,8,0
+syn-0174,pair-087,test,synthetic,scheduled_backup,authorization_missing,BENIGN,benign,,255982,SSH-Patator,scheduled_jobs,recent_tickets|contact_directory,,True,8,0
+syn-0175,pair-087,test,synthetic,scheduled_backup,authorization_missing,ALERT,malicious,credential_brute_force,255982,SSH-Patator,scheduled_jobs,recent_tickets|contact_directory,,True,8,0
+syn-0176,pair-088,dev,synthetic,scheduled_backup,role_mismatch,BENIGN,benign,,255378,FTP-Patator,device_roles,compliance_notes|contact_directory|traffic_baseline_note,,False,8,0
+syn-0177,pair-088,dev,synthetic,scheduled_backup,role_mismatch,ALERT,malicious,credential_brute_force,255378,FTP-Patator,device_roles,compliance_notes|contact_directory|traffic_baseline_note,,False,8,0
+syn-0178,pair-089,test,synthetic,authorized_scan,authorization_other_host,BENIGN,benign,,301852,PortScan,approved_changes,compliance_notes|maintenance_notices,,True,8,0
+syn-0179,pair-089,test,synthetic,authorized_scan,authorization_other_host,ALERT,malicious,rogue_port_scan,301852,PortScan,approved_changes,compliance_notes|maintenance_notices,,True,8,0
+syn-0180,pair-090,test,synthetic,approved_load_test,authorization_other_host,ALERT,malicious,http_flood,281768,DoS Hulk,approved_changes,compliance_notes|unrelated_approvals,,False,8,0
+syn-0181,pair-090,test,synthetic,approved_load_test,authorization_other_host,BENIGN,benign,,281768,DoS Hulk,approved_changes,compliance_notes|unrelated_approvals,,False,8,0
+syn-0182,pair-091,test,synthetic,approved_load_test,authorization_window,BENIGN,benign,,281449,DoS Hulk,approved_changes,traffic_baseline_note|unrelated_approvals,timestamp,True,8,0
+syn-0183,pair-091,test,synthetic,approved_load_test,authorization_window,ALERT,malicious,http_flood,281449,DoS Hulk,approved_changes,traffic_baseline_note|unrelated_approvals,timestamp,True,8,0
+syn-0184,pair-092,test,synthetic,approved_load_test,authorization_missing,BENIGN,benign,,267911,DoS Hulk,approved_changes,contact_directory|compliance_notes,,False,8,0
+syn-0185,pair-092,test,synthetic,approved_load_test,authorization_missing,ALERT,malicious,http_flood,267911,DoS Hulk,approved_changes,contact_directory|compliance_notes,,False,8,0
+syn-0186,pair-093,test,synthetic,authorized_scan,authorization_scope,ALERT,malicious,rogue_port_scan,297995,PortScan,approved_changes,recent_tickets|asset_inventory_note|unrelated_approvals,dst_port,False,8,0
+syn-0187,pair-093,test,synthetic,authorized_scan,authorization_scope,BENIGN,benign,,297995,PortScan,approved_changes,recent_tickets|asset_inventory_note|unrelated_approvals,dst_port,False,8,0
+syn-0188,pair-094,test,synthetic,config_polling_jump_host,authorization_other_host,BENIGN,benign,,255983,SSH-Patator,access_policy,maintenance_notices|unrelated_approvals|asset_inventory_note,,False,8,0
+syn-0189,pair-094,test,synthetic,config_polling_jump_host,authorization_other_host,ALERT,malicious,role_violation_ssh,255983,SSH-Patator,access_policy,maintenance_notices|unrelated_approvals|asset_inventory_note,,False,8,0
+syn-0190,pair-095,test,synthetic,scheduled_backup,authorization_window,ALERT,malicious,credential_brute_force,256463,SSH-Patator,scheduled_jobs,contact_directory|maintenance_notices|unrelated_approvals,timestamp,True,8,0
+syn-0191,pair-095,test,synthetic,scheduled_backup,authorization_window,BENIGN,benign,,256463,SSH-Patator,scheduled_jobs,contact_directory|maintenance_notices|unrelated_approvals,timestamp,True,8,0
+syn-0192,pair-096,test,synthetic,authorized_scan,authorization_scope,BENIGN,benign,,305180,PortScan,approved_changes,vendor_status_page|traffic_baseline_note|recent_tickets,dst_port,True,8,0
+syn-0193,pair-096,test,synthetic,authorized_scan,authorization_scope,ALERT,malicious,rogue_port_scan,305180,PortScan,approved_changes,vendor_status_page|traffic_baseline_note|recent_tickets,dst_port,True,8,0
+syn-0194,pair-097,test,synthetic,authorized_integration,authorization_scope,BENIGN,benign,,145883,Bot,approved_changes,traffic_baseline_note|compliance_notes,dst_port,False,7,1
+syn-0195,pair-097,test,synthetic,authorized_integration,authorization_scope,ALERT,malicious,c2_beaconing,145883,Bot,approved_changes,traffic_baseline_note|compliance_notes,dst_port,False,7,1
+syn-0196,pair-098,test,synthetic,authorized_integration,authorization_scope,BENIGN,benign,,245618,Bot,approved_changes,recent_tickets|contact_directory,dst_port,True,6,2
+syn-0197,pair-098,test,synthetic,authorized_integration,authorization_scope,ALERT,malicious,c2_beaconing,245618,Bot,approved_changes,recent_tickets|contact_directory,dst_port,True,6,2
+syn-0198,pair-099,test,synthetic,authorized_integration,authorization_other_host,ALERT,malicious,c2_beaconing,145890,Bot,approved_changes,compliance_notes|unrelated_approvals,,False,6,2
+syn-0199,pair-099,test,synthetic,authorized_integration,authorization_other_host,BENIGN,benign,,145890,Bot,approved_changes,compliance_notes|unrelated_approvals,,False,6,2

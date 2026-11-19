@@ -1,0 +1,140 @@
+{
+  "real_headline": {
+    "rows": [
+      {
+        "set": "real_headline",
+        "level": "0%",
+        "cells": 44000,
+        "corrupted": 0,
+        "share": 0.0,
+        "drop": 0,
+        "blur": 0,
+        "conflict": 0,
+        "deterministic": true,
+        "context_untouched": true
+      },
+      {
+        "set": "real_headline",
+        "level": "10%",
+        "cells": 44000,
+        "corrupted": 4500,
+        "share": 0.1023,
+        "drop": 2994,
+        "blur": 1066,
+        "conflict": 440,
+        "deterministic": true,
+        "context_untouched": true
+      },
+      {
+        "set": "real_headline",
+        "level": "30%",
+        "cells": 44000,
+        "corrupted": 13000,
+        "share": 0.2955,
+        "drop": 8613,
+        "blur": 3094,
+        "conflict": 1293,
+        "deterministic": true,
+        "context_untouched": true
+      },
+      {
+        "set": "real_headline",
+        "level": "50%",
+        "cells": 44000,
+        "corrupted": 22000,
+        "share": 0.5,
+        "drop": 14592,
+        "blur": 5243,
+        "conflict": 2165,
+        "deterministic": true,
+        "context_untouched": true
+      }
+    ],
+    "nested_problems": [],
+    "records_match_store": true,
+    "sample_checked": 400,
+    "anon_has_same_cells": true,
+    "hashes": {
+      "0%": "4f53cda18c2baa0c",
+      "10%": "9e66e785c5751c31",
+      "30%": "ff2b4f6697787c3f",
+      "50%": "723b2c9b25e9d2a1"
+    }
+  },
+  "synthetic": {
+    "rows": [
+      {
+        "set": "synthetic",
+        "level": "0%",
+        "cells": 16962,
+        "corrupted": 0,
+        "share": 0.0,
+        "drop": 0,
+        "blur": 0,
+        "conflict": 0,
+        "deterministic": true,
+        "context_untouched": true,
+        "decisive_event_field_hit": 0
+      },
+      {
+        "set": "synthetic",
+        "level": "10%",
+        "cells": 16962,
+        "corrupted": 1742,
+        "share": 0.1027,
+        "drop": 1146,
+        "blur": 418,
+        "conflict": 178,
+        "deterministic": true,
+        "context_untouched": true,
+        "decisive_event_field_hit": 43
+      },
+      {
+        "set": "synthetic",
+        "level": "30%",
+        "cells": 16962,
+        "corrupted": 5026,
+        "share": 0.2963,
+        "drop": 3306,
+        "blur": 1225,
+        "conflict": 495,
+        "deterministic": true,
+        "context_untouched": true,
+        "decisive_event_field_hit": 69
+      },
+      {
+        "set": "synthetic",
+        "level": "50%",
+        "cells": 16962,
+        "corrupted": 8476,
+        "share": 0.4997,
+        "drop": 5565,
+        "blur": 2087,
+        "conflict": 824,
+        "deterministic": true,
+        "context_untouched": true,
+        "decisive_event_field_hit": 70
+      }
+    ],
+    "nested_problems": [],
+    "records_match_store": true,
+    "sample_checked": 404,
+    "anon_has_same_cells": true,
+    "hashes": {
+      "0%": "4f53cda18c2baa0c",
+      "10%": "24872068f11a20a7",
+      "30%": "e8b24a167000313f",
+      "50%": "c4d655ca0201c511"
+    }
+  },
+  "context_withholding": {
+    "scenarios": 200,
+    "decisive key hidden in the withheld view": 200,
+    "catalogue record_types_available still visible": 200,
+    "still hidden after 30% event corruption": 200,
+    "store.request_context returns the key": 200,
+    "empty list stays visible when NOT withheld": 200,
+    "other context keys unchanged by withholding": 200,
+    "requests_logged": 200
+  }
+}

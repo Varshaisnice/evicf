@@ -1,0 +1,522 @@
+====================================================================================================
+CASE scn-0483 | system=evicf | ip_mode=anon | corruption=0% | context_withheld=False | backend=gemini model=gemini-3.5-flash-lite
+====================================================================================================
+
+CASE FILE (what the model was given)
+context:
+{
+  "source_dataset": "CIC-IDS2017"
+}
+events (time = offset from the first event):
+  time       src     sport  dst     dport  proto  dur_us    fwd_pk  bwd_pk  fwd_by  bwd_by
+  +00:00:00  host-A  47044  host-B  80     TCP    34211722  203     104     43951   72194
+  +00:00:00  host-A  47082  host-B  80     TCP    5290970   3       1       0       0
+  +00:00:00  host-A  46536  host-B  80     TCP    72        1       1       0       0
+  +00:00:00  host-A  47102  host-B  80     TCP    5039045   3       1       0       0
+  +00:00:00  host-A  47122  host-B  80     TCP    5782435   3       1       0       0
+  +00:00:00  host-A  47160  host-B  80     TCP    5270836   3       1       0       0
+  +00:00:00  host-A  47024  host-B  80     TCP    64        1       1       0       0
+  +00:00:00  host-A  47180  host-B  80     TCP    5005090   3       1       0       0
+
+--- model call 1: analyst | 2.4 s | in 2322 / out 442 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.
+Decide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+The context contains only: source_dataset. A key such as source_dataset only names where the data came from; it is not evidence.
+This case has NO authorisation records of any kind (no device roles, approved changes, scheduled jobs or access policy exist for it), so there is
+nothing to look up and nothing to request. Judge the activity from the events alone: what the flows look like (ports, counts, timing, sizes,
+repetition). Gaps can only be about event cells (missing, blurred or conflicting values); never list a record type as a gap and never ask for one.
+Choose ABSTAIN only if an event cell you really need is missing or blurred.
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+Verdicts:
+- ALERT: the activity looks malicious and the evidence you cite supports it.
+- BENIGN: an innocent explanation is supported by the evidence you cite.
+- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.
+
+Citations: every claim you rely on must be cited as
+  {"kind":"event","event_id":"<id>","field":"<field>","value":<exactly what the case file shows>}   or
+  {"kind":"context","key":"<context key>","value":<what that record shows>}.
+For a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.
+
+Gaps: things you cannot see but need. Use {"kind":"field","name":"<event field>","event_id":"<id>","why":"...","blocking":true} for
+an event cell, or {"kind":"context","name":"<record type>","why":"...","blocking":true} for a record type. Set blocking to true when
+the verdict could change once it becomes known.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: analyst
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "scn-0483",
+  "context": {
+    "source_dataset": "CIC-IDS2017"
+  },
+  "events": [
+    {
+      "event_id": "scn-0483-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47044,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 34211722,
+      "fwd_pkts": 203,
+      "bwd_pkts": 104,
+      "fwd_bytes": 43951,
+      "bwd_bytes": 72194,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47082,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5290970,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 46536,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47102,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5039045,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47122,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5782435,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47160,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5270836,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47024,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 64,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47180,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5005090,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+EVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)
+<<<EVIDENCE>>>
+(none yet)
+<<<END_EVIDENCE>>>
+
+Reply with JSON of this shape:
+{"narrative": "2-3 sentences: what happened",
+ "hypotheses": [{"kind":"benign","explanation":"..."},{"kind":"malicious","explanation":"..."}],
+ "verdict": "ALERT|BENIGN|ABSTAIN",
+ "rationale": "one or two sentences",
+ "citations": [ ... ],
+ "gaps": [ ... ]}
+
+REPLY:
+{
+  "narrative": "Host-A initiates multiple TCP connections to port 80 on host-B concurrently with identical timestamps. Several connections feature very short durations and zero forward and backward payload bytes, while one connection handles regular HTTP traffic.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "Standard web browsing or connection pooling attempting to reach a web server on host-B, resulting in some failed or aborted handshake attempts."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "Port scanning or automated probing activity directed at port 80 on host-B."
+    }
+  ],
+  "verdict": "ABSTAIN",
+  "rationale": "The simultaneous TCP connection attempts to port 80 with zero-byte payloads could indicate benign application behavior or automated scanning, but the available event fields are insufficient to distinguish between them.",
+  "citations": [
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e00",
+      "field": "dst_port",
+      "value": 80
+    },
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e01",
+      "field": "fwd_bytes",
+      "value": 0
+    },
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e02",
+      "field": "duration_us",
+      "value": 72
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "context",
+      "name": "payload_analysis",
+      "why": "Application-layer payloads or connection state details are needed to determine if the zero-byte flows are failed handshakes, probes, or keep-alives.",
+      "blocking": true
+    }
+  ]
+}
+
+--- verifier (plain code): OK, every claim supported
+
+--- model call 2: requester | 1.5 s | in 2672 / out 42 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Evidence Requester in a network-log investigation. The Analyst could not decide, or its conclusion depends on details it
+cannot see. You may ask the log store for extra records. Choose the SINGLE most useful record first: the one that would most
+change or settle the verdict.
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+The context contains only: source_dataset. A key such as source_dataset only names where the data came from; it is not evidence.
+This case has NO authorisation records of any kind (no device roles, approved changes, scheduled jobs or access policy exist for it), so there is
+nothing to look up and nothing to request. Judge the activity from the events alone: what the flows look like (ports, counts, timing, sizes,
+repetition). Gaps can only be about event cells (missing, blurred or conflicting values); never list a record type as a gap and never ask for one.
+Choose ABSTAIN only if an event cell you really need is missing or blurred.
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+A request is either
+  {"kind":"field","name":"<event field>","event_id":"<id>","reason":"..."}    for one cell of one event
+  (event fields: timestamp, src_ip, src_port, dst_ip, dst_port, protocol, duration_us, fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes), or
+  {"kind":"context","name":"<record type>","reason":"..."}    for a whole record type that is missing from the context
+  (the name must be listed in record_types_available). Do not request a record type that is already visible (an empty list is an
+  answer, not a gap). Ask for at most 3 things, most useful first.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: requester
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "scn-0483",
+  "context": {
+    "source_dataset": "CIC-IDS2017"
+  },
+  "events": [
+    {
+      "event_id": "scn-0483-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47044,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 34211722,
+      "fwd_pkts": 203,
+      "bwd_pkts": 104,
+      "fwd_bytes": 43951,
+      "bwd_bytes": 72194,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47082,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5290970,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 46536,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47102,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5039045,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47122,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5782435,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47160,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5270836,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47024,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 64,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47180,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5005090,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+ANALYST CONCLUSION
+<<<ANALYST>>>
+{
+  "narrative": "Host-A initiates multiple TCP connections to port 80 on host-B concurrently with identical timestamps. Several connections feature very short durations and zero forward and backward payload bytes, while one connection handles regular HTTP traffic.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "Standard web browsing or connection pooling attempting to reach a web server on host-B, resulting in some failed or aborted handshake attempts."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "Port scanning or automated probing activity directed at port 80 on host-B."
+    }
+  ],
+  "verdict": "ABSTAIN",
+  "rationale": "The simultaneous TCP connection attempts to port 80 with zero-byte payloads could indicate benign application behavior or automated scanning, but the available event fields are insufficient to distinguish between them.",
+  "citations": [
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e00",
+      "field": "dst_port",
+      "key": null,
+      "value": 80
+    },
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e01",
+      "field": "fwd_bytes",
+      "key": null,
+      "value": 0
+    },
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e02",
+      "field": "duration_us",
+      "key": null,
+      "value": 72
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "context",
+      "name": "payload_analysis",
+      "event_id": null,
+      "why": "Application-layer payloads or connection state details are needed to determine if the zero-byte flows are failed handshakes, probes, or keep-alives.",
+      "blocking": true
+    }
+  ]
+}
+<<<END_ANALYST>>>
+
+WHAT-IF RESULTS
+<<<WHATIF>>>
+(not run yet: the Analyst is waiting for evidence)
+<<<END_WHATIF>>>
+
+Reply with JSON of this shape:
+{"requests": [{"kind":"context","name":"<record type>","reason":"..."}]}
+
+REPLY:
+{
+  "requests": [
+    {
+      "kind": "context",
+      "name": "payload_analysis",
+      "reason": "Inspect application-layer payloads and connection state details to determine the nature of the zero-byte flows."
+    }
+  ]
+}
+
+--- evidence request, round 1: context payload_analysis -> NOT FOUND / not a valid request
+      value: null
+
+FINAL
+  verdict: ABSTAIN   (model said: ABSTAIN; passes: 1)
+  rationale: The simultaneous TCP connection attempts to port 80 with zero-byte payloads could indicate benign application behavior or automated scanning, but the available event fields are insufficient to distinguish between them.
+  minimal evidence: ['scn-0483-e00', 'scn-0483-e01', 'scn-0483-e02']
+  stability: 0 irrelevant changes tested, 0 flips
+  gate: R3 the Analyst cannot decide (payload_analysis)
+  usage: 2 calls, 4994 in / 484 out tokens (0 reasoning), 3.9 s of model time, 0 cache hits, estimated cost $0.0056 (UNVERIFIED prices)
+
+ANSWER KEY (never shown to the model)
+  expected: ALERT | label malicious | family Web Attack - Brute Force | template None | factor None
+  decisive context keys: [] | corrupted cells: 0 | RESULT: NOT correct

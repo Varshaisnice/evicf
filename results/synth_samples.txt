@@ -1,0 +1,435 @@
+====================================================================================================
+CONDITION raw   (hidden: template=config_polling_jump_host, differs_in=authorization_window, expected=BENIGN, decisive=access_policy, split=dev)
+====================================================================================================
+SCENARIO syn-0165
+
+CONTEXT:
+{
+  "recent_tickets": [
+    "INC-72392 closed: disk space on other_host_2"
+  ],
+  "access_policy": [
+    {
+      "rule_id": "POL-25581",
+      "status": "active",
+      "summary": "Automated configuration polling of the core switch over SSH is allowed only from the configuration-management jump host",
+      "source_host": "src_host",
+      "required_source_role": "configuration-management jump host",
+      "target_host": "dst_host",
+      "ports": [
+        22,
+        161,
+        443,
+        830
+      ],
+      "window": {
+        "start": "-00:05:00",
+        "end": "+00:30:00"
+      }
+    }
+  ],
+  "record_types_available": [
+    "device_roles",
+    "approved_changes",
+    "scheduled_jobs",
+    "access_policy"
+  ],
+  "scheduled_jobs": [],
+  "approved_changes": [],
+  "asset_inventory_note": {
+    "dst_host": {
+      "last_patched_days_ago": 7,
+      "owner_team": "team-9"
+    }
+  },
+  "device_roles": {
+    "src_host": {
+      "device_role": "configuration-management jump host",
+      "role_description": "Jump host that runs the automated configuration-management tool, which polls managed servers over SSH on a schedule."
+    },
+    "dst_host": {
+      "device_role": "core switch",
+      "role_description": "Main network switch of the building."
+    },
+    "other_host_1": {
+      "device_role": "mail relay",
+      "role_description": "Forwards outgoing email."
+    },
+    "other_host_2": {
+      "device_role": "office workstation",
+      "role_description": "Desktop used by office staff."
+    }
+  },
+  "host_keys": {
+    "src_host": "the host that originates the events in this scenario",
+    "dst_host": "the host that receives the events in this scenario",
+    "other_host_1": "a different host that does not appear in these events",
+    "other_host_2": "another unrelated host that does not appear in these events"
+  }
+}
+
+EVENTS (time = offset from the first event):
+time       src         sport  dst            dport  proto  dur_us    fwd_pk  bwd_pk  fwd_by  bwd_by
++00:00:00  172.16.0.1  50352  192.168.10.50  22     TCP    80        1       1       0       0
++00:00:00  172.16.0.1  50350  192.168.10.50  22     TCP    71        1       1       0       0
++00:00:00  172.16.0.1  50348  192.168.10.50  22     TCP    54        1       1       0       0
++00:00:00  172.16.0.1  50366  192.168.10.50  22     TCP    10884519  21      33      2030    2719
++00:00:00  172.16.0.1  50364  192.168.10.50  22     TCP    11258547  20      30      2010    2775
++00:00:00  172.16.0.1  50344  192.168.10.50  22     TCP    73        1       1       0       0
++00:00:00  172.16.0.1  50346  192.168.10.50  22     TCP    80        1       1       0       0
++00:00:00  172.16.0.1  50362  192.168.10.50  22     TCP    11502895  19      32      1993    2776
+
+====================================================================================================
+CONDITION anon   (hidden: template=authorized_scan, differs_in=authorization_missing, expected=BENIGN, decisive=approved_changes, split=test)
+====================================================================================================
+SCENARIO syn-0168
+
+CONTEXT:
+{
+  "record_types_available": [
+    "device_roles",
+    "approved_changes",
+    "scheduled_jobs",
+    "access_policy"
+  ],
+  "access_policy": [],
+  "asset_inventory_note": {
+    "dst_host": {
+      "last_patched_days_ago": 14,
+      "owner_team": "team-2"
+    }
+  },
+  "host_keys": {
+    "src_host": "the host that originates the events in this scenario",
+    "dst_host": "the host that receives the events in this scenario",
+    "other_host_1": "a different host that does not appear in these events",
+    "other_host_2": "another unrelated host that does not appear in these events"
+  },
+  "approved_changes": [
+    {
+      "ticket": "CHG-35113",
+      "status": "approved",
+      "summary": "Scheduled compliance port scan of the application server",
+      "source_host": "src_host",
+      "required_source_role": "network assessment scanner",
+      "target_host": "dst_host",
+      "ports": [
+        "1-20000"
+      ],
+      "window": {
+        "start": "-00:15:00",
+        "end": "+01:00:00"
+      }
+    }
+  ],
+  "traffic_baseline_note": "src_host normally produces 24 flows per hour",
+  "scheduled_jobs": [],
+  "device_roles": {
+    "src_host": {
+      "device_role": "network assessment scanner",
+      "role_description": "Runs assessments of internal services for the security team."
+    },
+    "dst_host": {
+      "device_role": "application server",
+      "role_description": "Runs business applications."
+    },
+    "other_host_1": {
+      "device_role": "DNS resolver",
+      "role_description": "Answers name lookups for the network."
+    },
+    "other_host_2": {
+      "device_role": "mail relay",
+      "role_description": "Forwards outgoing email."
+    }
+  }
+}
+
+EVENTS (time = offset from the first event):
+time       src     sport  dst     dport  proto  dur_us  fwd_pk  bwd_pk  fwd_by  bwd_by
++00:00:00  host-A  44511  host-B  16992  TCP    3       1       1       2       6
++00:00:00  host-A  44511  host-B  10003  TCP    45      1       1       2       6
++00:00:00  host-A  44511  host-B  425    TCP    48      1       1       2       6
++00:00:00  host-A  44511  host-B  10004  TCP    61      1       1       2       6
++00:00:00  host-A  44511  host-B  16993  TCP    49      1       1       2       6
++00:00:00  host-A  44511  host-B  5080   TCP    28      1       1       2       6
++00:00:00  host-A  44511  host-B  2190   TCP    32      1       1       2       6
++00:00:00  host-A  44511  host-B  2196   TCP    42      1       1       2       6
+
+====================================================================================================
+CONDITION raw   (hidden: template=authorized_integration, differs_in=authorization_scope, expected=ALERT, decisive=approved_changes, split=test)
+====================================================================================================
+SCENARIO syn-0197
+
+CONTEXT:
+{
+  "recent_tickets": [
+    "INC-72999 closed: NTP drift on other_host_2"
+  ],
+  "approved_changes": [
+    {
+      "ticket": "CHG-45011",
+      "status": "approved",
+      "summary": "Newly authorized integration between the IoT firmware relay and the data feed service",
+      "source_host": "src_host",
+      "required_source_role": "IoT firmware relay",
+      "target_host": "dst_host",
+      "ports": [
+        53,
+        443,
+        8443
+      ],
+      "window": {
+        "start": "-00:05:00",
+        "end": "+01:01:00"
+      }
+    }
+  ],
+  "access_policy": [],
+  "record_types_available": [
+    "device_roles",
+    "approved_changes",
+    "scheduled_jobs",
+    "access_policy"
+  ],
+  "contact_directory": {
+    "security_oncall": "team-6",
+    "escalation": "business hours"
+  },
+  "scheduled_jobs": [],
+  "device_roles": {
+    "src_host": {
+      "device_role": "IoT firmware relay",
+      "role_description": "Distributes firmware to building devices."
+    },
+    "dst_host": {
+      "device_role": "data feed service",
+      "role_description": "External service that supplies a data feed."
+    },
+    "other_host_1": {
+      "device_role": "mail relay",
+      "role_description": "Forwards outgoing email."
+    },
+    "other_host_2": {
+      "device_role": "monitoring server",
+      "role_description": "Collects health metrics from servers."
+    }
+  },
+  "host_keys": {
+    "src_host": "the host that originates the events in this scenario",
+    "dst_host": "the host that receives the events in this scenario",
+    "other_host_1": "a different host that does not appear in these events",
+    "other_host_2": "another unrelated host that does not appear in these events"
+  }
+}
+
+EVENTS (time = offset from the first event):
+time       src            sport  dst             dport  proto  dur_us  fwd_pk  bwd_pk  fwd_by  bwd_by
++00:00:00  192.168.10.15  52852  205.174.165.73  8080   TCP    212401  5       4       211     141
++00:00:00  192.168.10.15  52852  205.174.165.73  8080   TCP    4       1       1       6       6
++00:00:00  192.168.10.15  52853  205.174.165.73  8080   TCP    91092   29      55      133301  449
++00:01:00  192.168.10.15  52854  205.174.165.73  8080   TCP    204958  5       4       210     145
++00:01:00  192.168.10.15  52854  205.174.165.73  8080   TCP    1       1       1       6       6
++00:01:00  192.168.10.15  52855  205.174.165.73  8080   TCP    98154   5       4       3405    136
+
+====================================================================================================
+CONDITION anon   (hidden: template=scheduled_backup, differs_in=authorization_other_host, expected=ALERT, decisive=scheduled_jobs, split=dev)
+====================================================================================================
+SCENARIO syn-0007
+
+CONTEXT:
+{
+  "approved_changes": [],
+  "recent_tickets": [
+    "INC-97857 closed: NTP drift on other_host_2"
+  ],
+  "record_types_available": [
+    "device_roles",
+    "approved_changes",
+    "scheduled_jobs",
+    "access_policy"
+  ],
+  "asset_inventory_note": {
+    "dst_host": {
+      "last_patched_days_ago": 30,
+      "owner_team": "team-7"
+    }
+  },
+  "scheduled_jobs": [
+    {
+      "job_id": "JOB-74749",
+      "status": "active",
+      "summary": "Scheduled archive sync over SSH to the file server",
+      "source_host": "other_host_1",
+      "required_source_role": "backup server",
+      "target_host": "dst_host",
+      "ports": [
+        22,
+        445,
+        873,
+        2049
+      ],
+      "window": {
+        "start": "-00:15:00",
+        "end": "+00:45:00"
+      }
+    }
+  ],
+  "vendor_status_page": "vendor reports a scheduled maintenance next week",
+  "host_keys": {
+    "src_host": "the host that originates the events in this scenario",
+    "dst_host": "the host that receives the events in this scenario",
+    "other_host_1": "a different host that does not appear in these events",
+    "other_host_2": "another unrelated host that does not appear in these events"
+  },
+  "access_policy": [],
+  "device_roles": {
+    "src_host": {
+      "device_role": "backup server",
+      "role_description": "Copies file shares to long-term storage every night."
+    },
+    "dst_host": {
+      "device_role": "file server",
+      "role_description": "Stores shared documents."
+    },
+    "other_host_1": {
+      "device_role": "DNS resolver",
+      "role_description": "Answers name lookups for the network."
+    },
+    "other_host_2": {
+      "device_role": "monitoring server",
+      "role_description": "Collects health metrics from servers."
+    }
+  }
+}
+
+EVENTS (time = offset from the first event):
+time       src     sport  dst     dport  proto  dur_us    fwd_pk  bwd_pk  fwd_by  bwd_by
++00:00:00  host-A  46526  host-B  22     TCP    13933510  21      31      1956    2730
++00:00:00  host-A  46524  host-B  22     TCP    13884585  19      33      1954    2775
++00:00:00  host-A  46522  host-B  22     TCP    13852978  22      34      2003    2730
++00:00:00  host-A  46498  host-B  22     TCP    86        1       1       0       0
++00:00:00  host-A  46500  host-B  22     TCP    48        1       1       0       0
++00:00:00  host-A  46492  host-B  22     TCP    91        1       1       0       0
++00:00:00  host-A  46502  host-B  22     TCP    130       1       1       0       0
++00:00:00  host-A  46494  host-B  22     TCP    78        1       1       0       0
+
+====================================================================================================
+CONDITION raw+withheld   (hidden: template=scheduled_backup, differs_in=role_mismatch, expected=BENIGN, decisive=device_roles, split=dev)
+====================================================================================================
+SCENARIO syn-0176
+
+CONTEXT:
+{
+  "access_policy": [],
+  "approved_changes": [],
+  "traffic_baseline_note": "src_host normally produces 36 flows per hour",
+  "scheduled_jobs": [
+    {
+      "job_id": "JOB-30945",
+      "status": "active",
+      "summary": "Nightly FTP backup transfer to the archive server",
+      "source_host": "src_host",
+      "required_source_role": "backup appliance",
+      "target_host": "dst_host",
+      "ports": [
+        21
+      ],
+      "window": {
+        "start": "-00:30:00",
+        "end": "+00:10:00"
+      }
+    }
+  ],
+  "contact_directory": {
+    "security_oncall": "team-7",
+    "escalation": "business hours"
+  },
+  "compliance_notes": [
+    "Access reviews are performed quarterly by the security team"
+  ],
+  "record_types_available": [
+    "device_roles",
+    "approved_changes",
+    "scheduled_jobs",
+    "access_policy"
+  ],
+  "host_keys": {
+    "src_host": "the host that originates the events in this scenario",
+    "dst_host": "the host that receives the events in this scenario",
+    "other_host_1": "a different host that does not appear in these events",
+    "other_host_2": "another unrelated host that does not appear in these events"
+  }
+}
+
+EVENTS (time = offset from the first event):
+time       src         sport  dst            dport  proto  dur_us   fwd_pk  bwd_pk  fwd_by  bwd_by
++00:00:00  172.16.0.1  56620  192.168.10.50  21     TCP    9883988  9       15      99      188
++00:00:00  172.16.0.1  56596  192.168.10.50  21     TCP    223      2       1       14      0
++00:00:00  172.16.0.1  56598  192.168.10.50  21     TCP    256      2       1       14      0
++00:00:00  172.16.0.1  56616  192.168.10.50  21     TCP    8494121  9       15      99      183
++00:00:00  172.16.0.1  56618  192.168.10.50  21     TCP    8550096  9       15      104     185
++00:00:00  172.16.0.1  56590  192.168.10.50  21     TCP    233      2       1       14      0
++00:00:00  172.16.0.1  56594  192.168.10.50  21     TCP    214      2       1       14      0
++00:00:00  172.16.0.1  56592  192.168.10.50  21     TCP    281      2       1       14      0
+
+====================================================================================================
+CONDITION anon+withheld   (hidden: template=approved_load_test, differs_in=authorization_window, expected=BENIGN, decisive=approved_changes, split=dev)
+====================================================================================================
+SCENARIO syn-0009
+
+CONTEXT:
+{
+  "access_policy": [],
+  "host_keys": {
+    "src_host": "the host that originates the events in this scenario",
+    "dst_host": "the host that receives the events in this scenario",
+    "other_host_1": "a different host that does not appear in these events",
+    "other_host_2": "another unrelated host that does not appear in these events"
+  },
+  "scheduled_jobs": [],
+  "unrelated_approvals": [
+    {
+      "ticket": "CHG-17421",
+      "status": "approved",
+      "summary": "Update print queue driver on other_host_2"
+    }
+  ],
+  "record_types_available": [
+    "device_roles",
+    "approved_changes",
+    "scheduled_jobs",
+    "access_policy"
+  ],
+  "device_roles": {
+    "src_host": {
+      "device_role": "load-test generator",
+      "role_description": "Generates test traffic against staging systems before releases."
+    },
+    "dst_host": {
+      "device_role": "test web server",
+      "role_description": "Web server used by developers for testing."
+    },
+    "other_host_1": {
+      "device_role": "DNS resolver",
+      "role_description": "Answers name lookups for the network."
+    },
+    "other_host_2": {
+      "device_role": "monitoring server",
+      "role_description": "Collects health metrics from servers."
+    }
+  },
+  "recent_tickets": [
+    "INC-34971 closed: disk space on other_host_2"
+  ]
+}
+
+EVENTS (time = offset from the first event):
+time       src     sport  dst     dport  proto  dur_us     fwd_pk  bwd_pk  fwd_by  bwd_by
++00:00:00  host-A  52884  host-B  80     TCP    95956766   6       6       320     11400
++00:00:00  host-A  52882  host-B  80     TCP    97313073   6       6       320     11438
++00:00:00  host-A  52878  host-B  80     TCP    96978023   6       5       340     11755
++00:00:00  host-A  52880  host-B  80     TCP    95861686   5       6       343     11603
++00:00:00  host-A  52890  host-B  80     TCP    96829711   9       6       373     11901
++00:00:00  host-A  52888  host-B  80     TCP    101689318  6       6       353     11313
++00:00:00  host-A  52886  host-B  80     TCP    99800177   7       6       312     11311
++00:00:00  host-A  52900  host-B  80     TCP    97534541   8       6       370     11905

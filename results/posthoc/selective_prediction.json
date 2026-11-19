@@ -1,0 +1,1776 @@
+{
+ "label": "post-hoc / exploratory, defined after the main results",
+ "note": "Secondary view only: the main metric (accuracy with abstentions counted wrong) is unchanged. A system that answers few cases can have a high accuracy on answered cases; read it together with coverage. The confidence-only threshold sweep is exploratory (frozen threshold 0.7 marked).",
+ "cells": [
+  {
+   "slice": "real_all",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 60,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.4667,
+    "ci_low": 0.3333,
+    "ci_high": 0.5833
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.4667,
+    "ci_low": 0.3496,
+    "ci_high": 0.6
+   },
+   "risk_on_answered": 0.5333
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 9,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.15,
+    "ci_low": 0.0667,
+    "ci_high": 0.25
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6667,
+    "ci_low": 0.3333,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.1,
+    "ci_low": 0.0333,
+    "ci_high": 0.1833
+   },
+   "risk_on_answered": 0.3333
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 6,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1,
+    "ci_low": 0.0333,
+    "ci_high": 0.1833
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6667,
+    "ci_low": 0.2,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.0667,
+    "ci_low": 0.0167,
+    "ci_high": 0.1333
+   },
+   "risk_on_answered": 0.3333
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 58,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9667,
+    "ci_low": 0.9167,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.5862,
+    "ci_low": 0.4561,
+    "ci_high": 0.7018
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.5667,
+    "ci_low": 0.45,
+    "ci_high": 0.7
+   },
+   "risk_on_answered": 0.4138,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.5833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.5833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.9667,
+     "accuracy_answered": 0.5862,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.9667,
+     "accuracy_answered": 0.5862,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9667,
+     "accuracy_answered": 0.5862,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.1,
+     "accuracy_answered": 0.8333,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.0333,
+     "accuracy_answered": 1.0,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 15,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.25,
+    "ci_low": 0.15,
+    "ci_high": 0.3667
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6667,
+    "ci_low": 0.4167,
+    "ci_high": 0.9167
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.1667,
+    "ci_low": 0.0667,
+    "ci_high": 0.2667
+   },
+   "risk_on_answered": 0.3333,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.5833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.5833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.3,
+     "accuracy_answered": 0.7222,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.25,
+     "accuracy_answered": 0.6667,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.25,
+     "accuracy_answered": 0.6667,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.0167,
+     "accuracy_answered": 0.0,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 7,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1167,
+    "ci_low": 0.05,
+    "ci_high": 0.2
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.5714,
+    "ci_low": 0.1667,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.0667,
+    "ci_low": 0.0167,
+    "ci_high": 0.1333
+   },
+   "risk_on_answered": 0.4286,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.4833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.4833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.2,
+     "accuracy_answered": 0.5,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.1167,
+     "accuracy_answered": 0.5714,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.1167,
+     "accuracy_answered": 0.5714,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 51,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.85,
+    "ci_low": 0.7667,
+    "ci_high": 0.9333
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6078,
+    "ci_low": 0.4706,
+    "ci_high": 0.7321
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.5167,
+    "ci_low": 0.3833,
+    "ci_high": 0.6333
+   },
+   "risk_on_answered": 0.3922
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 8,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1333,
+    "ci_low": 0.05,
+    "ci_high": 0.2333
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.875,
+    "ci_low": 0.5714,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.1167,
+    "ci_low": 0.05,
+    "ci_high": 0.2
+   },
+   "risk_on_answered": 0.125
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 4,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.0667,
+    "ci_low": 0.0167,
+    "ci_high": 0.1333
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.75,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.05,
+    "ci_low": 0.0,
+    "ci_high": 0.1
+   },
+   "risk_on_answered": 0.25
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf_nocf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 51,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.85,
+    "ci_low": 0.7667,
+    "ci_high": 0.9333
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6078,
+    "ci_low": 0.4706,
+    "ci_high": 0.7321
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.5167,
+    "ci_low": 0.3833,
+    "ci_high": 0.6333
+   },
+   "risk_on_answered": 0.3922
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf_nocf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 10,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1667,
+    "ci_low": 0.0833,
+    "ci_high": 0.2667
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9,
+    "ci_low": 0.6667,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.15,
+    "ci_low": 0.0667,
+    "ci_high": 0.25
+   },
+   "risk_on_answered": 0.1
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf_nocf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 2,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.0333,
+    "ci_low": 0.0,
+    "ci_high": 0.0833
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.5,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.0167,
+    "ci_low": 0.0,
+    "ci_high": 0.05
+   },
+   "risk_on_answered": 0.5
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 50,
+   "n_answered": 50,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.46,
+    "ci_low": 0.32,
+    "ci_high": 0.58
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.46,
+    "ci_low": 0.34,
+    "ci_high": 0.62
+   },
+   "risk_on_answered": 0.54
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 50,
+   "n_answered": 9,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.18,
+    "ci_low": 0.08,
+    "ci_high": 0.3
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6667,
+    "ci_low": 0.2857,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.12,
+    "ci_low": 0.04,
+    "ci_high": 0.22
+   },
+   "risk_on_answered": 0.3333
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 50,
+   "n_answered": 5,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1,
+    "ci_low": 0.02,
+    "ci_high": 0.18
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.06,
+    "ci_low": 0.0,
+    "ci_high": 0.14
+   },
+   "risk_on_answered": 0.4
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 50,
+   "n_answered": 49,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.98,
+    "ci_low": 0.94,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6122,
+    "ci_low": 0.4694,
+    "ci_high": 0.74
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.6,
+    "ci_low": 0.46,
+    "ci_high": 0.74
+   },
+   "risk_on_answered": 0.3878,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.6,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.6,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.98,
+     "accuracy_answered": 0.6122,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.98,
+     "accuracy_answered": 0.6122,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.98,
+     "accuracy_answered": 0.6122,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.1,
+     "accuracy_answered": 1.0,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.04,
+     "accuracy_answered": 1.0,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 50,
+   "n_answered": 14,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.28,
+    "ci_low": 0.16,
+    "ci_high": 0.4
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6429,
+    "ci_low": 0.3636,
+    "ci_high": 0.875
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.18,
+    "ci_low": 0.08,
+    "ci_high": 0.3
+   },
+   "risk_on_answered": 0.3571,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.5,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.5,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.32,
+     "accuracy_answered": 0.6875,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.28,
+     "accuracy_answered": 0.6429,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.28,
+     "accuracy_answered": 0.6429,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.02,
+     "accuracy_answered": 0.0,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 50,
+   "n_answered": 5,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1,
+    "ci_low": 0.02,
+    "ci_high": 0.18
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.06,
+    "ci_low": 0.0,
+    "ci_high": 0.14
+   },
+   "risk_on_answered": 0.4,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.4,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.4,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.2,
+     "accuracy_answered": 0.5,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.1,
+     "accuracy_answered": 0.6,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.1,
+     "accuracy_answered": 0.6,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 50,
+   "n_answered": 43,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.86,
+    "ci_low": 0.76,
+    "ci_high": 0.94
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.7209,
+    "ci_low": 0.5745,
+    "ci_high": 0.8571
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.62,
+    "ci_low": 0.48,
+    "ci_high": 0.74
+   },
+   "risk_on_answered": 0.2791
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 50,
+   "n_answered": 8,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.16,
+    "ci_low": 0.06,
+    "ci_high": 0.26
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.875,
+    "ci_low": 0.6,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.14,
+    "ci_low": 0.06,
+    "ci_high": 0.24
+   },
+   "risk_on_answered": 0.125
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 50,
+   "n_answered": 4,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.08,
+    "ci_low": 0.02,
+    "ci_high": 0.16
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.75,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.06,
+    "ci_low": 0.0,
+    "ci_high": 0.14
+   },
+   "risk_on_answered": 0.25
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf_nocf",
+   "corruption": 0.0,
+   "n": 50,
+   "n_answered": 43,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.86,
+    "ci_low": 0.76,
+    "ci_high": 0.94
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.7209,
+    "ci_low": 0.5745,
+    "ci_high": 0.8571
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.62,
+    "ci_low": 0.48,
+    "ci_high": 0.74
+   },
+   "risk_on_answered": 0.2791
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf_nocf",
+   "corruption": 0.3,
+   "n": 50,
+   "n_answered": 10,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.2,
+    "ci_low": 0.1,
+    "ci_high": 0.3
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9,
+    "ci_low": 0.6667,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.18,
+    "ci_low": 0.08,
+    "ci_high": 0.3
+   },
+   "risk_on_answered": 0.1
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf_nocf",
+   "corruption": 0.5,
+   "n": 50,
+   "n_answered": 2,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.04,
+    "ci_low": 0.0,
+    "ci_high": 0.1
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.5,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.02,
+    "ci_low": 0.0,
+    "ci_high": 0.06
+   },
+   "risk_on_answered": 0.5
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 59,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9833,
+    "ci_low": 0.95,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.8814,
+    "ci_low": 0.8,
+    "ci_high": 0.95
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.8667,
+    "ci_low": 0.7833,
+    "ci_high": 0.95
+   },
+   "risk_on_answered": 0.1186
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 51,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.85,
+    "ci_low": 0.75,
+    "ci_high": 0.9333
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9216,
+    "ci_low": 0.8519,
+    "ci_high": 0.9811
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.7833,
+    "ci_low": 0.7,
+    "ci_high": 0.8671
+   },
+   "risk_on_answered": 0.0784
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 48,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.8,
+    "ci_low": 0.7167,
+    "ci_high": 0.8833
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.8958,
+    "ci_low": 0.8125,
+    "ci_high": 0.9773
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.7167,
+    "ci_low": 0.6333,
+    "ci_high": 0.8
+   },
+   "risk_on_answered": 0.1042
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 60,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.85,
+    "ci_low": 0.7667,
+    "ci_high": 0.9333
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.85,
+    "ci_low": 0.7667,
+    "ci_high": 0.9333
+   },
+   "risk_on_answered": 0.15,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.85,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.85,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 1.0,
+     "accuracy_answered": 0.85,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 1.0,
+     "accuracy_answered": 0.85,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 1.0,
+     "accuracy_answered": 0.85,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.9667,
+     "accuracy_answered": 0.8448,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.9,
+     "accuracy_answered": 0.9074,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.5167,
+     "accuracy_answered": 0.9677,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 59,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9833,
+    "ci_low": 0.95,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.8136,
+    "ci_low": 0.7241,
+    "ci_high": 0.9
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.8,
+    "ci_low": 0.7167,
+    "ci_high": 0.8833
+   },
+   "risk_on_answered": 0.1864,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.8,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.8,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.9833,
+     "accuracy_answered": 0.8136,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.9833,
+     "accuracy_answered": 0.8136,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9833,
+     "accuracy_answered": 0.8136,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.8833,
+     "accuracy_answered": 0.8491,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.8833,
+     "accuracy_answered": 0.8491,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.2,
+     "accuracy_answered": 1.0,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 59,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9833,
+    "ci_low": 0.95,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.7627,
+    "ci_low": 0.6667,
+    "ci_high": 0.8596
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.75,
+    "ci_low": 0.6667,
+    "ci_high": 0.85
+   },
+   "risk_on_answered": 0.2373,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.75,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.75,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.9833,
+     "accuracy_answered": 0.7627,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.9833,
+     "accuracy_answered": 0.7627,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9833,
+     "accuracy_answered": 0.7627,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.8667,
+     "accuracy_answered": 0.7885,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.8,
+     "accuracy_answered": 0.8125,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.05,
+     "accuracy_answered": 1.0,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 58,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9667,
+    "ci_low": 0.9167,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.8793,
+    "ci_low": 0.7966,
+    "ci_high": 0.95
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.85,
+    "ci_low": 0.7667,
+    "ci_high": 0.9333
+   },
+   "risk_on_answered": 0.1207
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 51,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.85,
+    "ci_low": 0.75,
+    "ci_high": 0.9333
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9412,
+    "ci_low": 0.8727,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.8,
+    "ci_low": 0.7,
+    "ci_high": 0.9
+   },
+   "risk_on_answered": 0.0588
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 49,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.8167,
+    "ci_low": 0.7333,
+    "ci_high": 0.9
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9184,
+    "ci_low": 0.8431,
+    "ci_high": 0.98
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.75,
+    "ci_low": 0.6667,
+    "ci_high": 0.8333
+   },
+   "risk_on_answered": 0.0816
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 58,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9667,
+    "ci_low": 0.9167,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.8793,
+    "ci_low": 0.7966,
+    "ci_high": 0.95
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.85,
+    "ci_low": 0.7667,
+    "ci_high": 0.9333
+   },
+   "risk_on_answered": 0.1207
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 49,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.8167,
+    "ci_low": 0.7167,
+    "ci_high": 0.9
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9388,
+    "ci_low": 0.8679,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.7667,
+    "ci_low": 0.6667,
+    "ci_high": 0.8667
+   },
+   "risk_on_answered": 0.0612
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 50,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.8333,
+    "ci_low": 0.75,
+    "ci_high": 0.9167
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.92,
+    "ci_low": 0.8431,
+    "ci_high": 0.9804
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.7667,
+    "ci_low": 0.6833,
+    "ci_high": 0.85
+   },
+   "risk_on_answered": 0.08
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 8,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1333,
+    "ci_low": 0.05,
+    "ci_high": 0.2333
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.375,
+    "ci_low": 0.0,
+    "ci_high": 0.7143
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.05,
+    "ci_low": 0.0,
+    "ci_high": 0.1167
+   },
+   "risk_on_answered": 0.625
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 6,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.1,
+    "ci_low": 0.0333,
+    "ci_high": 0.1667
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.6667,
+    "ci_low": 0.25,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.0667,
+    "ci_low": 0.0167,
+    "ci_high": 0.1333
+   },
+   "risk_on_answered": 0.3333
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 2,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.0333,
+    "ci_low": 0.0,
+    "ci_high": 0.0833
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.5,
+    "ci_low": 0.0,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.0167,
+    "ci_low": 0.0,
+    "ci_high": 0.05
+   },
+   "risk_on_answered": 0.5
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 60,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.45,
+    "ci_low": 0.3667,
+    "ci_high": 0.5333
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.45,
+    "ci_low": 0.3667,
+    "ci_high": 0.5333
+   },
+   "risk_on_answered": 0.55,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.45,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.45,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 1.0,
+     "accuracy_answered": 0.45,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 1.0,
+     "accuracy_answered": 0.45,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 1.0,
+     "accuracy_answered": 0.45,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.5833,
+     "accuracy_answered": 0.5143,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.2667,
+     "accuracy_answered": 0.5625,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0,
+     "accuracy_answered": null,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 58,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9667,
+    "ci_low": 0.9167,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.4828,
+    "ci_low": 0.3684,
+    "ci_high": 0.5965
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.4667,
+    "ci_low": 0.35,
+    "ci_high": 0.5833
+   },
+   "risk_on_answered": 0.5172,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.4833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.4833,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.9833,
+     "accuracy_answered": 0.4746,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.9667,
+     "accuracy_answered": 0.4828,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9667,
+     "accuracy_answered": 0.4828,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.5833,
+     "accuracy_answered": 0.4857,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.3,
+     "accuracy_answered": 0.5,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0333,
+     "accuracy_answered": 0.5,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 56,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9333,
+    "ci_low": 0.8667,
+    "ci_high": 0.9833
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.5714,
+    "ci_low": 0.4737,
+    "ci_high": 0.6607
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.5333,
+    "ci_low": 0.4333,
+    "ci_high": 0.6167
+   },
+   "risk_on_answered": 0.4286,
+   "risk_coverage_points": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_answered": 0.55,
+     "frozen": false
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "accuracy_answered": 0.55,
+     "frozen": false
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.95,
+     "accuracy_answered": 0.5614,
+     "frozen": false
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.9333,
+     "accuracy_answered": 0.5714,
+     "frozen": true
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9333,
+     "accuracy_answered": 0.5714,
+     "frozen": false
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.5,
+     "accuracy_answered": 0.6,
+     "frozen": false
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.2,
+     "accuracy_answered": 0.5833,
+     "frozen": false
+    },
+    {
+     "threshold": 1.0,
+     "coverage": 0.0333,
+     "accuracy_answered": 1.0,
+     "frozen": false
+    }
+   ]
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "n_answered": 59,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9833,
+    "ci_low": 0.95,
+    "ci_high": 1.0
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.8136,
+    "ci_low": 0.7288,
+    "ci_high": 0.9
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.8,
+    "ci_low": 0.7167,
+    "ci_high": 0.8833
+   },
+   "risk_on_answered": 0.1864
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "n_answered": 54,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9,
+    "ci_low": 0.8167,
+    "ci_high": 0.9667
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9259,
+    "ci_low": 0.8545,
+    "ci_high": 0.9818
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.8333,
+    "ci_low": 0.75,
+    "ci_high": 0.9167
+   },
+   "risk_on_answered": 0.0741
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "n_answered": 54,
+   "coverage": {
+    "name": "coverage (share answered)",
+    "value": 0.9,
+    "ci_low": 0.8167,
+    "ci_high": 0.9667
+   },
+   "accuracy_answered": {
+    "name": "accuracy on answered cases",
+    "value": 0.9444,
+    "ci_low": 0.8846,
+    "ci_high": 1.0
+   },
+   "accuracy_main": {
+    "name": "accuracy, abstentions counted wrong (MAIN metric, unchanged)",
+    "value": 0.85,
+    "ci_low": 0.7667,
+    "ci_high": 0.9333
+   },
+   "risk_on_answered": 0.0556
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "first_calls": 100,
+ "mean_in_tokens": 2329,
+ "mean_out_tokens": 279,
+ "mean_reasoning_tokens": 0.0,
+ "est_cost_per_call_usd": 0.001396,
+ "expected_cost_per_call_usd": 0.001638,
+ "ratio": 0.852,
+ "passed": true
+}

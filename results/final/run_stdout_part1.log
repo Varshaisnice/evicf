@@ -1,0 +1,1415 @@
+FINAL RUN | backend gemini model gemini-3.5-flash-lite | 2220 jobs | out results\final | frozen config verified
+estimated spend so far (unverified prices): $0.3074; pause line $5.0
+0 done already, 2220 to run in the main pass
+   [4/48] scn-0011 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [2/48] scn-0006 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [1/48] scn-0006 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [7/48] scn-0013 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [5/48] scn-0011 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [8/48] scn-0013 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [3/48] scn-0006 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [6/48] scn-0011 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [10/48] scn-0014 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [13/48] scn-0030 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [11/48] scn-0014 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [9/48] scn-0013 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [16/48] scn-0032 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [14/48] scn-0030 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [17/48] scn-0032 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [12/48] scn-0014 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [15/48] scn-0030 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [19/48] scn-0038 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [18/48] scn-0032 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [22/48] scn-0051 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [20/48] scn-0038 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [25/48] scn-0054 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [23/48] scn-0051 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [21/48] scn-0038 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [26/48] scn-0054 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [24/48] scn-0051 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [28/48] scn-0062 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [29/48] scn-0062 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [31/48] scn-0071 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [27/48] scn-0054 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [34/48] scn-0074 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [32/48] scn-0071 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [30/48] scn-0062 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [35/48] scn-0074 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [37/48] scn-0082 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [33/48] scn-0071 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [38/48] scn-0082 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [40/48] scn-0090 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [36/48] scn-0074 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [41/48] scn-0090 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [43/48] scn-0097 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [39/48] scn-0082 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [44/48] scn-0097 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [42/48] scn-0090 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [46/48] scn-0120 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [47/48] scn-0120 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [45/48] scn-0097 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [48/48] scn-0120 evicf c0: ALERT (wrong), 2 calls, 0 cached
+[22:07:40] calls this session 64 | jobs done 48, failed 0, pending 2172 | estimated spend this session $0.0900 (total since billing $0.3974; unverified prices)
+   [4/48] scn-0128 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [1/48] scn-0123 baseline_single c0: ALERT (wrong), 1 calls, 0 cached
+   [2/48] scn-0123 baseline_conf c0: ALERT (wrong), 1 calls, 0 cached
+   [5/48] scn-0128 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [7/48] scn-0136 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [8/48] scn-0136 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [10/48] scn-0143 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [3/48] scn-0123 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [6/48] scn-0128 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [11/48] scn-0143 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [14/48] scn-0147 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [13/48] scn-0147 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [16/48] scn-0155 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [9/48] scn-0136 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [12/48] scn-0143 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [15/48] scn-0147 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [17/48] scn-0155 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [20/48] scn-0177 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [22/48] scn-0194 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [19/48] scn-0177 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [18/48] scn-0155 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [23/48] scn-0194 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [25/48] scn-0197 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [26/48] scn-0197 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [28/48] scn-0238 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [21/48] scn-0177 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [29/48] scn-0238 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [24/48] scn-0194 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [27/48] scn-0197 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [31/48] scn-0244 baseline_single c0: ALERT (wrong), 1 calls, 0 cached
+   [32/48] scn-0244 baseline_conf c0: ALERT (wrong), 1 calls, 0 cached
+   [30/48] scn-0238 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [34/48] scn-0271 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [33/48] scn-0244 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [35/48] scn-0271 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [36/48] scn-0271 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [38/48] scn-0283 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [40/48] scn-0285 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [37/48] scn-0283 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [41/48] scn-0285 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [43/48] scn-0299 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [39/48] scn-0283 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [44/48] scn-0299 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [42/48] scn-0285 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [47/48] scn-0310 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [45/48] scn-0299 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [46/48] scn-0310 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [48/48] scn-0310 evicf c0: ALERT (correct), 2 calls, 0 cached
+[22:12:49] calls this session 128 | jobs done 96, failed 0, pending 2124 | estimated spend this session $0.1830 (total since billing $0.4904; unverified prices)
+   ---- 128 live calls so far this session ----
+COST CHECK after the first 100 final calls (estimated from unverified prices): {"first_calls": 100, "mean_in_tokens": 2329, "mean_out_tokens": 279, "mean_reasoning_tokens": 0.0, "est_cost_per_call_usd": 0.001396, "expected_cost_per_call_usd": 0.001638, "ratio": 0.852, "passed": true}
+   [1/48] scn-0334 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [4/48] scn-0349 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [2/48] scn-0334 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [3/48] scn-0334 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [5/48] scn-0349 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [6/48] scn-0349 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [7/48] scn-0354 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [8/48] scn-0354 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [9/48] scn-0354 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [11/48] scn-0358 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [13/48] scn-0365 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [10/48] scn-0358 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [14/48] scn-0365 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [16/48] scn-0369 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [12/48] scn-0358 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [17/48] scn-0369 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [19/48] scn-0380 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [20/48] scn-0380 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [22/48] scn-0381 baseline_single c0: ALERT (wrong), 1 calls, 0 cached
+   [23/48] scn-0381 baseline_conf c0: ALERT (wrong), 1 calls, 0 cached
+   [15/48] scn-0365 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [25/48] scn-0386 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [18/48] scn-0369 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [24/48] scn-0381 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [28/48] scn-0400 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [21/48] scn-0380 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [29/48] scn-0400 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [26/48] scn-0386 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [31/48] scn-0402 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [27/48] scn-0386 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [32/48] scn-0402 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [34/48] scn-0407 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [30/48] scn-0400 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [37/48] scn-0432 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [35/48] scn-0407 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [36/48] scn-0407 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [38/48] scn-0432 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [40/48] scn-0450 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [33/48] scn-0402 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [41/48] scn-0450 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [39/48] scn-0432 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [42/48] scn-0450 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [44/48] scn-0456 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [43/48] scn-0456 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [45/48] scn-0456 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [47/48] scn-0470 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [46/48] scn-0470 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [48/48] scn-0470 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+[22:17:58] calls this session 192 | jobs done 144, failed 0, pending 2076 | estimated spend this session $0.2706 (total since billing $0.5780; unverified prices)
+   [2/48] scn-0475 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [1/48] scn-0475 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [3/48] scn-0475 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [7/48] scn-0513 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [4/48] scn-0511 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [5/48] scn-0511 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [8/48] scn-0513 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [11/48] scn-0528 baseline_conf c0: ALERT (wrong), 1 calls, 0 cached
+   [9/48] scn-0513 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [13/48] scn-0530 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [6/48] scn-0511 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [14/48] scn-0530 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [16/48] scn-0532 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [12/48] scn-0528 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [15/48] scn-0530 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [10/48] scn-0528 baseline_single c0: ALERT (wrong), 1 calls, 0 cached
+   [19/48] scn-0544 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [17/48] scn-0532 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [21/48] scn-0544 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [18/48] scn-0532 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [20/48] scn-0544 baseline_conf c0: ABSTAIN (wrong), 1 calls, 0 cached
+   [23/48] scn-0548 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [22/48] scn-0548 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [24/48] scn-0548 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [25/48] scn-0553 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [26/48] scn-0553 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] scn-0554 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [31/48] scn-0561 baseline_single c0: ALERT (wrong), 1 calls, 0 cached
+   [29/48] scn-0554 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [32/48] scn-0561 baseline_conf c0: ALERT (wrong), 1 calls, 0 cached
+   [34/48] scn-0573 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [30/48] scn-0554 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [33/48] scn-0561 evicf c0: ALERT (wrong), 2 calls, 0 cached
+   [35/48] scn-0573 baseline_conf c0: ABSTAIN (wrong), 1 calls, 0 cached
+   [37/48] syn-0002 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [27/48] scn-0553 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [40/48] syn-0003 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [41/48] syn-0003 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [39/48] syn-0002 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [38/48] syn-0002 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [36/48] scn-0573 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [43/48] syn-0004 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [46/48] syn-0005 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [47/48] syn-0005 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [44/48] syn-0004 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [48/48] syn-0005 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [42/48] syn-0003 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [45/48] syn-0004 evicf c0: BENIGN (correct), 2 calls, 0 cached
+[22:24:01] calls this session 256 | jobs done 192, failed 0, pending 2028 | estimated spend this session $0.3677 (total since billing $0.6750; unverified prices)
+   ---- 256 live calls so far this session ----
+   [4/48] syn-0015 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [1/48] syn-0014 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [2/48] syn-0014 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [5/48] syn-0015 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0018 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [3/48] syn-0014 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [10/48] syn-0019 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [6/48] syn-0015 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [9/48] syn-0018 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [13/48] syn-0040 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [11/48] syn-0019 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [8/48] syn-0018 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [14/48] syn-0040 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [16/48] syn-0041 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [12/48] syn-0019 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [15/48] syn-0040 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [17/48] syn-0041 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [19/48] syn-0046 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [22/48] syn-0047 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [20/48] syn-0046 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [18/48] syn-0041 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [23/48] syn-0047 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [21/48] syn-0046 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [25/48] syn-0050 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [28/48] syn-0051 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [26/48] syn-0050 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [27/48] syn-0050 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [29/48] syn-0051 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [30/48] syn-0051 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [24/48] syn-0047 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [31/48] syn-0056 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [32/48] syn-0056 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [34/48] syn-0057 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [33/48] syn-0056 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [35/48] syn-0057 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [37/48] syn-0064 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [40/48] syn-0065 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [38/48] syn-0064 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [36/48] syn-0057 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [41/48] syn-0065 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [39/48] syn-0064 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [43/48] syn-0070 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [46/48] syn-0071 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [42/48] syn-0065 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [47/48] syn-0071 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [48/48] syn-0071 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [44/48] syn-0070 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [45/48] syn-0070 evicf c0: BENIGN (correct), 2 calls, 0 cached
+[22:29:08] calls this session 320 | jobs done 240, failed 0, pending 1980 | estimated spend this session $0.4923 (total since billing $0.7997; unverified prices)
+   ---- 320 live calls so far this session ----
+   [4/48] syn-0083 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [1/48] syn-0082 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [2/48] syn-0082 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0086 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [5/48] syn-0083 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [8/48] syn-0086 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [10/48] syn-0087 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [3/48] syn-0082 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [11/48] syn-0087 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [9/48] syn-0086 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [6/48] syn-0083 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [13/48] syn-0088 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [16/48] syn-0089 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0088 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [14/48] syn-0088 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [12/48] syn-0087 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [17/48] syn-0089 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [20/48] syn-0098 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [19/48] syn-0098 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [22/48] syn-0099 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [18/48] syn-0089 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [21/48] syn-0098 evicf c0: ABSTAIN (wrong), 3 calls, 0 cached
+   [25/48] syn-0100 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [23/48] syn-0099 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [28/48] syn-0101 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [26/48] syn-0100 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [24/48] syn-0099 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [31/48] syn-0108 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [29/48] syn-0101 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [32/48] syn-0108 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [34/48] syn-0109 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [27/48] syn-0100 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [30/48] syn-0101 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [35/48] syn-0109 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [33/48] syn-0108 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [36/48] syn-0109 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [38/48] syn-0112 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [37/48] syn-0112 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [40/48] syn-0113 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [41/48] syn-0113 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [39/48] syn-0112 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [43/48] syn-0128 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [44/48] syn-0128 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [42/48] syn-0113 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [46/48] syn-0129 baseline_single c0: ABSTAIN (wrong), 1 calls, 0 cached
+   [47/48] syn-0129 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [45/48] syn-0128 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [48/48] syn-0129 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+[22:35:14] calls this session 389 | jobs done 288, failed 0, pending 1932 | estimated spend this session $0.6232 (total since billing $0.9306; unverified prices)
+   [1/48] syn-0130 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [4/48] syn-0131 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [2/48] syn-0130 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [3/48] syn-0130 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [5/48] syn-0131 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [8/48] syn-0134 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0134 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [10/48] syn-0135 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [11/48] syn-0135 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [13/48] syn-0146 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [6/48] syn-0131 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [9/48] syn-0134 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [14/48] syn-0146 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [12/48] syn-0135 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [16/48] syn-0147 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0146 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [17/48] syn-0147 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [20/48] syn-0152 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [22/48] syn-0153 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [23/48] syn-0153 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [19/48] syn-0152 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [25/48] syn-0156 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [26/48] syn-0156 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [21/48] syn-0152 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [24/48] syn-0153 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [29/48] syn-0157 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [27/48] syn-0156 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [28/48] syn-0157 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [18/48] syn-0147 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [31/48] syn-0166 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [30/48] syn-0157 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [32/48] syn-0166 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [35/48] syn-0167 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [36/48] syn-0167 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [38/48] syn-0174 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [33/48] syn-0166 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [34/48] syn-0167 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [37/48] syn-0174 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [40/48] syn-0175 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [39/48] syn-0174 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [41/48] syn-0175 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [44/48] syn-0178 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [43/48] syn-0178 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [45/48] syn-0178 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [46/48] syn-0179 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [47/48] syn-0179 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [42/48] syn-0175 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [48/48] syn-0179 evicf c0: ALERT (correct), 2 calls, 0 cached
+[22:40:24] calls this session 454 | jobs done 336, failed 0, pending 1884 | estimated spend this session $0.7431 (total since billing $1.0505; unverified prices)
+   ---- 454 live calls so far this session ----
+   [2/48] syn-0182 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [5/48] syn-0183 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [3/48] syn-0182 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [1/48] syn-0182 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [8/48] syn-0190 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [4/48] syn-0183 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [7/48] syn-0190 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [10/48] syn-0191 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [6/48] syn-0183 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [11/48] syn-0191 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [9/48] syn-0190 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [12/48] syn-0191 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [14/48] syn-0192 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [17/48] syn-0193 baseline_conf c0: BENIGN (wrong), 1 calls, 0 cached
+   [13/48] syn-0192 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [16/48] syn-0193 baseline_single c0: BENIGN (wrong), 1 calls, 0 cached
+   [19/48] syn-0196 baseline_single c0: BENIGN (correct), 1 calls, 0 cached
+   [18/48] syn-0193 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+   [22/48] syn-0197 baseline_single c0: ALERT (correct), 1 calls, 0 cached
+   [20/48] syn-0196 baseline_conf c0: BENIGN (correct), 1 calls, 0 cached
+   [23/48] syn-0197 baseline_conf c0: ALERT (correct), 1 calls, 0 cached
+   [15/48] syn-0192 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [26/48] syn-0002 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [25/48] syn-0002 baseline_single c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] syn-0003 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] syn-0003 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [24/48] syn-0197 evicf c0: ALERT (correct), 2 calls, 0 cached
+   [31/48] syn-0004 baseline_single c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [21/48] syn-0196 evicf c0: BENIGN (correct), 2 calls, 0 cached
+   [32/48] syn-0004 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [34/48] syn-0005 baseline_single c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [35/48] syn-0005 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [30/48] syn-0003 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [37/48] syn-0014 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [36/48] syn-0005 evicf c0 withheld: BENIGN (wrong), 2 calls, 0 cached
+   [27/48] syn-0002 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [40/48] syn-0015 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] syn-0015 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [33/48] syn-0004 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [43/48] syn-0018 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] syn-0014 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [44/48] syn-0018 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [38/48] syn-0014 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [46/48] syn-0019 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [45/48] syn-0018 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [42/48] syn-0015 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [47/48] syn-0019 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [48/48] syn-0019 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+[22:47:26] calls this session 533 | jobs done 384, failed 0, pending 1836 | estimated spend this session $0.8839 (total since billing $1.1913; unverified prices)
+   ---- 533 live calls so far this session ----
+   [4/48] syn-0041 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] syn-0040 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [5/48] syn-0041 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [1/48] syn-0040 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] syn-0046 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] syn-0046 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [3/48] syn-0040 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [11/48] syn-0047 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [9/48] syn-0046 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [10/48] syn-0047 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [13/48] syn-0050 baseline_single c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [14/48] syn-0050 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [16/48] syn-0051 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] syn-0047 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [17/48] syn-0051 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0050 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [19/48] syn-0056 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] syn-0056 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [22/48] syn-0057 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] syn-0056 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [18/48] syn-0051 evicf c0 withheld: BENIGN (correct), 2 calls, 0 cached
+   [25/48] syn-0064 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [23/48] syn-0057 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [26/48] syn-0064 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [28/48] syn-0065 baseline_single c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [29/48] syn-0065 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [27/48] syn-0064 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [6/48] syn-0041 evicf c0 withheld: ABSTAIN (wrong), 5 calls, 0 cached
+   [31/48] syn-0070 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] syn-0070 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [24/48] syn-0057 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [34/48] syn-0071 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] syn-0071 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [30/48] syn-0065 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [38/48] syn-0082 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [37/48] syn-0082 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] syn-0083 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [33/48] syn-0070 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [41/48] syn-0083 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [43/48] syn-0086 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] syn-0086 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [39/48] syn-0082 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [46/48] syn-0087 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [47/48] syn-0087 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [42/48] syn-0083 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [45/48] syn-0086 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [36/48] syn-0071 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [48/48] syn-0087 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+[22:55:34] calls this session 629 | jobs done 432, failed 0, pending 1788 | estimated spend this session $1.0445 (total since billing $1.3519; unverified prices)
+   ---- 629 live calls so far this session ----
+   [1/48] syn-0088 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [4/48] syn-0089 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] syn-0088 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [5/48] syn-0089 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0098 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] syn-0088 evicf c0 withheld: BENIGN (wrong), 2 calls, 0 cached
+   [10/48] syn-0099 baseline_single c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [8/48] syn-0098 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [11/48] syn-0099 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [9/48] syn-0098 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [14/48] syn-0100 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [13/48] syn-0100 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [16/48] syn-0101 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] syn-0099 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [17/48] syn-0101 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [6/48] syn-0089 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [15/48] syn-0100 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [20/48] syn-0108 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [19/48] syn-0108 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] syn-0101 evicf c0 withheld: ALERT (correct), 2 calls, 0 cached
+   [23/48] syn-0109 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [25/48] syn-0112 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] syn-0109 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] syn-0108 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [26/48] syn-0112 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] syn-0113 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] syn-0113 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [31/48] syn-0128 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] syn-0128 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [24/48] syn-0109 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [34/48] syn-0129 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] syn-0129 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [30/48] syn-0113 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [33/48] syn-0128 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [37/48] syn-0130 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [36/48] syn-0129 evicf c0 withheld: BENIGN (wrong), 4 calls, 0 cached
+   [38/48] syn-0130 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [40/48] syn-0131 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] syn-0130 evicf c0 withheld: BENIGN (wrong), 4 calls, 0 cached
+   [43/48] syn-0134 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] syn-0131 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [27/48] syn-0112 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [44/48] syn-0134 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [41/48] syn-0131 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [46/48] syn-0135 baseline_single c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [47/48] syn-0135 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [48/48] syn-0135 evicf c0 withheld: BENIGN (wrong), 2 calls, 0 cached
+   [45/48] syn-0134 evicf c0 withheld: BENIGN (correct), 2 calls, 0 cached
+[23:02:48] calls this session 719 | jobs done 480, failed 0, pending 1740 | estimated spend this session $1.1938 (total since billing $1.5012; unverified prices)
+   ---- 719 live calls so far this session ----
+   [1/48] syn-0146 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [4/48] syn-0147 baseline_single c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [5/48] syn-0147 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [2/48] syn-0146 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [7/48] syn-0152 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] syn-0152 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [10/48] syn-0153 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] syn-0146 evicf c0 withheld: BENIGN (wrong), 4 calls, 0 cached
+   [11/48] syn-0153 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [13/48] syn-0156 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] syn-0152 evicf c0 withheld: BENIGN (correct), 2 calls, 0 cached
+   [14/48] syn-0156 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [6/48] syn-0147 evicf c0 withheld: BENIGN (correct), 2 calls, 0 cached
+   [16/48] syn-0157 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [17/48] syn-0157 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [12/48] syn-0153 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [19/48] syn-0166 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] syn-0166 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [22/48] syn-0167 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [15/48] syn-0156 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [23/48] syn-0167 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [18/48] syn-0157 evicf c0 withheld: BENIGN (wrong), 4 calls, 0 cached
+   [21/48] syn-0166 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [25/48] syn-0174 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [26/48] syn-0174 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [28/48] syn-0175 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [24/48] syn-0167 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [29/48] syn-0175 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [31/48] syn-0178 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [30/48] syn-0175 evicf c0 withheld: BENIGN (wrong), 2 calls, 0 cached
+   [32/48] syn-0178 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [34/48] syn-0179 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] syn-0179 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [37/48] syn-0182 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [27/48] syn-0174 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [38/48] syn-0182 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [36/48] syn-0179 evicf c0 withheld: ALERT (correct), 2 calls, 0 cached
+   [40/48] syn-0183 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] syn-0183 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [43/48] syn-0190 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] syn-0182 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [33/48] syn-0178 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [44/48] syn-0190 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [42/48] syn-0183 evicf c0 withheld: BENIGN (wrong), 2 calls, 0 cached
+   [45/48] syn-0190 evicf c0 withheld: ALERT (correct), 2 calls, 0 cached
+   [47/48] syn-0191 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [46/48] syn-0191 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [48/48] syn-0191 evicf c0 withheld: ALERT (wrong), 2 calls, 0 cached
+[23:09:53] calls this session 801 | jobs done 528, failed 0, pending 1692 | estimated spend this session $1.3291 (total since billing $1.6364; unverified prices)
+   ---- 801 live calls so far this session ----
+   [1/48] syn-0192 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] syn-0193 baseline_conf c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [2/48] syn-0192 baseline_conf c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0196 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [4/48] syn-0193 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] syn-0192 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [8/48] syn-0196 baseline_conf c0 withheld: ALERT (wrong), 1 calls, 0 cached
+   [10/48] syn-0197 baseline_single c0 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] syn-0197 baseline_conf c0 withheld: ALERT (correct), 1 calls, 0 cached
+   [13/48] scn-0006 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [14/48] scn-0006 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] syn-0197 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+   [6/48] syn-0193 evicf c0 withheld: BENIGN (wrong), 4 calls, 0 cached
+   [16/48] scn-0011 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] syn-0196 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+   [17/48] scn-0011 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [19/48] scn-0013 baseline_single c30: BENIGN (wrong), 1 calls, 0 cached
+   [20/48] scn-0013 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [21/48] scn-0013 evicf c30: ALERT (correct), 4 calls, 0 cached
+   [23/48] scn-0014 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] scn-0014 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [15/48] scn-0006 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [26/48] scn-0030 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [25/48] scn-0030 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] scn-0011 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [29/48] scn-0032 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [28/48] scn-0032 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [31/48] scn-0038 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] scn-0038 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [24/48] scn-0014 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [34/48] scn-0051 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] scn-0051 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [27/48] scn-0030 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [37/48] scn-0054 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [33/48] scn-0038 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [30/48] scn-0032 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [38/48] scn-0054 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] scn-0062 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [41/48] scn-0062 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [43/48] scn-0071 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] scn-0071 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] scn-0054 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [46/48] scn-0074 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [47/48] scn-0074 baseline_conf c30: ALERT (wrong), 1 calls, 0 cached
+   [45/48] scn-0071 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [42/48] scn-0062 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [48/48] scn-0074 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [36/48] scn-0051 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+[23:20:50] calls this session 925 | jobs done 576, failed 0, pending 1644 | estimated spend this session $1.5191 (total since billing $1.8265; unverified prices)
+   ---- 925 live calls so far this session ----
+   [3/48] scn-0082 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [4/48] scn-0090 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] scn-0090 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] scn-0097 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] scn-0082 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [1/48] scn-0082 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [10/48] scn-0120 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] scn-0120 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] scn-0097 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [13/48] scn-0123 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [14/48] scn-0123 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] scn-0097 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [16/48] scn-0128 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] scn-0120 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [15/48] scn-0123 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [17/48] scn-0128 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [19/48] scn-0136 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] scn-0136 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] scn-0143 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] scn-0128 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [23/48] scn-0143 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] scn-0136 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [26/48] scn-0147 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [25/48] scn-0147 baseline_single c30: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] scn-0155 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] scn-0155 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [30/48] scn-0155 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [24/48] scn-0143 evicf c30: ALERT (correct), 6 calls, 0 cached
+   [32/48] scn-0177 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [27/48] scn-0147 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [34/48] scn-0194 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [31/48] scn-0177 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] scn-0194 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [37/48] scn-0197 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [38/48] scn-0197 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] scn-0197 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [36/48] scn-0194 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [33/48] scn-0177 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [41/48] scn-0238 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [43/48] scn-0244 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] scn-0244 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] scn-0238 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [42/48] scn-0238 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [47/48] scn-0271 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [45/48] scn-0244 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [46/48] scn-0271 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [6/48] scn-0090 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [48/48] scn-0271 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+[23:32:01] calls this session 1057 | jobs done 624, failed 0, pending 1596 | estimated spend this session $1.7161 (total since billing $2.0235; unverified prices)
+   ---- 1057 live calls so far this session ----
+   [1/48] scn-0283 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] scn-0283 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [4/48] scn-0285 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] scn-0285 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] scn-0299 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] scn-0299 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [10/48] scn-0310 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] scn-0310 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [9/48] scn-0299 evicf c30: ALERT (correct), 6 calls, 0 cached
+   [6/48] scn-0285 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [14/48] scn-0334 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [13/48] scn-0334 baseline_single c30: BENIGN (wrong), 1 calls, 0 cached
+   [16/48] scn-0349 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [17/48] scn-0349 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] scn-0310 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [19/48] scn-0354 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [15/48] scn-0334 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [20/48] scn-0354 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] scn-0358 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [23/48] scn-0358 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [24/48] scn-0358 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [25/48] scn-0365 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [26/48] scn-0365 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] scn-0283 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [28/48] scn-0369 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] scn-0369 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] scn-0354 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [31/48] scn-0380 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] scn-0380 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] scn-0349 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [27/48] scn-0365 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [34/48] scn-0381 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] scn-0381 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [37/48] scn-0386 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [30/48] scn-0369 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [33/48] scn-0380 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [38/48] scn-0386 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] scn-0400 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] scn-0400 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [36/48] scn-0381 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [43/48] scn-0402 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] scn-0402 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [46/48] scn-0407 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] scn-0400 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [48/48] scn-0407 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [39/48] scn-0386 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [47/48] scn-0407 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [45/48] scn-0402 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+[23:42:22] calls this session 1183 | jobs done 672, failed 0, pending 1548 | estimated spend this session $1.9016 (total since billing $2.2090; unverified prices)
+   ---- 1183 live calls so far this session ----
+   [1/48] scn-0432 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] scn-0450 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [4/48] scn-0450 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] scn-0456 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] scn-0456 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] scn-0432 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [10/48] scn-0470 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] scn-0432 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [6/48] scn-0450 evicf c30: BENIGN (wrong), 6 calls, 0 cached
+   [9/48] scn-0456 evicf c30: BENIGN (correct), 4 calls, 0 cached
+   [13/48] scn-0475 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [14/48] scn-0475 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [16/48] scn-0511 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [17/48] scn-0511 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] scn-0470 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] scn-0470 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [19/48] scn-0513 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] scn-0513 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] scn-0528 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [23/48] scn-0528 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] scn-0513 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [25/48] scn-0530 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [26/48] scn-0530 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [15/48] scn-0475 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [18/48] scn-0511 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [28/48] scn-0532 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [29/48] scn-0532 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [31/48] scn-0544 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] scn-0544 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [24/48] scn-0528 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [27/48] scn-0530 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [34/48] scn-0548 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] scn-0548 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [30/48] scn-0532 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [38/48] scn-0553 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [37/48] scn-0553 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] scn-0554 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] scn-0554 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [36/48] scn-0548 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [43/48] scn-0561 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] scn-0561 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [33/48] scn-0544 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [39/48] scn-0553 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [47/48] scn-0573 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [46/48] scn-0573 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] scn-0554 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [45/48] scn-0561 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [48/48] scn-0573 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+[23:53:33] calls this session 1314 | jobs done 720, failed 0, pending 1500 | estimated spend this session $2.0964 (total since billing $2.4038; unverified prices)
+   ---- 1314 live calls so far this session ----
+   [1/48] syn-0002 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [2/48] syn-0002 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [4/48] syn-0003 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [5/48] syn-0003 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [6/48] syn-0003 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [8/48] syn-0004 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [9/48] syn-0004 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [10/48] syn-0005 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [11/48] syn-0005 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [13/48] syn-0014 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [12/48] syn-0005 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [14/48] syn-0014 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [16/48] syn-0015 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0014 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [7/48] syn-0004 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [17/48] syn-0015 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [3/48] syn-0002 evicf c30: ABSTAIN (wrong), 4 calls, 0 cached
+   [20/48] syn-0018 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [22/48] syn-0019 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [21/48] syn-0018 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [19/48] syn-0018 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [18/48] syn-0015 evicf c30: BENIGN (correct), 6 calls, 0 cached
+   [26/48] syn-0040 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [25/48] syn-0040 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [23/48] syn-0019 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [29/48] syn-0041 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [27/48] syn-0040 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [24/48] syn-0019 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [28/48] syn-0041 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [32/48] syn-0046 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [34/48] syn-0047 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [35/48] syn-0047 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [36/48] syn-0047 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [37/48] syn-0050 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [31/48] syn-0046 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [30/48] syn-0041 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [33/48] syn-0046 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [39/48] syn-0050 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [41/48] syn-0051 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [43/48] syn-0056 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [38/48] syn-0050 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [40/48] syn-0051 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [42/48] syn-0051 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [47/48] syn-0057 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [45/48] syn-0056 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [46/48] syn-0057 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [48/48] syn-0057 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [44/48] syn-0056 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+[23:59:37] calls this session 1385 | jobs done 768, failed 0, pending 1452 | estimated spend this session $2.2280 (total since billing $2.5354; unverified prices)
+   [1/48] syn-0064 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [5/48] syn-0065 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [4/48] syn-0065 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [2/48] syn-0064 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0070 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [6/48] syn-0065 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [8/48] syn-0070 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [11/48] syn-0071 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [3/48] syn-0064 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [9/48] syn-0070 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [13/48] syn-0082 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [10/48] syn-0071 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [14/48] syn-0082 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [17/48] syn-0083 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [16/48] syn-0083 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] syn-0071 evicf c30: ABSTAIN (wrong), 2 calls, 0 cached
+   [20/48] syn-0086 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [18/48] syn-0083 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [15/48] syn-0082 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [23/48] syn-0087 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [19/48] syn-0086 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [24/48] syn-0087 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [22/48] syn-0087 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [25/48] syn-0088 baseline_single c30: BENIGN (wrong), 1 calls, 0 cached
+   [26/48] syn-0088 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] syn-0089 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [29/48] syn-0089 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [31/48] syn-0098 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [32/48] syn-0098 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [27/48] syn-0088 evicf c30: ABSTAIN (wrong), 2 calls, 0 cached
+   [34/48] syn-0099 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [30/48] syn-0089 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [36/48] syn-0099 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [37/48] syn-0100 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [38/48] syn-0100 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [35/48] syn-0099 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [40/48] syn-0101 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [41/48] syn-0101 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [21/48] syn-0086 evicf c30: ALERT (correct), 4 calls, 0 cached
+   [33/48] syn-0098 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [39/48] syn-0100 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [43/48] syn-0108 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] syn-0108 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [47/48] syn-0109 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [45/48] syn-0108 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [48/48] syn-0109 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [46/48] syn-0109 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [42/48] syn-0101 evicf c30: ALERT (correct), 6 calls, 0 cached
+[00:05:45] calls this session 1458 | jobs done 816, failed 0, pending 1404 | estimated spend this session $2.3614 (total since billing $2.6688; unverified prices)
+   ---- 1458 live calls so far this session ----
+   [4/48] syn-0113 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [2/48] syn-0112 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [5/48] syn-0113 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0128 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [6/48] syn-0113 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [8/48] syn-0128 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [3/48] syn-0112 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [9/48] syn-0128 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [11/48] syn-0129 baseline_conf c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [13/48] syn-0130 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [1/48] syn-0112 baseline_single c30: BENIGN (wrong), 1 calls, 0 cached
+   [14/48] syn-0130 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [10/48] syn-0129 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [16/48] syn-0131 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [17/48] syn-0131 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [12/48] syn-0129 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [19/48] syn-0134 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [20/48] syn-0134 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [21/48] syn-0134 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [22/48] syn-0135 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [23/48] syn-0135 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [25/48] syn-0146 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [15/48] syn-0130 evicf c30: ABSTAIN (wrong), 4 calls, 0 cached
+   [26/48] syn-0146 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] syn-0147 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [27/48] syn-0146 evicf c30: ABSTAIN (wrong), 4 calls, 0 cached
+   [24/48] syn-0135 evicf c30: ALERT (correct), 4 calls, 0 cached
+   [29/48] syn-0147 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [32/48] syn-0152 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [18/48] syn-0131 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+   [31/48] syn-0152 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [34/48] syn-0153 baseline_single c30: BENIGN (wrong), 1 calls, 0 cached
+   [30/48] syn-0147 evicf c30: BENIGN (correct), 4 calls, 0 cached
+   [37/48] syn-0156 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [35/48] syn-0153 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [38/48] syn-0156 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [39/48] syn-0156 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [41/48] syn-0157 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [40/48] syn-0157 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [33/48] syn-0152 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [44/48] syn-0166 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [42/48] syn-0157 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [43/48] syn-0166 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [46/48] syn-0167 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [47/48] syn-0167 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [45/48] syn-0166 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [48/48] syn-0167 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [36/48] syn-0153 evicf c30: ABSTAIN (wrong), 6 calls, 0 cached
+[00:12:59] calls this session 1547 | jobs done 864, failed 0, pending 1356 | estimated spend this session $2.5243 (total since billing $2.8317; unverified prices)
+   ---- 1547 live calls so far this session ----
+   [3/48] syn-0174 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [1/48] syn-0174 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [2/48] syn-0174 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0178 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [8/48] syn-0178 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [5/48] syn-0175 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [10/48] syn-0179 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [4/48] syn-0175 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] syn-0179 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [6/48] syn-0175 evicf c30: BENIGN (wrong), 6 calls, 0 cached
+   [14/48] syn-0182 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [9/48] syn-0178 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [13/48] syn-0182 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [16/48] syn-0183 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] syn-0179 evicf c30: ALERT (correct), 6 calls, 0 cached
+   [19/48] syn-0190 baseline_single c30: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] syn-0183 evicf c30: ALERT (correct), 4 calls, 0 cached
+   [20/48] syn-0190 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [22/48] syn-0191 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [23/48] syn-0191 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0182 evicf c30: BENIGN (correct), 4 calls, 0 cached
+   [25/48] syn-0192 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [26/48] syn-0192 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [21/48] syn-0190 evicf c30: BENIGN (wrong), 2 calls, 0 cached
+   [17/48] syn-0183 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] syn-0193 baseline_single c30: BENIGN (wrong), 1 calls, 0 cached
+   [27/48] syn-0192 evicf c30: BENIGN (correct), 4 calls, 0 cached
+   [30/48] syn-0193 evicf c30: BENIGN (wrong), 2 calls, 0 cached
+   [32/48] syn-0196 baseline_conf c30: BENIGN (correct), 1 calls, 0 cached
+   [31/48] syn-0196 baseline_single c30: BENIGN (correct), 1 calls, 0 cached
+   [29/48] syn-0193 baseline_conf c30: BENIGN (wrong), 1 calls, 0 cached
+   [34/48] syn-0197 baseline_single c30: ALERT (correct), 1 calls, 0 cached
+   [35/48] syn-0197 baseline_conf c30: ALERT (correct), 1 calls, 0 cached
+   [36/48] syn-0197 evicf c30: ALERT (correct), 2 calls, 0 cached
+   [38/48] syn-0002 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [33/48] syn-0196 evicf c30: BENIGN (correct), 2 calls, 0 cached
+   [40/48] syn-0003 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] syn-0003 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [37/48] syn-0002 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] syn-0002 evicf c30 withheld: ALERT (correct), 2 calls, 0 cached
+   [43/48] syn-0004 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [24/48] syn-0191 evicf c30: BENIGN (correct), 4 calls, 0 cached
+   [44/48] syn-0004 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [47/48] syn-0005 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [42/48] syn-0003 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [46/48] syn-0005 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [45/48] syn-0004 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [48/48] syn-0005 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+[00:20:48] calls this session 1633 | jobs done 912, failed 0, pending 1308 | estimated spend this session $2.6745 (total since billing $2.9818; unverified prices)
+   ---- 1633 live calls so far this session ----
+   [1/48] syn-0014 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] syn-0014 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [4/48] syn-0015 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] syn-0014 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [8/48] syn-0018 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [6/48] syn-0015 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [10/48] syn-0019 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] syn-0018 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] syn-0019 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [9/48] syn-0018 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [13/48] syn-0040 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] syn-0015 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [16/48] syn-0041 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [17/48] syn-0041 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [14/48] syn-0040 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0040 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [12/48] syn-0019 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [20/48] syn-0046 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [19/48] syn-0046 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] syn-0047 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [24/48] syn-0047 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [21/48] syn-0046 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [23/48] syn-0047 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [26/48] syn-0050 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [25/48] syn-0050 baseline_single c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [29/48] syn-0051 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [30/48] syn-0051 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [31/48] syn-0056 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] syn-0056 baseline_conf c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [27/48] syn-0050 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [34/48] syn-0057 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [28/48] syn-0051 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] syn-0057 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [37/48] syn-0064 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [38/48] syn-0064 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [33/48] syn-0056 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [40/48] syn-0065 baseline_single c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [41/48] syn-0065 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [18/48] syn-0041 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [43/48] syn-0070 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [36/48] syn-0057 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [44/48] syn-0070 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [39/48] syn-0064 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [46/48] syn-0071 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [47/48] syn-0071 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [45/48] syn-0070 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [48/48] syn-0071 evicf c30 withheld: ABSTAIN (wrong), 6 calls, 0 cached
+   [42/48] syn-0065 evicf c30 withheld: ALERT (correct), 6 calls, 0 cached
+[00:29:06] calls this session 1733 | jobs done 960, failed 0, pending 1260 | estimated spend this session $2.8460 (total since billing $3.1534; unverified prices)
+   ---- 1733 live calls so far this session ----
+   [2/48] syn-0082 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [4/48] syn-0083 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] syn-0083 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [7/48] syn-0086 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] syn-0086 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [6/48] syn-0083 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [10/48] syn-0087 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] syn-0087 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [3/48] syn-0082 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [1/48] syn-0082 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] syn-0086 evicf c30 withheld: ALERT (correct), 6 calls, 0 cached
+   [13/48] syn-0088 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [16/48] syn-0089 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [17/48] syn-0089 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0088 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [19/48] syn-0098 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] syn-0098 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [12/48] syn-0087 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [18/48] syn-0089 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [22/48] syn-0099 baseline_single c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [23/48] syn-0099 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [25/48] syn-0100 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] syn-0098 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [26/48] syn-0100 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [14/48] syn-0088 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [28/48] syn-0101 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] syn-0101 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [31/48] syn-0108 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] syn-0108 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [24/48] syn-0099 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [34/48] syn-0109 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] syn-0109 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [30/48] syn-0101 evicf c30 withheld: ABSTAIN (wrong), 6 calls, 0 cached
+   [37/48] syn-0112 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [38/48] syn-0112 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [27/48] syn-0100 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [40/48] syn-0113 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] syn-0113 baseline_conf c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] syn-0112 evicf c30 withheld: ABSTAIN (wrong), 4 calls, 0 cached
+   [36/48] syn-0109 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [43/48] syn-0128 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] syn-0128 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [45/48] syn-0128 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [47/48] syn-0129 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [46/48] syn-0129 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] syn-0113 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [33/48] syn-0108 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [48/48] syn-0129 evicf c30 withheld: ABSTAIN (wrong), 6 calls, 0 cached
+[00:38:08] calls this session 1838 | jobs done 1008, failed 0, pending 1212 | estimated spend this session $3.0238 (total since billing $3.3312; unverified prices)
+   ---- 1838 live calls so far this session ----
+   [4/48] syn-0131 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] syn-0131 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [1/48] syn-0130 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] syn-0134 baseline_single c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [8/48] syn-0134 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [2/48] syn-0130 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [3/48] syn-0130 evicf c30 withheld: BENIGN (wrong), 6 calls, 0 cached
+   [11/48] syn-0135 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [10/48] syn-0135 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] syn-0134 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [14/48] syn-0146 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [12/48] syn-0135 evicf c30 withheld: ALERT (correct), 6 calls, 0 cached
+   [16/48] syn-0147 baseline_single c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [17/48] syn-0147 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [13/48] syn-0146 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [19/48] syn-0152 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] syn-0147 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [15/48] syn-0146 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [20/48] syn-0152 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [21/48] syn-0152 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [23/48] syn-0153 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [22/48] syn-0153 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [26/48] syn-0156 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [25/48] syn-0156 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [28/48] syn-0157 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] syn-0157 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [30/48] syn-0157 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [27/48] syn-0156 evicf c30 withheld: ALERT (wrong), 2 calls, 0 cached
+   [31/48] syn-0166 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [24/48] syn-0153 evicf c30 withheld: ABSTAIN (wrong), 4 calls, 0 cached
+   [34/48] syn-0167 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] syn-0167 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [32/48] syn-0166 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [33/48] syn-0166 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [37/48] syn-0174 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [38/48] syn-0174 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [40/48] syn-0175 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] syn-0175 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [36/48] syn-0167 evicf c30 withheld: BENIGN (correct), 6 calls, 0 cached
+   [42/48] syn-0175 evicf c30 withheld: ABSTAIN (wrong), 6 calls, 0 cached
+   [44/48] syn-0178 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [39/48] syn-0174 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [46/48] syn-0179 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [47/48] syn-0179 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [45/48] syn-0178 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [43/48] syn-0178 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [48/48] syn-0179 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [6/48] syn-0131 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+[00:46:27] calls this session 1940 | jobs done 1056, failed 0, pending 1164 | estimated spend this session $3.1950 (total since billing $3.5024; unverified prices)
+   ---- 1940 live calls so far this session ----
+   [4/48] syn-0183 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] syn-0183 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [6/48] syn-0183 evicf c30 withheld: ALERT (correct), 6 calls, 0 cached
+   [2/48] syn-0182 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [7/48] syn-0190 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] syn-0190 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [1/48] syn-0182 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] syn-0182 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [12/48] syn-0191 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [13/48] syn-0192 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [14/48] syn-0192 baseline_conf c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [9/48] syn-0190 evicf c30 withheld: BENIGN (wrong), 4 calls, 0 cached
+   [11/48] syn-0191 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [17/48] syn-0193 baseline_conf c30 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [15/48] syn-0192 evicf c30 withheld: BENIGN (correct), 6 calls, 0 cached
+   [10/48] syn-0191 baseline_single c30 withheld: BENIGN (correct), 1 calls, 0 cached
+   [19/48] syn-0196 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] syn-0196 baseline_conf c30 withheld: ALERT (wrong), 1 calls, 0 cached
+   [21/48] syn-0196 evicf c30 withheld: BENIGN (correct), 4 calls, 0 cached
+   [22/48] syn-0197 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [23/48] syn-0197 baseline_conf c30 withheld: ALERT (correct), 1 calls, 0 cached
+   [18/48] syn-0193 evicf c30 withheld: BENIGN (wrong), 4 calls, 0 cached
+   [26/48] scn-0006 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [25/48] scn-0006 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [27/48] scn-0006 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [28/48] scn-0011 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] scn-0011 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [31/48] scn-0013 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [16/48] syn-0193 baseline_single c30 withheld: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] scn-0013 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [34/48] scn-0014 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] scn-0014 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [24/48] syn-0197 evicf c30 withheld: ALERT (correct), 4 calls, 0 cached
+   [37/48] scn-0030 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [36/48] scn-0014 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [38/48] scn-0030 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] scn-0032 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [30/48] scn-0011 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [33/48] scn-0013 evicf c50: ALERT (correct), 4 calls, 0 cached
+   [43/48] scn-0038 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] scn-0032 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] scn-0038 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [46/48] scn-0051 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [47/48] scn-0051 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] scn-0032 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [45/48] scn-0038 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [39/48] scn-0030 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [48/48] scn-0051 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+[00:56:35] calls this session 2058 | jobs done 1104, failed 0, pending 1116 | estimated spend this session $3.3757 (total since billing $3.6831; unverified prices)
+   ---- 2058 live calls so far this session ----
+   [1/48] scn-0054 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [4/48] scn-0062 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] scn-0054 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] scn-0071 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] scn-0071 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] scn-0062 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [10/48] scn-0074 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] scn-0074 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] scn-0071 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [13/48] scn-0082 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [14/48] scn-0082 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] scn-0054 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [16/48] scn-0090 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [6/48] scn-0062 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [15/48] scn-0082 evicf c50: BENIGN (correct), 6 calls, 0 cached
+   [12/48] scn-0074 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [17/48] scn-0090 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] scn-0097 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [19/48] scn-0097 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [23/48] scn-0120 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] scn-0090 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [25/48] scn-0123 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [26/48] scn-0123 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [27/48] scn-0123 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [28/48] scn-0128 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] scn-0128 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [24/48] scn-0120 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [31/48] scn-0136 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] scn-0136 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] scn-0120 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] scn-0097 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [35/48] scn-0143 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [30/48] scn-0128 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [34/48] scn-0143 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [37/48] scn-0147 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [38/48] scn-0147 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] scn-0155 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] scn-0147 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [41/48] scn-0155 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [43/48] scn-0177 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [44/48] scn-0177 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [36/48] scn-0143 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [46/48] scn-0194 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [47/48] scn-0194 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] scn-0155 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [45/48] scn-0177 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [48/48] scn-0194 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [33/48] scn-0136 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+[01:08:43] calls this session 2200 | jobs done 1152, failed 0, pending 1068 | estimated spend this session $3.5792 (total since billing $3.8866; unverified prices)
+   ---- 2200 live calls so far this session ----
+   [4/48] scn-0238 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] scn-0238 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [1/48] scn-0197 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] scn-0197 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] scn-0244 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] scn-0244 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [10/48] scn-0271 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [11/48] scn-0271 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] scn-0244 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [13/48] scn-0283 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] scn-0197 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [14/48] scn-0283 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [16/48] scn-0285 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [15/48] scn-0283 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [6/48] scn-0238 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [19/48] scn-0299 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] scn-0271 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [17/48] scn-0285 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] scn-0299 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [23/48] scn-0310 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [18/48] scn-0285 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [25/48] scn-0334 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [26/48] scn-0334 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [22/48] scn-0310 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] scn-0299 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [29/48] scn-0349 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [28/48] scn-0349 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [27/48] scn-0334 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [30/48] scn-0349 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [32/48] scn-0354 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [34/48] scn-0358 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [31/48] scn-0354 baseline_single c50: BENIGN (wrong), 1 calls, 0 cached
+   [24/48] scn-0310 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [37/48] scn-0365 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [38/48] scn-0365 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] scn-0358 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [40/48] scn-0369 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] scn-0369 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [39/48] scn-0365 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [42/48] scn-0369 evicf c50: ALERT (correct), 6 calls, 0 cached
+   [44/48] scn-0380 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [43/48] scn-0380 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [36/48] scn-0358 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [46/48] scn-0381 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [47/48] scn-0381 baseline_conf c50: ALERT (wrong), 1 calls, 0 cached
+   [45/48] scn-0380 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [33/48] scn-0354 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [48/48] scn-0381 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+[01:20:05] calls this session 2337 | jobs done 1200, failed 0, pending 1020 | estimated spend this session $3.7756 (total since billing $4.0830; unverified prices)
+   ---- 2337 live calls so far this session ----
+   [4/48] scn-0400 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [1/48] scn-0386 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/48] scn-0386 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [7/48] scn-0402 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] scn-0402 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [2/48] scn-0386 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [6/48] scn-0400 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [11/48] scn-0407 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] scn-0400 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [10/48] scn-0407 baseline_single c50: BENIGN (wrong), 1 calls, 0 cached
+   [13/48] scn-0432 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [14/48] scn-0432 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [16/48] scn-0450 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [15/48] scn-0432 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [17/48] scn-0450 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [12/48] scn-0407 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [19/48] scn-0456 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [20/48] scn-0456 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] scn-0402 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [18/48] scn-0450 evicf c50: BENIGN (wrong), 4 calls, 0 cached
+   [22/48] scn-0470 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [23/48] scn-0470 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [25/48] scn-0475 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [26/48] scn-0475 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [28/48] scn-0511 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [29/48] scn-0511 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [24/48] scn-0470 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [31/48] scn-0513 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [27/48] scn-0475 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [32/48] scn-0513 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [21/48] scn-0456 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [34/48] scn-0528 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [30/48] scn-0511 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [37/48] scn-0530 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [35/48] scn-0528 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [38/48] scn-0530 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [40/48] scn-0532 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [41/48] scn-0532 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] scn-0532 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [43/48] scn-0544 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [36/48] scn-0528 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [44/48] scn-0544 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [33/48] scn-0513 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [47/48] scn-0548 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [46/48] scn-0548 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [48/48] scn-0548 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [39/48] scn-0530 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [45/48] scn-0544 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+[01:31:59] calls this session 2473 | jobs done 1248, failed 0, pending 972 | estimated spend this session $3.9705 (total since billing $4.2778; unverified prices)
+   ---- 2473 live calls so far this session ----
+   [2/48] scn-0553 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/48] scn-0554 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [4/48] scn-0554 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [7/48] scn-0561 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [1/48] scn-0553 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [8/48] scn-0561 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [6/48] scn-0554 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [11/48] scn-0573 baseline_conf c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [10/48] scn-0573 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] scn-0561 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [13/48] syn-0002 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [12/48] scn-0573 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [16/48] syn-0003 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [17/48] syn-0003 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [18/48] syn-0003 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [15/48] syn-0002 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [20/48] syn-0004 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [21/48] syn-0004 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [22/48] syn-0005 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [23/48] syn-0005 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [14/48] syn-0002 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [24/48] syn-0005 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [25/48] syn-0014 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [26/48] syn-0014 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [27/48] syn-0014 evicf c50: ABSTAIN (wrong), 2 calls, 0 cached
+   [29/48] syn-0015 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [19/48] syn-0004 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [31/48] syn-0018 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [28/48] syn-0015 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [32/48] syn-0018 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [34/48] syn-0019 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [30/48] syn-0015 evicf c50: BENIGN (correct), 4 calls, 0 cached
+   [33/48] syn-0018 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [35/48] syn-0019 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [38/48] syn-0040 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [36/48] syn-0019 evicf c50: ABSTAIN (wrong), 3 calls, 0 cached
+   [37/48] syn-0040 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [39/48] syn-0040 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [40/48] syn-0041 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [42/48] syn-0041 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [43/48] syn-0046 baseline_single c50: BENIGN (wrong), 1 calls, 0 cached
+   [44/48] syn-0046 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [46/48] syn-0047 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [47/48] syn-0047 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [3/48] scn-0553 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [41/48] syn-0041 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [45/48] syn-0046 evicf c50: ALERT (correct), 4 calls, 0 cached
+   [48/48] syn-0047 evicf c50: BENIGN (correct), 2 calls, 0 cached
+[01:39:13] calls this session 2560 | jobs done 1296, failed 0, pending 924 | estimated spend this session $4.1162 (total since billing $4.4236; unverified prices)
+   ---- 2560 live calls so far this session ----
+   [2/48] syn-0050 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [4/48] syn-0051 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [1/48] syn-0050 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [7/48] syn-0056 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [5/48] syn-0051 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [6/48] syn-0051 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [8/48] syn-0056 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [11/48] syn-0057 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [12/48] syn-0057 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [10/48] syn-0057 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [13/48] syn-0064 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [3/48] syn-0050 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [14/48] syn-0064 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [15/48] syn-0064 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [16/48] syn-0065 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [18/48] syn-0065 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [20/48] syn-0070 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [17/48] syn-0065 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [22/48] syn-0071 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [19/48] syn-0070 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [21/48] syn-0070 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [25/48] syn-0082 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [26/48] syn-0082 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [9/48] syn-0056 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [28/48] syn-0083 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [29/48] syn-0083 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [30/48] syn-0083 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [23/48] syn-0071 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [32/48] syn-0086 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [31/48] syn-0086 baseline_single c50: ALERT (correct), 1 calls, 0 cached
+   [24/48] syn-0071 evicf c50: ABSTAIN (wrong), 6 calls, 0 cached
+   [35/48] syn-0087 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [27/48] syn-0082 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [37/48] syn-0088 baseline_single c50: BENIGN (wrong), 1 calls, 0 cached
+   [38/48] syn-0088 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [39/48] syn-0088 evicf c50: BENIGN (wrong), 2 calls, 0 cached
+   [34/48] syn-0087 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [40/48] syn-0089 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [41/48] syn-0089 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [43/48] syn-0098 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [42/48] syn-0089 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [36/48] syn-0087 evicf c50: BENIGN (correct), 2 calls, 0 cached
+   [45/48] syn-0098 evicf c50: ABSTAIN (wrong), 2 calls, 0 cached
+   [47/48] syn-0099 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [46/48] syn-0099 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [44/48] syn-0098 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [33/48] syn-0086 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [48/48] syn-0099 evicf c50: BENIGN (correct), 2 calls, 0 cached
+[01:45:12] calls this session 2629 | jobs done 1344, failed 0, pending 876 | estimated spend this session $4.2441 (total since billing $4.5515; unverified prices)
+   ---- 2629 live calls so far this session ----
+   [1/48] syn-0100 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+   [2/48] syn-0100 baseline_conf c50: BENIGN (correct), 1 calls, 0 cached
+   [5/48] syn-0101 baseline_conf c50: BENIGN (wrong), 1 calls, 0 cached
+   [7/48] syn-0108 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [6/48] syn-0101 evicf c50: ABSTAIN (wrong), 4 calls, 0 cached
+   [8/48] syn-0108 baseline_conf c50: ALERT (correct), 1 calls, 0 cached
+   [4/48] syn-0101 baseline_single c50: ABSTAIN (wrong), 1 calls, 0 cached
+   [9/48] syn-0108 evicf c50: ALERT (correct), 2 calls, 0 cached
+   [10/48] syn-0109 baseline_single c50: BENIGN (correct), 1 calls, 0 cached
+[01:46:23] calls this session 2642 | jobs done 1353, failed 0, pending 867 | estimated spend this session $4.2655 (total since billing $4.5728; unverified prices)
+reconcile (daily counter vs attempt log): {'day_pt': '2026-11-02', 'counter_used': 2817, 'attempt_log_rows': 2817, 'difference': 0, 'ok': True}
+
+PAUSED, progress saved (nothing trimmed): BillingError: billing/balance problem reported by the API (HTTP 402): ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED
+The prepaid balance looks empty. Top up in AI Studio, then run:  python scripts/run_final.py
+exit code 3

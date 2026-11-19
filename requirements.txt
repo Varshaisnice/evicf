@@ -1,0 +1,10 @@
+# Core: everything needed to run the pipeline in mock or replay mode, rebuild every export and report, and run the tests.
+# Exact versions that were used for the final run are in requirements-lock.txt (Python 3.14.0, Windows 11).
+pandas>=2.2
+numpy>=1.26
+pydantic>=2.7
+python-dotenv>=1.0
+pytest>=8.0
+# Only needed for Live mode (EVICF_BACKEND=gemini). Mock and replay need no network and no key.
+google-genai>=1.0
+# scikit-learn and matplotlib were listed here in Part 0 but no file in this repository imports them; add them back only if you use them.

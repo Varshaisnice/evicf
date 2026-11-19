@@ -1,0 +1,12 @@
+{
+ "updated_utc": "2026-11-03T03:16:59Z",
+ "completed": [
+  "syn-0196__evicf__raw__c00__w0.json",
+  "syn-0197__baseline_single__raw__c00__w0.json",
+  "syn-0197__evicf__raw__c00__w0.json"
+ ],
+ "resumed_without_calls": 0,
+ "stopped": null,
+ "failed_to_run": [],
+ "still_to_run": []
+}

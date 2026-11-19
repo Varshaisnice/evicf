@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0040",
+  "system": "evicf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": true,
+    "prompt_hashes": {
+      "analyst": "b72c4aaf65ba05ce3ffe64851e77b71d374d40fe61dc10dcb8ce8119178b1387",
+      "counterfactual": "21aee9618163e5714025795c26deeb913c63baf496c3fb07ca6e3bba17d6ff8e",
+      "requester": "9264eb20b78506e804db837030d0762931f804fa8587482adf5ff3b055256c22"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0040-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 53888,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 205702,
+        "fwd_pkts": 5,
+        "bwd_pkts": 4,
+        "fwd_bytes": 213,
+        "bwd_bytes": 148,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0040-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 53889,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 87024,
+        "fwd_pkts": 31,
+        "bwd_pkts": 62,
+        "fwd_bytes": 149215,
+        "bwd_bytes": 467,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0040-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 53890,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 68226,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 209,
+        "bwd_bytes": 132,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0040-e03",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 53891,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 63163,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 214,
+        "bwd_bytes": 134,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0040-e04",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 53892,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 57811,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 208,
+        "bwd_bytes": 138,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0040-e05",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 53893,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 68864,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 209,
+        "bwd_bytes": 131,
+        "notes": []
+      }
+    ],
+    "context": {
+      "traffic_baseline_note": "src_host normally produces 11 flows per hour",
+      "approved_changes": [
+        {
+          "ticket": "CHG-45219",
+          "status": "approved",
+          "summary": "Authorized data feed between the IoT firmware relay and the vendor update server",
+          "source_host": "src_host",
+          "required_source_role": "IoT firmware relay",
+          "target_host": "dst_host",
+          "ports": [
+            80,
+            443,
+            8080,
+            8443
+          ],
+          "window": {
+            "start": "-00:10:00",
+            "end": "+00:31:00"
+          }
+        }
+      ],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "contact_directory": {
+        "security_oncall": "team-8",
+        "escalation": "24x7"
+      },
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "access_policy": [],
+      "scheduled_jobs": [],
+      "unrelated_approvals": [
+        {
+          "ticket": "CHG-68260",
+          "status": "approved",
+          "summary": "Rotate log files on other_host_2"
+        }
+      ]
+    }
+  },
+  "final": {
+    "verdict": "BENIGN",
+    "rationale": "The network traffic matches all requirements of the approved change CHG-45219, including matching source role, target destination, port, and time window.",
+    "minimal_evidence_event_ids": [
+      "syn-0040-e00",
+      "syn-0040-e01",
+      "syn-0040-e02",
+      "syn-0040-e03",
+      "syn-0040-e04",
+      "syn-0040-e05"
+    ],
+    "counterfactuals": [
+      {
+        "factor": "The approval status of CHG-45219",
+        "changed_to": "The change ticket status is rejected or expired",
+        "verdict": "ALERT",
+        "flipped": true
+      },
+      {
+        "factor": "The source role of src_host",
+        "changed_to": "The source role is office workstation instead of IoT firmware relay",
+        "verdict": "ALERT",
+        "flipped": true
+      }
+    ],
+    "stability": {
+      "perturbations_tested": 3,
+      "flips": 0
+    },
+    "requested_evidence": [
+      {
+        "kind": "context",
+        "name": "device_roles",
+        "event_id": null,
+        "round": 1,
+        "returned_value": {
+          "src_host": {
+            "device_role": "IoT firmware relay",
+            "role_description": "Distributes firmware to building devices."
+          },
+          "dst_host": {
+            "device_role": "vendor update server",
+            "role_description": "External server that publishes vendor updates."
+          },
+          "other_host_1": {
+            "device_role": "office workstation",
+            "role_description": "Desktop used by office staff."
+          },
+          "other_host_2": {
+            "device_role": "monitoring server",
+            "role_description": "Collects health metrics from servers."
+          }
+        },
+        "found": true
+      }
+    ],
+    "rounds": 2,
+    "revision_history": [
+      {
+        "round": 1,
+        "verdict_before": "ABSTAIN",
+        "verdict_after": "BENIGN",
+        "reason": "all checks passed: evidence verified, stable under irrelevant changes; noted, not blocking: what-if 'The approval status of CHG-45219' -> ALERT, but the verdict is supported by verified evidence"
+      }
+    ],
+    "unsupported_claims": [],
+    "analyst_verdict": "BENIGN",
+    "gate_reasons": [
+      "all checks passed: evidence verified, stable under irrelevant changes",
+      "noted, not blocking: what-if 'The approval status of CHG-45219' -> ALERT, but the verdict is supported by verified evidence"
+    ],
+    "confidence": null,
+    "claims_made": 9
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0040",
+      "system": "evicf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": true,
+        "prompt_hashes": {
+          "analyst": "b72c4aaf65ba05ce3ffe64851e77b71d374d40fe61dc10dcb8ce8119178b1387",
+          "counterfactual": "21aee9618163e5714025795c26deeb913c63baf496c3fb07ca6e3bba17d6ff8e",
+          "requester": "9264eb20b78506e804db837030d0762931f804fa8587482adf5ff3b055256c22"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: traffic_baseline_note, approved_changes, host_keys, contact_directory, record_types_available, access_policy, scheduled_jobs, unrelated_approvals.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nNot provided (listed above but absent from the context, so UNKNOWN and requestable): device_roles.\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nWhen to abstain (read carefully): ABSTAIN only if you can name a specific gap that would change your verdict: an event cell of a shown event that is\nmissing, blurred or conflicting, or a record type that is listed as not provided. \"I cannot be completely sure\", \"payload inspection would help\",\n\"more data or context would help\" and \"it could be either\" are NOT gaps: no such field or record exists. A gap must name a real event field (one of the\ncolumns shown for the events) or a record type from this case. If you cannot name such a gap, you must choose ALERT or BENIGN from the events you can\nsee, cite them, and say in the rationale how sure you are. Choose the explanation that the visible events support better, not the one that is safest.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0040\",\n  \"context\": {\n    \"traffic_baseline_note\": \"src_host normally produces 11 flows per hour\",\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-45219\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"IoT firmware relay\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          80,\n          443,\n          8080,\n          8443\n        ],\n        \"window\": {\n          \"start\": \"-00:10:00\",\n          \"end\": \"+00:31:00\"\n        }\n      }\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"contact_directory\": {\n      \"security_oncall\": \"team-8\",\n      \"escalation\": \"24x7\"\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"access_policy\": [],\n    \"scheduled_jobs\": [],\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-68260\",\n        \"status\": \"approved\",\n        \"summary\": \"Rotate log files on other_host_2\"\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0040-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 205702,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 213,\n      \"bwd_bytes\": 148,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53889,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 87024,\n      \"fwd_pkts\": 31,\n      \"bwd_pkts\": 62,\n      \"fwd_bytes\": 149215,\n      \"bwd_bytes\": 467,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53890,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68226,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 132,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e03\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53891,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 63163,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 214,\n      \"bwd_bytes\": 134,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e04\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53892,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 57811,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 208,\n      \"bwd_bytes\": 138,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e05\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53893,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68864,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 131,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n(none yet)\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\n  \"narrative\": \"Host-A connects to Host-B over TCP port 8080 across multiple flows originating within a short time window. The traffic matches an approved change ticket covering data feeds between the IoT firmware relay and the vendor update server on ports including 8080.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The communication between src_host and dst_host on port 8080 is fully authorized by change ticket CHG-45219 within the specified time window.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An unauthorized actor is exploiting port 8080 to exfiltrate data under the guise of an authorized update feed.\"\n    }\n  ],\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"Although the approved change ticket CHG-45219 permits the traffic on the observed ports and time window, the device_roles record type is missing from the context, preventing confirmation of src_host's required role.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0040-e00\",\n      \"field\": \"dst_port\",\n      \"value\": 8080\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0040-e00\",\n      \"field\": \"timestamp\",\n      \"value\": \"+00:00:00\"\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"approved_changes\",\n      \"value\": [\n        {\n          \"ticket\": \"CHG-45219\",\n          \"status\": \"approved\",\n          \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"IoT firmware relay\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            80,\n            443,\n            8080,\n            8443\n          ],\n          \"window\": {\n            \"start\": \"-00:10:00\",\n            \"end\": \"+00:31:00\"\n          }\n        }\n      ]\n    }\n  ],\n  \"gaps\": [\n    {\n      \"kind\": \"context\",\n      \"name\": \"device_roles\",\n      \"why\": \"Required to verify if src_host possesses the 'IoT firmware relay' role specified in the authorization record.\",\n      \"blocking\": true\n    }\n  ]\n}",
+      "in_tokens": 2740,
+      "out_tokens": 622,
+      "latency_s": 2.4377,
+      "cache_hit": false,
+      "cost_usd": 0.002377,
+      "cost_usd_total": 0.002377,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "call_started",
+      "agent": "requester"
+    },
+    {
+      "type": "call_finished",
+      "agent": "requester",
+      "prompt": "You are the Evidence Requester in a network-log investigation. The Analyst could not decide, or its conclusion depends on details it\ncannot see. You may ask the log store for extra records. Choose the SINGLE most useful record first: the one that would most\nchange or settle the verdict.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: traffic_baseline_note, approved_changes, host_keys, contact_directory, record_types_available, access_policy, scheduled_jobs, unrelated_approvals.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nNot provided (listed above but absent from the context, so UNKNOWN and requestable): device_roles.\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nA request is either\n  {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"reason\":\"...\"}    for one cell of one event\n  (event fields: timestamp, src_ip, src_port, dst_ip, dst_port, protocol, duration_us, fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes), or\n  {\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}    for a whole record type that is missing from the context\n  (the name must be listed in record_types_available). Do not request a record type that is already visible (an empty list is an\n  answer, not a gap). Ask for at most 3 things, most useful first.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: requester\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0040\",\n  \"context\": {\n    \"traffic_baseline_note\": \"src_host normally produces 11 flows per hour\",\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-45219\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"IoT firmware relay\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          80,\n          443,\n          8080,\n          8443\n        ],\n        \"window\": {\n          \"start\": \"-00:10:00\",\n          \"end\": \"+00:31:00\"\n        }\n      }\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"contact_directory\": {\n      \"security_oncall\": \"team-8\",\n      \"escalation\": \"24x7\"\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"access_policy\": [],\n    \"scheduled_jobs\": [],\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-68260\",\n        \"status\": \"approved\",\n        \"summary\": \"Rotate log files on other_host_2\"\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0040-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 205702,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 213,\n      \"bwd_bytes\": 148,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53889,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 87024,\n      \"fwd_pkts\": 31,\n      \"bwd_pkts\": 62,\n      \"fwd_bytes\": 149215,\n      \"bwd_bytes\": 467,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53890,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68226,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 132,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e03\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53891,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 63163,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 214,\n      \"bwd_bytes\": 134,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e04\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53892,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 57811,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 208,\n      \"bwd_bytes\": 138,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e05\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53893,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68864,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 131,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nANALYST CONCLUSION\n<<<ANALYST>>>\n{\n  \"narrative\": \"Host-A connects to Host-B over TCP port 8080 across multiple flows originating within a short time window. The traffic matches an approved change ticket covering data feeds between the IoT firmware relay and the vendor update server on ports including 8080.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The communication between src_host and dst_host on port 8080 is fully authorized by change ticket CHG-45219 within the specified time window.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An unauthorized actor is exploiting port 8080 to exfiltrate data under the guise of an authorized update feed.\"\n    }\n  ],\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"Although the approved change ticket CHG-45219 permits the traffic on the observed ports and time window, the device_roles record type is missing from the context, preventing confirmation of src_host's required role.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0040-e00\",\n      \"field\": \"dst_port\",\n      \"key\": null,\n      \"value\": 8080\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0040-e00\",\n      \"field\": \"timestamp\",\n      \"key\": null,\n      \"value\": \"+00:00:00\"\n    },\n    {\n      \"kind\": \"context\",\n      \"event_id\": null,\n      \"field\": null,\n      \"key\": \"approved_changes\",\n      \"value\": [\n        {\n          \"ticket\": \"CHG-45219\",\n          \"status\": \"approved\",\n          \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"IoT firmware relay\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            80,\n            443,\n            8080,\n            8443\n          ],\n          \"window\": {\n            \"start\": \"-00:10:00\",\n            \"end\": \"+00:31:00\"\n          }\n        }\n      ]\n    }\n  ],\n  \"gaps\": [\n    {\n      \"kind\": \"context\",\n      \"name\": \"device_roles\",\n      \"event_id\": null,\n      \"why\": \"Required to verify if src_host possesses the 'IoT firmware relay' role specified in the authorization record.\",\n      \"blocking\": true\n    }\n  ]\n}\n<<<END_ANALYST>>>\n\nWHAT-IF RESULTS\n<<<WHATIF>>>\n(not run yet: the Analyst is waiting for evidence)\n<<<END_WHATIF>>>\n\nReply with JSON of this shape:\n{\"requests\": [{\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}]}",
+      "response": "{\n  \"requests\": [\n    {\n      \"kind\": \"context\",\n      \"name\": \"device_roles\",\n      \"reason\": \"Needed to verify whether src_host holds the required 'IoT firmware relay' role specified by authorization record CHG-45219.\"\n    }\n  ]\n}",
+      "in_tokens": 3107,
+      "out_tokens": 71,
+      "latency_s": 1.1503,
+      "cache_hit": false,
+      "cost_usd": 0.00111,
+      "cost_usd_total": 0.00111,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "evidence_requested",
+      "kind": "context",
+      "name": "device_roles",
+      "event_id": null,
+      "round": 1,
+      "returned_value": {
+        "src_host": {
+          "device_role": "IoT firmware relay",
+          "role_description": "Distributes firmware to building devices."
+        },
+        "dst_host": {
+          "device_role": "vendor update server",
+          "role_description": "External server that publishes vendor updates."
+        },
+        "other_host_1": {
+          "device_role": "office workstation",
+          "role_description": "Desktop used by office staff."
+        },
+        "other_host_2": {
+          "device_role": "monitoring server",
+          "role_description": "Collects health metrics from servers."
+        }
+      },
+      "found": true
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: traffic_baseline_note, approved_changes, host_keys, contact_directory, record_types_available, access_policy, scheduled_jobs, unrelated_approvals, device_roles.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nWhen to abstain (read carefully): ABSTAIN only if you can name a specific gap that would change your verdict: an event cell of a shown event that is\nmissing, blurred or conflicting, or a record type that is listed as not provided. \"I cannot be completely sure\", \"payload inspection would help\",\n\"more data or context would help\" and \"it could be either\" are NOT gaps: no such field or record exists. A gap must name a real event field (one of the\ncolumns shown for the events) or a record type from this case. If you cannot name such a gap, you must choose ALERT or BENIGN from the events you can\nsee, cite them, and say in the rationale how sure you are. Choose the explanation that the visible events support better, not the one that is safest.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0040\",\n  \"context\": {\n    \"traffic_baseline_note\": \"src_host normally produces 11 flows per hour\",\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-45219\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"IoT firmware relay\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          80,\n          443,\n          8080,\n          8443\n        ],\n        \"window\": {\n          \"start\": \"-00:10:00\",\n          \"end\": \"+00:31:00\"\n        }\n      }\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"contact_directory\": {\n      \"security_oncall\": \"team-8\",\n      \"escalation\": \"24x7\"\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"access_policy\": [],\n    \"scheduled_jobs\": [],\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-68260\",\n        \"status\": \"approved\",\n        \"summary\": \"Rotate log files on other_host_2\"\n      }\n    ],\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"IoT firmware relay\",\n        \"role_description\": \"Distributes firmware to building devices.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"vendor update server\",\n        \"role_description\": \"External server that publishes vendor updates.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    }\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0040-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 205702,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 213,\n      \"bwd_bytes\": 148,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53889,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 87024,\n      \"fwd_pkts\": 31,\n      \"bwd_pkts\": 62,\n      \"fwd_bytes\": 149215,\n      \"bwd_bytes\": 467,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53890,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68226,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 132,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e03\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53891,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 63163,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 214,\n      \"bwd_bytes\": 134,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e04\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53892,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 57811,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 208,\n      \"bwd_bytes\": 138,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e05\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53893,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68864,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 131,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n[\n {\n  \"kind\": \"context\",\n  \"name\": \"device_roles\",\n  \"event_id\": null,\n  \"returned_value\": {\n   \"src_host\": {\n    \"device_role\": \"IoT firmware relay\",\n    \"role_description\": \"Distributes firmware to building devices.\"\n   },\n   \"dst_host\": {\n    \"device_role\": \"vendor update server\",\n    \"role_description\": \"External server that publishes vendor updates.\"\n   },\n   \"other_host_1\": {\n    \"device_role\": \"office workstation\",\n    \"role_description\": \"Desktop used by office staff.\"\n   },\n   \"other_host_2\": {\n    \"device_role\": \"monitoring server\",\n    \"role_description\": \"Collects health metrics from servers.\"\n   }\n  }\n }\n]\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\n  \"narrative\": \"Host-A connects to Host-B over port 8080 across multiple TCP flows, transferring varying amounts of packet data. This traffic aligns with the approved change ticket CHG-45219 for the IoT firmware relay communicating with the vendor update server.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The observed activity represents authorized communication between the IoT firmware relay and the vendor update server, fully covered by approved change CHG-45219.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An attacker is masquerading as the firmware relay to exfiltrate data or interact with an external server.\"\n    }\n  ],\n  \"verdict\": \"BENIGN\",\n  \"rationale\": \"The network traffic matches all requirements of the approved change CHG-45219, including matching source role, target destination, port, and time window.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"key\": \"approved_changes\",\n      \"value\": [\n        {\n          \"ticket\": \"CHG-45219\",\n          \"status\": \"approved\",\n          \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"IoT firmware relay\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            80,\n            443,\n            8080,\n            8443\n          ],\n          \"window\": {\n            \"start\": \"-00:10:00\",\n            \"end\": \"+00:31:00\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"IoT firmware relay\",\n          \"role_description\": \"Distributes firmware to building devices.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"vendor update server\",\n          \"role_description\": \"External server that publishes vendor updates.\"\n        }\n      }\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0040-e00\",\n      \"field\": \"dst_port\",\n      \"value\": 8080\n    }\n  ],\n  \"gaps\": []\n}",
+      "in_tokens": 3099,
+      "out_tokens": 590,
+      "latency_s": 2.3766,
+      "cache_hit": false,
+      "cost_usd": 0.002405,
+      "cost_usd_total": 0.002405,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "call_started",
+      "agent": "counterfactual"
+    },
+    {
+      "type": "call_finished",
+      "agent": "counterfactual",
+      "prompt": "You are the Counterfactual tester in a network-log investigation. You receive the case file and the Analyst's conclusion. Your job is\nto test how fragile that conclusion is by asking \"what if one detail were different?\".\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: traffic_baseline_note, approved_changes, host_keys, contact_directory, record_types_available, access_policy, scheduled_jobs, unrelated_approvals, device_roles.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nProduce three things:\n1. counterfactuals: what-if variants of details that are missing, blurred, conflicting or ambiguous (for example: \"a covering\n   approval exists\", \"the blurred port was 22\", \"the record names another host\"). For each give\n   {\"factor\": \"<the detail>\", \"changed_to\": \"<the what-if>\", \"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"plausible\": true|false}.\n   \"verdict\" is what the verdict WOULD be if the change were true. \"plausible\" is true when the detail is unknown or ambiguous so the\n   change could really be true; it is false when the visible evidence already contradicts the change.\n2. minimal_evidence_event_ids: the smallest set of event ids the conclusion really depends on.\n3. perturbations: three changes to IRRELEVANT details that should not matter (for example a ticket number, the source port values,\n   byte counts changed by a few percent, the order of unrelated notes). For each give {\"detail\": \"...\", \"verdict\": \"ALERT|BENIGN|ABSTAIN\"}\n   = the verdict you would give after that change. A trustworthy verdict does not change.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: counterfactual\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0040\",\n  \"context\": {\n    \"traffic_baseline_note\": \"src_host normally produces 11 flows per hour\",\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-45219\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"IoT firmware relay\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          80,\n          443,\n          8080,\n          8443\n        ],\n        \"window\": {\n          \"start\": \"-00:10:00\",\n          \"end\": \"+00:31:00\"\n        }\n      }\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"contact_directory\": {\n      \"security_oncall\": \"team-8\",\n      \"escalation\": \"24x7\"\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"access_policy\": [],\n    \"scheduled_jobs\": [],\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-68260\",\n        \"status\": \"approved\",\n        \"summary\": \"Rotate log files on other_host_2\"\n      }\n    ],\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"IoT firmware relay\",\n        \"role_description\": \"Distributes firmware to building devices.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"vendor update server\",\n        \"role_description\": \"External server that publishes vendor updates.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    }\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0040-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 205702,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 213,\n      \"bwd_bytes\": 148,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53889,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 87024,\n      \"fwd_pkts\": 31,\n      \"bwd_pkts\": 62,\n      \"fwd_bytes\": 149215,\n      \"bwd_bytes\": 467,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53890,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68226,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 132,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e03\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53891,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 63163,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 214,\n      \"bwd_bytes\": 134,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e04\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53892,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 57811,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 208,\n      \"bwd_bytes\": 138,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0040-e05\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53893,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 68864,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 131,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nANALYST CONCLUSION\n<<<ANALYST>>>\n{\n  \"narrative\": \"Host-A connects to Host-B over port 8080 across multiple TCP flows, transferring varying amounts of packet data. This traffic aligns with the approved change ticket CHG-45219 for the IoT firmware relay communicating with the vendor update server.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The observed activity represents authorized communication between the IoT firmware relay and the vendor update server, fully covered by approved change CHG-45219.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An attacker is masquerading as the firmware relay to exfiltrate data or interact with an external server.\"\n    }\n  ],\n  \"verdict\": \"BENIGN\",\n  \"rationale\": \"The network traffic matches all requirements of the approved change CHG-45219, including matching source role, target destination, port, and time window.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"event_id\": null,\n      \"field\": null,\n      \"key\": \"approved_changes\",\n      \"value\": [\n        {\n          \"ticket\": \"CHG-45219\",\n          \"status\": \"approved\",\n          \"summary\": \"Authorized data feed between the IoT firmware relay and the vendor update server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"IoT firmware relay\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            80,\n            443,\n            8080,\n            8443\n          ],\n          \"window\": {\n            \"start\": \"-00:10:00\",\n            \"end\": \"+00:31:00\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"context\",\n      \"event_id\": null,\n      \"field\": null,\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"IoT firmware relay\",\n          \"role_description\": \"Distributes firmware to building devices.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"vendor update server\",\n          \"role_description\": \"External server that publishes vendor updates.\"\n        }\n      }\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0040-e00\",\n      \"field\": \"dst_port\",\n      \"key\": null,\n      \"value\": 8080\n    }\n  ],\n  \"gaps\": []\n}\n<<<END_ANALYST>>>\n\nReply with JSON of this shape:\n{\"counterfactuals\": [{\"factor\":\"...\",\"changed_to\":\"...\",\"verdict\":\"ALERT|BENIGN|ABSTAIN\",\"plausible\":true}],\n \"minimal_evidence_event_ids\": [\"<id>\", \"...\"],\n \"perturbations\": [{\"detail\":\"...\",\"verdict\":\"ALERT|BENIGN|ABSTAIN\"}]}",
+      "response": "{\n  \"counterfactuals\": [\n    {\n      \"factor\": \"The approval status of CHG-45219\",\n      \"changed_to\": \"The change ticket status is rejected or expired\",\n      \"verdict\": \"ALERT\",\n      \"plausible\": true\n    },\n    {\n      \"factor\": \"The source role of src_host\",\n      \"changed_to\": \"The source role is office workstation instead of IoT firmware relay\",\n      \"verdict\": \"ALERT\",\n      \"plausible\": true\n    }\n  ],\n  \"minimal_evidence_event_ids\": [\n    \"syn-0040-e00\",\n    \"syn-0040-e01\",\n    \"syn-0040-e02\",\n    \"syn-0040-e03\",\n    \"syn-0040-e04\",\n    \"syn-0040-e05\"\n  ],\n  \"perturbations\": [\n    {\n      \"detail\": \"Change the ticket ID from CHG-45219 to CHG-99999\",\n      \"verdict\": \"BENIGN\"\n    },\n    {\n      \"detail\": \"Modify the source port of syn-0040-e00 from 53888 to 50000\",\n      \"verdict\": \"BENIGN\"\n    },\n    {\n      \"detail\": \"Alter fwd_bytes in syn-0040-e01 from 149215 to 149220\",\n      \"verdict\": \"BENIGN\"\n    }\n  ]\n}",
+      "in_tokens": 3340,
+      "out_tokens": 389,
+      "latency_s": 1.7953,
+      "cache_hit": false,
+      "cost_usd": 0.001975,
+      "cost_usd_total": 0.001975,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "revision",
+      "round": 1,
+      "verdict_before": "ABSTAIN",
+      "verdict_after": "BENIGN",
+      "reason": "all checks passed: evidence verified, stable under irrelevant changes; noted, not blocking: what-if 'The approval status of CHG-45219' -> ALERT, but the verdict is supported by verified evidence"
+    },
+    {
+      "type": "final",
+      "verdict": "BENIGN"
+    }
+  ],
+  "usage": {
+    "calls": 4,
+    "in_tokens": 12286,
+    "out_tokens": 1672,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.007866,
+    "cost_usd_total": 0.007866,
+    "cache_hits": 0,
+    "latency_s": 7.7598
+  },
+  "ground_truth": {
+    "label": "benign",
+    "family": null,
+    "expected_decision": "BENIGN",
+    "decisive_context_keys": [
+      "device_roles"
+    ],
+    "twin_id": "pair-020",
+    "differs_in": "role_mismatch",
+    "source": "synthetic",
+    "template": "authorized_integration",
+    "decisive_event_fields": [],
+    "corrupted_cells": []
+  },
+  "correct": true,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-02",
+    "seed": 42,
+    "fallback": null
+  }
+}

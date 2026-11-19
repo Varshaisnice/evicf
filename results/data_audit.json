@@ -1,0 +1,661 @@
+{
+  "files": [
+    {
+      "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "rows_raw": 225745,
+      "blank_rows": 0,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 225745,
+      "first": "2017-07-07 15:30:00",
+      "last": "2017-07-07 17:02:00",
+      "dates": [
+        "2017-07-07"
+      ],
+      "hour_min": 15,
+      "hour_max": 17,
+      "dayfirst_rows": 225745,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 225745,
+      "labels": {
+        "DDoS": 128027,
+        "BENIGN": 97718
+      },
+      "negative_durations": 2,
+      "duplicate_rows": 2,
+      "protocol_0_rows": 54
+    },
+    {
+      "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "rows_raw": 286467,
+      "blank_rows": 0,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 286467,
+      "first": "2017-07-07 13:00:00",
+      "last": "2017-07-07 15:29:00",
+      "dates": [
+        "2017-07-07"
+      ],
+      "hour_min": 13,
+      "hour_max": 15,
+      "dayfirst_rows": 286467,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 286467,
+      "labels": {
+        "PortScan": 158930,
+        "BENIGN": 127537
+      },
+      "negative_durations": 36,
+      "duplicate_rows": 3,
+      "protocol_0_rows": 101
+    },
+    {
+      "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "rows_raw": 191033,
+      "blank_rows": 0,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 191033,
+      "first": "2017-07-07 08:59:00",
+      "last": "2017-07-07 12:59:00",
+      "dates": [
+        "2017-07-07"
+      ],
+      "hour_min": 8,
+      "hour_max": 12,
+      "dayfirst_rows": 191033,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 0,
+      "labels": {
+        "BENIGN": 189067,
+        "Bot": 1966
+      },
+      "negative_durations": 9,
+      "duplicate_rows": 3,
+      "protocol_0_rows": 152
+    },
+    {
+      "file": "Monday-WorkingHours.pcap_ISCX.csv",
+      "rows_raw": 529918,
+      "blank_rows": 0,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 529918,
+      "first": "2017-07-03 08:55:58",
+      "last": "2017-07-03 17:01:34",
+      "dates": [
+        "2017-07-03"
+      ],
+      "hour_min": 8,
+      "hour_max": 17,
+      "dayfirst_rows": 529918,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 222799,
+      "labels": {
+        "BENIGN": 529918
+      },
+      "negative_durations": 15,
+      "duplicate_rows": 61,
+      "protocol_0_rows": 317
+    },
+    {
+      "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "rows_raw": 288602,
+      "blank_rows": 0,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 288602,
+      "first": "2017-07-06 13:00:00",
+      "last": "2017-07-06 17:04:00",
+      "dates": [
+        "2017-07-06"
+      ],
+      "hour_min": 13,
+      "hour_max": 17,
+      "dayfirst_rows": 288602,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 288602,
+      "labels": {
+        "BENIGN": 288566,
+        "Infiltration": 36
+      },
+      "negative_durations": 4,
+      "duplicate_rows": 143,
+      "protocol_0_rows": 285
+    },
+    {
+      "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "rows_raw": 458968,
+      "blank_rows": 288602,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 170366,
+      "first": "2017-07-06 08:59:00",
+      "last": "2017-07-06 12:59:00",
+      "dates": [
+        "2017-07-06"
+      ],
+      "hour_min": 8,
+      "hour_max": 12,
+      "dayfirst_rows": 170366,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 0,
+      "labels": {
+        "BENIGN": 168186,
+        "Web Attack - Brute Force": 1507,
+        "Web Attack - XSS": 652,
+        "Web Attack - SQL Injection": 21
+      },
+      "negative_durations": 11,
+      "duplicate_rows": 3,
+      "protocol_0_rows": 0
+    },
+    {
+      "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "rows_raw": 445909,
+      "blank_rows": 0,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 445909,
+      "first": "2017-07-04 08:53:00",
+      "last": "2017-07-04 17:00:00",
+      "dates": [
+        "2017-07-04"
+      ],
+      "hour_min": 8,
+      "hour_max": 17,
+      "dayfirst_rows": 445909,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 220766,
+      "labels": {
+        "BENIGN": 432074,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897
+      },
+      "negative_durations": 17,
+      "duplicate_rows": 56,
+      "protocol_0_rows": 316
+    },
+    {
+      "file": "Wednesday-workingHours.pcap_ISCX.csv",
+      "rows_raw": 692703,
+      "blank_rows": 0,
+      "parse_failures": 0,
+      "dropped_other": 0,
+      "rows_kept": 692703,
+      "first": "2017-07-05 08:42:00",
+      "last": "2017-07-05 17:10:00",
+      "dates": [
+        "2017-07-05"
+      ],
+      "hour_min": 8,
+      "hour_max": 17,
+      "dayfirst_rows": 692703,
+      "monthfirst_rows": 0,
+      "pm_inferred_rows": 227337,
+      "labels": {
+        "BENIGN": 440031,
+        "DoS Hulk": 231073,
+        "DoS GoldenEye": 10293,
+        "DoS slowloris": 5796,
+        "DoS Slowhttptest": 5499,
+        "Heartbleed": 11
+      },
+      "negative_durations": 21,
+      "duplicate_rows": 21,
+      "protocol_0_rows": 330
+    }
+  ],
+  "windows": {
+    "window": 8,
+    "flows": 2830743,
+    "benign": 277191,
+    "malicious": 70271,
+    "malicious_mixed": 788,
+    "families": {
+      "Bot": 729,
+      "DDoS": 16005,
+      "DoS GoldenEye": 1295,
+      "DoS Hulk": 28890,
+      "DoS Slowhttptest": 705,
+      "DoS slowloris": 736,
+      "FTP-Patator": 992,
+      "Heartbleed": 2,
+      "Infiltration": 34,
+      "PortScan": 19867,
+      "SSH-Patator": 743,
+      "Web Attack - Brute Force": 188,
+      "Web Attack - SQL Injection": 3,
+      "Web Attack - XSS": 82
+    }
+  },
+  "families": [
+    {
+      "family": "Bot",
+      "attack_flows": 1966,
+      "windows": 729,
+      "mixed_windows": 639,
+      "top_src_ip_share_of_windows": [
+        [
+          "192.168.10.15",
+          0.2209
+        ],
+        [
+          "192.168.10.9",
+          0.214
+        ],
+        [
+          "192.168.10.8",
+          0.1687
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "205.174.165.73",
+          0.6394
+        ],
+        [
+          "192.168.10.15",
+          0.1063
+        ],
+        [
+          "192.168.10.9",
+          0.0743
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "8080",
+          0.6414
+        ],
+        [
+          "1841",
+          0.0005
+        ],
+        [
+          "1845",
+          0.0005
+        ]
+      ],
+      "single_source": false,
+      "single_victim": false,
+      "too_few_windows": false
+    },
+    {
+      "family": "DDoS",
+      "attack_flows": 128027,
+      "windows": 16005,
+      "mixed_windows": 3,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          0.9999
+        ],
+        [
+          "192.168.10.50",
+          0.0001
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ],
+        [
+          "172.16.0.1",
+          0.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ],
+        [
+          "64869",
+          0.0
+        ],
+        [
+          "64873",
+          0.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "DoS GoldenEye",
+      "attack_flows": 10293,
+      "windows": 1295,
+      "mixed_windows": 26,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "DoS Hulk",
+      "attack_flows": 231073,
+      "windows": 28890,
+      "mixed_windows": 12,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "DoS Slowhttptest",
+      "attack_flows": 5499,
+      "windows": 705,
+      "mixed_windows": 33,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "DoS slowloris",
+      "attack_flows": 5796,
+      "windows": 736,
+      "mixed_windows": 26,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "FTP-Patator",
+      "attack_flows": 7938,
+      "windows": 992,
+      "mixed_windows": 1,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "21",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "Heartbleed",
+      "attack_flows": 11,
+      "windows": 2,
+      "mixed_windows": 2,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.51",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "444",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": true
+    },
+    {
+      "family": "Infiltration",
+      "attack_flows": 36,
+      "windows": 34,
+      "mixed_windows": 34,
+      "top_src_ip_share_of_windows": [
+        [
+          "192.168.10.8",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "205.174.165.73",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "444",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "PortScan",
+      "attack_flows": 158930,
+      "windows": 19867,
+      "mixed_windows": 2,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          0.0023
+        ],
+        [
+          "21",
+          0.0015
+        ],
+        [
+          "22",
+          0.0015
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "SSH-Patator",
+      "attack_flows": 5897,
+      "windows": 743,
+      "mixed_windows": 9,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "22",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "Web Attack - Brute Force",
+      "attack_flows": 1507,
+      "windows": 188,
+      "mixed_windows": 0,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    },
+    {
+      "family": "Web Attack - SQL Injection",
+      "attack_flows": 21,
+      "windows": 3,
+      "mixed_windows": 1,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": true
+    },
+    {
+      "family": "Web Attack - XSS",
+      "attack_flows": 652,
+      "windows": 82,
+      "mixed_windows": 0,
+      "top_src_ip_share_of_windows": [
+        [
+          "172.16.0.1",
+          1.0
+        ]
+      ],
+      "top_dst_ip_share_of_attack_flows": [
+        [
+          "192.168.10.50",
+          1.0
+        ]
+      ],
+      "top_dst_port_share_of_attack_flows": [
+        [
+          "80",
+          1.0
+        ]
+      ],
+      "single_source": true,
+      "single_victim": true,
+      "too_few_windows": false
+    }
+  ]
+}

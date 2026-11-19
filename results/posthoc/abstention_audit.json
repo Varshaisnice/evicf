@@ -1,0 +1,933 @@
+{
+ "label": "post-hoc / exploratory, defined after the main results",
+ "justification_rule": "Synthetic only. Abstaining is JUSTIFIED when the decisive context record is withheld (condition 'withheld') or when a corrupted cell lies in the case's decisive event field(s) (decisive_event_fields, e.g. the timestamp for the authorization-window pairs). Everything else is UNJUSTIFIED: the information needed was visible. Only the FINAL verdict is judged: EviCF may abstain in round 1, request the missing record and then answer, which is NOT a final abstention (so a low count of justified final abstentions in the withheld slice is the intended behaviour, not a failure). For REAL traffic justification is undefined (the ground truth names no decisive field), so only rates are reported.",
+ "justification": [
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 1,
+   "justified": 0,
+   "unjustified": 1,
+   "cases_where_abstaining_was_justified": 0,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": 0.0,
+   "justified_cases_that_abstained": null
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 9,
+   "justified": 2,
+   "unjustified": 7,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 2,
+   "justified_share_of_abstentions": 0.2222,
+   "justified_cases_that_abstained": 0.1111
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 12,
+   "justified": 4,
+   "unjustified": 8,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 4,
+   "justified_share_of_abstentions": 0.3333,
+   "justified_cases_that_abstained": 0.2222
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 0,
+   "justified": 0,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 0,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": null,
+   "justified_cases_that_abstained": null
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 1,
+   "justified": 0,
+   "unjustified": 1,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": 0.0,
+   "justified_cases_that_abstained": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 1,
+   "justified": 0,
+   "unjustified": 1,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": 0.0,
+   "justified_cases_that_abstained": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 2,
+   "justified": 0,
+   "unjustified": 2,
+   "cases_where_abstaining_was_justified": 0,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": 0.0,
+   "justified_cases_that_abstained": null
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 9,
+   "justified": 0,
+   "unjustified": 9,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": 0.0,
+   "justified_cases_that_abstained": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 11,
+   "justified": 3,
+   "unjustified": 8,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 3,
+   "justified_share_of_abstentions": 0.2727,
+   "justified_cases_that_abstained": 0.1667
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 2,
+   "justified": 0,
+   "unjustified": 2,
+   "cases_where_abstaining_was_justified": 0,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": 0.0,
+   "justified_cases_that_abstained": null
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 11,
+   "justified": 1,
+   "unjustified": 10,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 1,
+   "justified_share_of_abstentions": 0.0909,
+   "justified_cases_that_abstained": 0.0556
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 10,
+   "justified": 2,
+   "unjustified": 8,
+   "cases_where_abstaining_was_justified": 18,
+   "justified_abstentions_taken": 2,
+   "justified_share_of_abstentions": 0.2,
+   "justified_cases_that_abstained": 0.1111
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 52,
+   "justified": 52,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 52,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.8667
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 54,
+   "justified": 54,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 54,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.9
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 58,
+   "justified": 58,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 58,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.9667
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 0,
+   "justified": 0,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 0,
+   "justified_share_of_abstentions": null,
+   "justified_cases_that_abstained": 0.0
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 2,
+   "justified": 2,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 2,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.0333
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 4,
+   "justified": 4,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 4,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.0667
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 1,
+   "justified": 1,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 1,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.0167
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 6,
+   "justified": 6,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 6,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.1
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 6,
+   "justified": 6,
+   "unjustified": 0,
+   "cases_where_abstaining_was_justified": 60,
+   "justified_abstentions_taken": 6,
+   "justified_share_of_abstentions": 1.0,
+   "justified_cases_that_abstained": 0.1
+  }
+ ],
+ "rates": [
+  {
+   "slice": "real_all",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 0,
+   "abstain_rate": 0.0,
+   "abstain_rate_on_attacks": 0.0,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 51,
+   "abstain_rate": 0.85,
+   "abstain_rate_on_attacks": 0.9,
+   "abstain_rate_on_benign": 0.8
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 54,
+   "abstain_rate": 0.9,
+   "abstain_rate_on_attacks": 0.9333,
+   "abstain_rate_on_benign": 0.8667
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 2,
+   "abstain_rate": 0.0333,
+   "abstain_rate_on_attacks": 0.0333,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 45,
+   "abstain_rate": 0.75,
+   "abstain_rate_on_attacks": 0.6667,
+   "abstain_rate_on_benign": 0.8333
+  },
+  {
+   "slice": "real_all",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 53,
+   "abstain_rate": 0.8833,
+   "abstain_rate_on_attacks": 0.9333,
+   "abstain_rate_on_benign": 0.8333
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 9,
+   "abstain_rate": 0.15,
+   "abstain_rate_on_attacks": 0.2,
+   "abstain_rate_on_benign": 0.1
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 52,
+   "abstain_rate": 0.8667,
+   "abstain_rate_on_attacks": 0.8333,
+   "abstain_rate_on_benign": 0.9
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 56,
+   "abstain_rate": 0.9333,
+   "abstain_rate_on_attacks": 0.9,
+   "abstain_rate_on_benign": 0.9667
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf_nocf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 9,
+   "abstain_rate": 0.15,
+   "abstain_rate_on_attacks": 0.2,
+   "abstain_rate_on_benign": 0.1
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf_nocf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 50,
+   "abstain_rate": 0.8333,
+   "abstain_rate_on_attacks": 0.8,
+   "abstain_rate_on_benign": 0.8667
+  },
+  {
+   "slice": "real_all",
+   "system": "evicf_nocf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 58,
+   "abstain_rate": 0.9667,
+   "abstain_rate_on_attacks": 0.9333,
+   "abstain_rate_on_benign": 1.0
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 50,
+   "abstentions": 0,
+   "abstain_rate": 0.0,
+   "abstain_rate_on_attacks": 0.0,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 50,
+   "abstentions": 41,
+   "abstain_rate": 0.82,
+   "abstain_rate_on_attacks": 0.9,
+   "abstain_rate_on_benign": 0.7
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 50,
+   "abstentions": 45,
+   "abstain_rate": 0.9,
+   "abstain_rate_on_attacks": 0.9333,
+   "abstain_rate_on_benign": 0.85
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 50,
+   "abstentions": 1,
+   "abstain_rate": 0.02,
+   "abstain_rate_on_attacks": 0.0333,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 50,
+   "abstentions": 36,
+   "abstain_rate": 0.72,
+   "abstain_rate_on_attacks": 0.6667,
+   "abstain_rate_on_benign": 0.8
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 50,
+   "abstentions": 45,
+   "abstain_rate": 0.9,
+   "abstain_rate_on_attacks": 0.9333,
+   "abstain_rate_on_benign": 0.85
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 50,
+   "abstentions": 7,
+   "abstain_rate": 0.14,
+   "abstain_rate_on_attacks": 0.2,
+   "abstain_rate_on_benign": 0.05
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 50,
+   "abstentions": 42,
+   "abstain_rate": 0.84,
+   "abstain_rate_on_attacks": 0.8333,
+   "abstain_rate_on_benign": 0.85
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 50,
+   "abstentions": 46,
+   "abstain_rate": 0.92,
+   "abstain_rate_on_attacks": 0.9,
+   "abstain_rate_on_benign": 0.95
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf_nocf",
+   "corruption": 0.0,
+   "n": 50,
+   "abstentions": 7,
+   "abstain_rate": 0.14,
+   "abstain_rate_on_attacks": 0.2,
+   "abstain_rate_on_benign": 0.05
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf_nocf",
+   "corruption": 0.3,
+   "n": 50,
+   "abstentions": 40,
+   "abstain_rate": 0.8,
+   "abstain_rate_on_attacks": 0.8,
+   "abstain_rate_on_benign": 0.8
+  },
+  {
+   "slice": "real_no_stratum",
+   "system": "evicf_nocf",
+   "corruption": 0.5,
+   "n": 50,
+   "abstentions": 48,
+   "abstain_rate": 0.96,
+   "abstain_rate_on_attacks": 0.9333,
+   "abstain_rate_on_benign": 1.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 1,
+   "abstain_rate": 0.0167,
+   "abstain_rate_on_attacks": 0.0333,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 9,
+   "abstain_rate": 0.15,
+   "abstain_rate_on_attacks": 0.3,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 12,
+   "abstain_rate": 0.2,
+   "abstain_rate_on_attacks": 0.3667,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 0,
+   "abstain_rate": 0.0,
+   "abstain_rate_on_attacks": 0.0,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 1,
+   "abstain_rate": 0.0167,
+   "abstain_rate_on_attacks": 0.0333,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 1,
+   "abstain_rate": 0.0167,
+   "abstain_rate_on_attacks": 0.0333,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 2,
+   "abstain_rate": 0.0333,
+   "abstain_rate_on_attacks": 0.0667,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 9,
+   "abstain_rate": 0.15,
+   "abstain_rate_on_attacks": 0.2667,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 11,
+   "abstain_rate": 0.1833,
+   "abstain_rate_on_attacks": 0.3333,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 2,
+   "abstain_rate": 0.0333,
+   "abstain_rate_on_attacks": 0.0667,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 11,
+   "abstain_rate": 0.1833,
+   "abstain_rate_on_attacks": 0.3333,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "synthetic_full",
+   "system": "evicf_nocf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 10,
+   "abstain_rate": 0.1667,
+   "abstain_rate_on_attacks": 0.3,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 52,
+   "abstain_rate": 0.8667,
+   "abstain_rate_on_attacks": 0.8333,
+   "abstain_rate_on_benign": 0.9
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 54,
+   "abstain_rate": 0.9,
+   "abstain_rate_on_attacks": 0.9333,
+   "abstain_rate_on_benign": 0.8667
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_single",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 58,
+   "abstain_rate": 0.9667,
+   "abstain_rate_on_attacks": 0.9667,
+   "abstain_rate_on_benign": 0.9667
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 0,
+   "abstain_rate": 0.0,
+   "abstain_rate_on_attacks": 0.0,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 2,
+   "abstain_rate": 0.0333,
+   "abstain_rate_on_attacks": 0.0333,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "baseline_conf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 4,
+   "abstain_rate": 0.0667,
+   "abstain_rate_on_attacks": 0.1,
+   "abstain_rate_on_benign": 0.0333
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.0,
+   "n": 60,
+   "abstentions": 1,
+   "abstain_rate": 0.0167,
+   "abstain_rate_on_attacks": 0.0333,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.3,
+   "n": 60,
+   "abstentions": 6,
+   "abstain_rate": 0.1,
+   "abstain_rate_on_attacks": 0.2,
+   "abstain_rate_on_benign": 0.0
+  },
+  {
+   "slice": "synthetic_withheld",
+   "system": "evicf",
+   "corruption": 0.5,
+   "n": 60,
+   "abstentions": 6,
+   "abstain_rate": 0.1,
+   "abstain_rate_on_attacks": 0.1667,
+   "abstain_rate_on_benign": 0.0333
+  }
+ ],
+ "top_reasons": [
+  {
+   "system": "baseline_single",
+   "set": "real",
+   "abstentions": 105,
+   "top_reasons": [
+    [
+     "the model itself answered ABSTAIN",
+     105
+    ]
+   ],
+   "top_blocking_gaps": []
+  },
+  {
+   "system": "baseline_single",
+   "set": "synthetic",
+   "abstentions": 186,
+   "top_reasons": [
+    [
+     "the model itself answered ABSTAIN",
+     186
+    ]
+   ],
+   "top_blocking_gaps": []
+  },
+  {
+   "system": "baseline_conf",
+   "set": "real",
+   "abstentions": 100,
+   "top_reasons": [
+    [
+     "confidence below the 0.7 threshold",
+     100
+    ]
+   ],
+   "top_blocking_gaps": []
+  },
+  {
+   "system": "baseline_conf",
+   "set": "synthetic",
+   "abstentions": 8,
+   "top_reasons": [
+    [
+     "confidence below the 0.7 threshold",
+     8
+    ]
+   ],
+   "top_blocking_gaps": []
+  },
+  {
+   "system": "evicf",
+   "set": "real",
+   "abstentions": 117,
+   "top_reasons": [
+    [
+     "R3",
+     117
+    ],
+    [
+     "R2",
+     24
+    ]
+   ],
+   "top_blocking_gaps": [
+    [
+     "protocol",
+     51
+    ],
+    [
+     "timestamp",
+     46
+    ],
+    [
+     "dst_ip",
+     44
+    ],
+    [
+     "src_ip",
+     43
+    ],
+    [
+     "dst_port",
+     35
+    ]
+   ]
+  },
+  {
+   "system": "evicf",
+   "set": "synthetic",
+   "abstentions": 35,
+   "top_reasons": [
+    [
+     "R3",
+     32
+    ],
+    [
+     "R2",
+     8
+    ],
+    [
+     "R4",
+     3
+    ]
+   ],
+   "top_blocking_gaps": [
+    [
+     "dst_ip",
+     17
+    ],
+    [
+     "src_ip",
+     17
+    ],
+    [
+     "timestamp",
+     16
+    ],
+    [
+     "protocol",
+     14
+    ],
+    [
+     "access_policy",
+     9
+    ]
+   ]
+  },
+  {
+   "system": "evicf_nocf",
+   "set": "real",
+   "abstentions": 117,
+   "top_reasons": [
+    [
+     "R3",
+     117
+    ],
+    [
+     "R2",
+     23
+    ]
+   ],
+   "top_blocking_gaps": [
+    [
+     "protocol",
+     51
+    ],
+    [
+     "timestamp",
+     46
+    ],
+    [
+     "dst_ip",
+     43
+    ],
+    [
+     "src_ip",
+     42
+    ],
+    [
+     "dst_port",
+     33
+    ]
+   ]
+  },
+  {
+   "system": "evicf_nocf",
+   "set": "synthetic",
+   "abstentions": 23,
+   "top_reasons": [
+    [
+     "R3",
+     21
+    ],
+    [
+     "R2",
+     6
+    ]
+   ],
+   "top_blocking_gaps": [
+    [
+     "timestamp",
+     12
+    ],
+    [
+     "dst_ip",
+     11
+    ],
+    [
+     "protocol",
+     9
+    ],
+    [
+     "src_ip",
+     9
+    ],
+    [
+     "access_policy",
+     4
+    ]
+   ]
+  }
+ ]
+}

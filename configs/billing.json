@@ -1,0 +1,15 @@
+{
+  "billing_enabled": true,
+  "enabled_on": "2026-11-02",
+  "source": "stated by the project owner (prepaid, about USD 5.5 / Rs 500, hard cap USD 10 set in AI Studio); not verified by the code",
+  "pause_spend_usd": 9.1513,
+  "local_daily_call_limit": null,
+  "calibration_factor": 1.06,
+  "rs_per_calibrated_usd": 89.84,
+  "resume_baseline_ledger_usd": 4.5728458,
+  "resume_budget_rs": 436,
+  "resume_log": "2026-11-03 resume: balance Rs 486.15; first 1,353 jobs cost Rs 435.47 really vs 4.5728 USD estimated (about 6% low). pause_spend_usd is in UNCALIBRATED ledger units (frozen prices) = baseline 4.5728 + (436 Rs / 89.84 Rs per calibrated USD / 1.06) = 9.1513.",
+  "note": "The ledger still uses the frozen unverified prices (USD 0.30 in / 2.50 out per 1M tokens). Calibrated estimated spend = ledger x calibration_factor; Rs = calibrated x rs_per_calibrated_usd. The run stops on HTTP 402 / billing errors or when the ledger reaches pause_spend_usd.",
+  "owner_reported_rs_first_1353_jobs": 435.47,
+  "owner_reported_source": "stated by the project owner on 2026-11-03; not verified by the code"
+}

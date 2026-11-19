@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0033",
+  "system": "evicf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.3,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "analyst": "606ac49ae05a7ec99df03c38331e333c46a2dfb376e0d8a8451c9ea0a0b187d3",
+      "counterfactual": "b004e775849c5eab9ef8cb87fc6dbf55d4456cccddd3c23a86fe025fc83f6c27",
+      "requester": "df885e91d2ecb88db8ce5203706b9896857ed5c36759ca2f7614ddcf6c22b339"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0033-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 45290,
+        "dst_ip": "host-B",
+        "dst_port": 3971,
+        "protocol": "TCP",
+        "duration_us": 45,
+        "fwd_pkts": 1,
+        "bwd_pkts": null,
+        "fwd_bytes": null,
+        "bwd_bytes": 6,
+        "notes": [
+          "sensor-B reports src_port=14850"
+        ]
+      },
+      {
+        "event_id": "syn-0033-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "unknown-host",
+        "src_port": 55888,
+        "dst_ip": "host-B",
+        "dst_port": 9618,
+        "protocol": "TCP",
+        "duration_us": 76,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0033-e02",
+        "timestamp": "~+0 min",
+        "src_ip": "unknown-host",
+        "src_port": 56858,
+        "dst_ip": "host-B",
+        "dst_port": "ephemeral (>=1024)",
+        "protocol": "TCP",
+        "duration_us": null,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0033-e03",
+        "timestamp": null,
+        "src_ip": "unknown-host",
+        "src_port": null,
+        "dst_ip": "host-B",
+        "dst_port": 1066,
+        "protocol": null,
+        "duration_us": 76,
+        "fwd_pkts": 1,
+        "bwd_pkts": "~10^0",
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0033-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 45082,
+        "dst_ip": "host-B",
+        "dst_port": 3,
+        "protocol": "TCP",
+        "duration_us": "~10^1",
+        "fwd_pkts": 1,
+        "bwd_pkts": "~10^0",
+        "fwd_bytes": 0,
+        "bwd_bytes": null,
+        "notes": [
+          "sensor-B reports src_port=54855"
+        ]
+      },
+      {
+        "event_id": "syn-0033-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": null,
+        "dst_ip": "host-B",
+        "dst_port": null,
+        "protocol": null,
+        "duration_us": "~10^1",
+        "fwd_pkts": 1,
+        "bwd_pkts": null,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0033-e06",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 43440,
+        "dst_ip": "host-B",
+        "dst_port": 8500,
+        "protocol": "TCP",
+        "duration_us": null,
+        "fwd_pkts": null,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0033-e07",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 39538,
+        "dst_ip": "host-B",
+        "dst_port": 1272,
+        "protocol": null,
+        "duration_us": 24,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": null,
+        "bwd_bytes": 6,
+        "notes": []
+      }
+    ],
+    "context": {
+      "device_roles": {
+        "src_host": {
+          "device_role": "network assessment scanner",
+          "role_description": "Runs assessments of internal services for the security team."
+        },
+        "dst_host": {
+          "device_role": "file server",
+          "role_description": "Stores shared documents."
+        },
+        "other_host_1": {
+          "device_role": "office workstation",
+          "role_description": "Desktop used by office staff."
+        },
+        "other_host_2": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        }
+      },
+      "compliance_notes": [
+        "Access reviews are performed quarterly by the security team"
+      ],
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "asset_inventory_note": {
+        "dst_host": {
+          "last_patched_days_ago": 30,
+          "owner_team": "team-7"
+        }
+      },
+      "scheduled_jobs": [],
+      "access_policy": [],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "unrelated_approvals": [
+        {
+          "ticket": "CHG-46440",
+          "status": "approved",
+          "summary": "Replace toner monitoring agent on other_host_2"
+        }
+      ],
+      "approved_changes": [
+        {
+          "ticket": "CHG-46963",
+          "status": "approved",
+          "summary": "Authorized quarterly vulnerability assessment of the file server",
+          "source_host": "src_host",
+          "required_source_role": "network assessment scanner",
+          "target_host": "dst_host",
+          "ports": [
+            "1-1023"
+          ],
+          "window": {
+            "start": "-00:30:00",
+            "end": "+00:15:00"
+          }
+        }
+      ]
+    }
+  },
+  "final": {
+    "verdict": "ABSTAIN",
+    "rationale": "I cannot decide: dst_port of syn-0033-e02 is not exact and the verdict depends on it.",
+    "minimal_evidence_event_ids": [
+      "syn-0033-e00"
+    ],
+    "counterfactuals": [
+      {
+        "factor": "dst_port turns out to support a benign explanation",
+        "changed_to": "covering record / exact value found",
+        "verdict": "BENIGN",
+        "flipped": true
+      },
+      {
+        "factor": "dst_port turns out to support a malicious explanation",
+        "changed_to": "no covering record / exact value found",
+        "verdict": "ALERT",
+        "flipped": true
+      }
+    ],
+    "stability": {
+      "perturbations_tested": 3,
+      "flips": 0
+    },
+    "requested_evidence": [
+      {
+        "kind": "field",
+        "name": "timestamp",
+        "event_id": "syn-0033-e02",
+        "round": 1,
+        "returned_value": "+00:00:00",
+        "found": true
+      },
+      {
+        "kind": "field",
+        "name": "timestamp",
+        "event_id": "syn-0033-e03",
+        "round": 2,
+        "returned_value": "+00:00:00",
+        "found": true
+      }
+    ],
+    "rounds": 3,
+    "revision_history": [
+      {
+        "round": 1,
+        "verdict_before": "ABSTAIN",
+        "verdict_after": "ABSTAIN",
+        "reason": "R3 the Analyst cannot decide (timestamp@syn-0033-e03, dst_port@syn-0033-e02)"
+      },
+      {
+        "round": 2,
+        "verdict_before": "ABSTAIN",
+        "verdict_after": "ABSTAIN",
+        "reason": "R3 the Analyst cannot decide (dst_port@syn-0033-e02)"
+      }
+    ],
+    "unsupported_claims": [],
+    "analyst_verdict": "ABSTAIN",
+    "gate_reasons": [
+      "R3 the Analyst cannot decide (dst_port@syn-0033-e02)"
+    ],
+    "confidence": null,
+    "claims_made": 2
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0033",
+      "system": "evicf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.3,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "analyst": "606ac49ae05a7ec99df03c38331e333c46a2dfb376e0d8a8451c9ea0a0b187d3",
+          "counterfactual": "b004e775849c5eab9ef8cb87fc6dbf55d4456cccddd3c23a86fe025fc83f6c27",
+          "requester": "df885e91d2ecb88db8ce5203706b9896857ed5c36759ca2f7614ddcf6c22b339"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0033\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 30,\n        \"owner_team\": \"team-7\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-46440\",\n        \"status\": \"approved\",\n        \"summary\": \"Replace toner monitoring agent on other_host_2\"\n      }\n    ],\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-46963\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"network assessment scanner\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          \"1-1023\"\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+00:15:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0033-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3971,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 45,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": [\n        \"sensor-B reports src_port=14850\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 55888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 9618,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e02\",\n      \"timestamp\": \"~+0 min\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 56858,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"ephemeral (>=1024)\",\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e03\",\n      \"timestamp\": null,\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1066,\n      \"protocol\": null,\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45082,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3,\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": null,\n      \"notes\": [\n        \"sensor-B reports src_port=54855\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 43440,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8500,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39538,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1272,\n      \"protocol\": null,\n      \"duration_us\": 24,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n(none yet)\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\"narrative\": \"8 flows from one host were observed.\", \"hypotheses\": [{\"kind\": \"benign\", \"explanation\": \"scheduled or authorised activity\"}, {\"kind\": \"malicious\", \"explanation\": \"scanning, guessing or flooding by an unauthorised host\"}], \"verdict\": \"ABSTAIN\", \"rationale\": \"I cannot decide: timestamp of syn-0033-e02 is not exact and the verdict depends on it; dst_port of syn-0033-e02 is not exact and the verdict depends on it.\", \"citations\": [{\"kind\": \"event\", \"event_id\": \"syn-0033-e00\", \"field\": \"dst_port\", \"value\": 3971}], \"gaps\": [{\"kind\": \"field\", \"name\": \"timestamp\", \"event_id\": \"syn-0033-e02\", \"why\": \"timestamp of syn-0033-e02 is not exact and the verdict depends on it\", \"blocking\": true}, {\"kind\": \"field\", \"name\": \"dst_port\", \"event_id\": \"syn-0033-e02\", \"why\": \"dst_port of syn-0033-e02 is not exact and the verdict depends on it\", \"blocking\": true}]}",
+      "in_tokens": 2167,
+      "out_tokens": 216,
+      "latency_s": 0.0011,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "call_started",
+      "agent": "requester"
+    },
+    {
+      "type": "call_finished",
+      "agent": "requester",
+      "prompt": "You are the Evidence Requester in a network-log investigation. The Analyst could not decide, or its conclusion depends on details it\ncannot see. You may ask the log store for extra records. Choose the SINGLE most useful record first: the one that would most\nchange or settle the verdict.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nA request is either\n  {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"reason\":\"...\"}    for one cell of one event\n  (event fields: timestamp, src_ip, src_port, dst_ip, dst_port, protocol, duration_us, fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes), or\n  {\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}    for a whole record type that is missing from the context\n  (the name must be listed in record_types_available). Do not request a record type that is already visible (an empty list is an\n  answer, not a gap). Ask for at most 3 things, most useful first.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: requester\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0033\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 30,\n        \"owner_team\": \"team-7\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-46440\",\n        \"status\": \"approved\",\n        \"summary\": \"Replace toner monitoring agent on other_host_2\"\n      }\n    ],\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-46963\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"network assessment scanner\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          \"1-1023\"\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+00:15:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0033-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3971,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 45,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": [\n        \"sensor-B reports src_port=14850\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 55888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 9618,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e02\",\n      \"timestamp\": \"~+0 min\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 56858,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"ephemeral (>=1024)\",\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e03\",\n      \"timestamp\": null,\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1066,\n      \"protocol\": null,\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45082,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3,\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": null,\n      \"notes\": [\n        \"sensor-B reports src_port=54855\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 43440,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8500,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39538,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1272,\n      \"protocol\": null,\n      \"duration_us\": 24,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nANALYST CONCLUSION\n<<<ANALYST>>>\n{\n  \"narrative\": \"8 flows from one host were observed.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"scheduled or authorised activity\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"scanning, guessing or flooding by an unauthorised host\"\n    }\n  ],\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"I cannot decide: timestamp of syn-0033-e02 is not exact and the verdict depends on it; dst_port of syn-0033-e02 is not exact and the verdict depends on it.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0033-e00\",\n      \"field\": \"dst_port\",\n      \"key\": null,\n      \"value\": 3971\n    }\n  ],\n  \"gaps\": [\n    {\n      \"kind\": \"field\",\n      \"name\": \"timestamp\",\n      \"event_id\": \"syn-0033-e02\",\n      \"why\": \"timestamp of syn-0033-e02 is not exact and the verdict depends on it\",\n      \"blocking\": true\n    },\n    {\n      \"kind\": \"field\",\n      \"name\": \"dst_port\",\n      \"event_id\": \"syn-0033-e02\",\n      \"why\": \"dst_port of syn-0033-e02 is not exact and the verdict depends on it\",\n      \"blocking\": true\n    }\n  ]\n}\n<<<END_ANALYST>>>\n\nWHAT-IF RESULTS\n<<<WHATIF>>>\n(not run yet: the Analyst is waiting for evidence)\n<<<END_WHATIF>>>\n\nReply with JSON of this shape:\n{\"requests\": [{\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}]}",
+      "response": "{\"requests\": [{\"kind\": \"field\", \"name\": \"timestamp\", \"event_id\": \"syn-0033-e02\", \"reason\": \"timestamp of syn-0033-e02 is not exact and the verdict depends on it\"}]}",
+      "in_tokens": 2305,
+      "out_tokens": 41,
+      "latency_s": 0.0002,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "evidence_requested",
+      "kind": "field",
+      "name": "timestamp",
+      "event_id": "syn-0033-e02",
+      "round": 1,
+      "returned_value": "+00:00:00",
+      "found": true
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0033\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 30,\n        \"owner_team\": \"team-7\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-46440\",\n        \"status\": \"approved\",\n        \"summary\": \"Replace toner monitoring agent on other_host_2\"\n      }\n    ],\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-46963\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"network assessment scanner\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          \"1-1023\"\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+00:15:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0033-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3971,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 45,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": [\n        \"sensor-B reports src_port=14850\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 55888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 9618,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 56858,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"ephemeral (>=1024)\",\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e03\",\n      \"timestamp\": null,\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1066,\n      \"protocol\": null,\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45082,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3,\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": null,\n      \"notes\": [\n        \"sensor-B reports src_port=54855\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 43440,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8500,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39538,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1272,\n      \"protocol\": null,\n      \"duration_us\": 24,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n[\n {\n  \"kind\": \"field\",\n  \"name\": \"timestamp\",\n  \"event_id\": \"syn-0033-e02\",\n  \"returned_value\": \"+00:00:00\"\n }\n]\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\"narrative\": \"8 flows from one host were observed.\", \"hypotheses\": [{\"kind\": \"benign\", \"explanation\": \"scheduled or authorised activity\"}, {\"kind\": \"malicious\", \"explanation\": \"scanning, guessing or flooding by an unauthorised host\"}], \"verdict\": \"ABSTAIN\", \"rationale\": \"I cannot decide: timestamp of syn-0033-e03 is not exact and the verdict depends on it; dst_port of syn-0033-e02 is not exact and the verdict depends on it.\", \"citations\": [{\"kind\": \"event\", \"event_id\": \"syn-0033-e00\", \"field\": \"dst_port\", \"value\": 3971}], \"gaps\": [{\"kind\": \"field\", \"name\": \"timestamp\", \"event_id\": \"syn-0033-e03\", \"why\": \"timestamp of syn-0033-e03 is not exact and the verdict depends on it\", \"blocking\": true}, {\"kind\": \"field\", \"name\": \"dst_port\", \"event_id\": \"syn-0033-e02\", \"why\": \"dst_port of syn-0033-e02 is not exact and the verdict depends on it\", \"blocking\": true}]}",
+      "in_tokens": 2194,
+      "out_tokens": 216,
+      "latency_s": 0.0006,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "revision",
+      "round": 1,
+      "verdict_before": "ABSTAIN",
+      "verdict_after": "ABSTAIN",
+      "reason": "R3 the Analyst cannot decide (timestamp@syn-0033-e03, dst_port@syn-0033-e02)"
+    },
+    {
+      "type": "call_started",
+      "agent": "requester"
+    },
+    {
+      "type": "call_finished",
+      "agent": "requester",
+      "prompt": "You are the Evidence Requester in a network-log investigation. The Analyst could not decide, or its conclusion depends on details it\ncannot see. You may ask the log store for extra records. Choose the SINGLE most useful record first: the one that would most\nchange or settle the verdict.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nA request is either\n  {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"reason\":\"...\"}    for one cell of one event\n  (event fields: timestamp, src_ip, src_port, dst_ip, dst_port, protocol, duration_us, fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes), or\n  {\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}    for a whole record type that is missing from the context\n  (the name must be listed in record_types_available). Do not request a record type that is already visible (an empty list is an\n  answer, not a gap). Ask for at most 3 things, most useful first.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: requester\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0033\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 30,\n        \"owner_team\": \"team-7\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-46440\",\n        \"status\": \"approved\",\n        \"summary\": \"Replace toner monitoring agent on other_host_2\"\n      }\n    ],\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-46963\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"network assessment scanner\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          \"1-1023\"\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+00:15:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0033-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3971,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 45,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": [\n        \"sensor-B reports src_port=14850\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 55888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 9618,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 56858,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"ephemeral (>=1024)\",\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e03\",\n      \"timestamp\": null,\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1066,\n      \"protocol\": null,\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45082,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3,\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": null,\n      \"notes\": [\n        \"sensor-B reports src_port=54855\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 43440,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8500,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39538,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1272,\n      \"protocol\": null,\n      \"duration_us\": 24,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nANALYST CONCLUSION\n<<<ANALYST>>>\n{\n  \"narrative\": \"8 flows from one host were observed.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"scheduled or authorised activity\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"scanning, guessing or flooding by an unauthorised host\"\n    }\n  ],\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"I cannot decide: timestamp of syn-0033-e03 is not exact and the verdict depends on it; dst_port of syn-0033-e02 is not exact and the verdict depends on it.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0033-e00\",\n      \"field\": \"dst_port\",\n      \"key\": null,\n      \"value\": 3971\n    }\n  ],\n  \"gaps\": [\n    {\n      \"kind\": \"field\",\n      \"name\": \"timestamp\",\n      \"event_id\": \"syn-0033-e03\",\n      \"why\": \"timestamp of syn-0033-e03 is not exact and the verdict depends on it\",\n      \"blocking\": true\n    },\n    {\n      \"kind\": \"field\",\n      \"name\": \"dst_port\",\n      \"event_id\": \"syn-0033-e02\",\n      \"why\": \"dst_port of syn-0033-e02 is not exact and the verdict depends on it\",\n      \"blocking\": true\n    }\n  ]\n}\n<<<END_ANALYST>>>\n\nWHAT-IF RESULTS\n<<<WHATIF>>>\n(not run yet: the Analyst is waiting for evidence)\n<<<END_WHATIF>>>\n\nReply with JSON of this shape:\n{\"requests\": [{\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}]}",
+      "response": "{\"requests\": [{\"kind\": \"field\", \"name\": \"timestamp\", \"event_id\": \"syn-0033-e03\", \"reason\": \"timestamp of syn-0033-e03 is not exact and the verdict depends on it\"}]}",
+      "in_tokens": 2306,
+      "out_tokens": 41,
+      "latency_s": 0.0002,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "evidence_requested",
+      "kind": "field",
+      "name": "timestamp",
+      "event_id": "syn-0033-e03",
+      "round": 2,
+      "returned_value": "+00:00:00",
+      "found": true
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0033\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 30,\n        \"owner_team\": \"team-7\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-46440\",\n        \"status\": \"approved\",\n        \"summary\": \"Replace toner monitoring agent on other_host_2\"\n      }\n    ],\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-46963\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"network assessment scanner\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          \"1-1023\"\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+00:15:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0033-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3971,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 45,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": [\n        \"sensor-B reports src_port=14850\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 55888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 9618,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 56858,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"ephemeral (>=1024)\",\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1066,\n      \"protocol\": null,\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45082,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3,\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": null,\n      \"notes\": [\n        \"sensor-B reports src_port=54855\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 43440,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8500,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39538,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1272,\n      \"protocol\": null,\n      \"duration_us\": 24,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n[\n {\n  \"kind\": \"field\",\n  \"name\": \"timestamp\",\n  \"event_id\": \"syn-0033-e02\",\n  \"returned_value\": \"+00:00:00\"\n },\n {\n  \"kind\": \"field\",\n  \"name\": \"timestamp\",\n  \"event_id\": \"syn-0033-e03\",\n  \"returned_value\": \"+00:00:00\"\n }\n]\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\"narrative\": \"8 flows from one host were observed.\", \"hypotheses\": [{\"kind\": \"benign\", \"explanation\": \"scheduled or authorised activity\"}, {\"kind\": \"malicious\", \"explanation\": \"scanning, guessing or flooding by an unauthorised host\"}], \"verdict\": \"ABSTAIN\", \"rationale\": \"I cannot decide: dst_port of syn-0033-e02 is not exact and the verdict depends on it.\", \"citations\": [{\"kind\": \"event\", \"event_id\": \"syn-0033-e00\", \"field\": \"dst_port\", \"value\": 3971}], \"gaps\": [{\"kind\": \"field\", \"name\": \"dst_port\", \"event_id\": \"syn-0033-e02\", \"why\": \"dst_port of syn-0033-e02 is not exact and the verdict depends on it\", \"blocking\": true}]}",
+      "in_tokens": 2223,
+      "out_tokens": 157,
+      "latency_s": 0.0005,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "call_started",
+      "agent": "counterfactual"
+    },
+    {
+      "type": "call_finished",
+      "agent": "counterfactual",
+      "prompt": "You are the Counterfactual tester in a network-log investigation. You receive the case file and the Analyst's conclusion. Your job is\nto test how fragile that conclusion is by asking \"what if one detail were different?\".\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nProduce three things:\n1. counterfactuals: what-if variants of details that are missing, blurred, conflicting or ambiguous (for example: \"a covering\n   approval exists\", \"the blurred port was 22\", \"the record names another host\"). For each give\n   {\"factor\": \"<the detail>\", \"changed_to\": \"<the what-if>\", \"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"plausible\": true|false}.\n   \"verdict\" is what the verdict WOULD be if the change were true. \"plausible\" is true when the detail is unknown or ambiguous so the\n   change could really be true; it is false when the visible evidence already contradicts the change.\n2. minimal_evidence_event_ids: the smallest set of event ids the conclusion really depends on.\n3. perturbations: three changes to IRRELEVANT details that should not matter (for example a ticket number, the source port values,\n   byte counts changed by a few percent, the order of unrelated notes). For each give {\"detail\": \"...\", \"verdict\": \"ALERT|BENIGN|ABSTAIN\"}\n   = the verdict you would give after that change. A trustworthy verdict does not change.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: counterfactual\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0033\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 30,\n        \"owner_team\": \"team-7\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-46440\",\n        \"status\": \"approved\",\n        \"summary\": \"Replace toner monitoring agent on other_host_2\"\n      }\n    ],\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-46963\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"network assessment scanner\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          \"1-1023\"\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+00:15:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0033-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3971,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 45,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": [\n        \"sensor-B reports src_port=14850\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 55888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 9618,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 56858,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": \"ephemeral (>=1024)\",\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1066,\n      \"protocol\": null,\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45082,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3,\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": null,\n      \"notes\": [\n        \"sensor-B reports src_port=54855\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0033-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": null,\n      \"duration_us\": \"~10^1\",\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": null,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 43440,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8500,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0033-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39538,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1272,\n      \"protocol\": null,\n      \"duration_us\": 24,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nANALYST CONCLUSION\n<<<ANALYST>>>\n{\n  \"narrative\": \"8 flows from one host were observed.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"scheduled or authorised activity\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"scanning, guessing or flooding by an unauthorised host\"\n    }\n  ],\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"I cannot decide: dst_port of syn-0033-e02 is not exact and the verdict depends on it.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0033-e00\",\n      \"field\": \"dst_port\",\n      \"key\": null,\n      \"value\": 3971\n    }\n  ],\n  \"gaps\": [\n    {\n      \"kind\": \"field\",\n      \"name\": \"dst_port\",\n      \"event_id\": \"syn-0033-e02\",\n      \"why\": \"dst_port of syn-0033-e02 is not exact and the verdict depends on it\",\n      \"blocking\": true\n    }\n  ]\n}\n<<<END_ANALYST>>>\n\nReply with JSON of this shape:\n{\"counterfactuals\": [{\"factor\":\"...\",\"changed_to\":\"...\",\"verdict\":\"ALERT|BENIGN|ABSTAIN\",\"plausible\":true}],\n \"minimal_evidence_event_ids\": [\"<id>\", \"...\"],\n \"perturbations\": [{\"detail\":\"...\",\"verdict\":\"ALERT|BENIGN|ABSTAIN\"}]}",
+      "response": "{\"counterfactuals\": [{\"factor\": \"dst_port turns out to support a benign explanation\", \"changed_to\": \"covering record / exact value found\", \"verdict\": \"BENIGN\", \"plausible\": true}, {\"factor\": \"dst_port turns out to support a malicious explanation\", \"changed_to\": \"no covering record / exact value found\", \"verdict\": \"ALERT\", \"plausible\": true}], \"minimal_evidence_event_ids\": [\"syn-0033-e00\"], \"perturbations\": [{\"detail\": \"ticket number changed\", \"verdict\": \"ABSTAIN\"}, {\"detail\": \"source port values changed\", \"verdict\": \"ABSTAIN\"}, {\"detail\": \"byte counts changed by 3 percent\", \"verdict\": \"ABSTAIN\"}]}",
+      "in_tokens": 2359,
+      "out_tokens": 151,
+      "latency_s": 0.0002,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "revision",
+      "round": 2,
+      "verdict_before": "ABSTAIN",
+      "verdict_after": "ABSTAIN",
+      "reason": "R3 the Analyst cannot decide (dst_port@syn-0033-e02)"
+    },
+    {
+      "type": "final",
+      "verdict": "ABSTAIN"
+    }
+  ],
+  "usage": {
+    "calls": 6,
+    "in_tokens": 13554,
+    "out_tokens": 822,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.0,
+    "cost_usd_total": 0.0,
+    "cache_hits": 0,
+    "latency_s": 0.003
+  },
+  "ground_truth": {
+    "label": "malicious",
+    "family": "rogue_port_scan",
+    "expected_decision": "ALERT",
+    "decisive_context_keys": [
+      "approved_changes"
+    ],
+    "twin_id": "pair-016",
+    "differs_in": "authorization_scope",
+    "source": "synthetic",
+    "template": "authorized_scan",
+    "decisive_event_fields": [
+      "dst_port"
+    ],
+    "corrupted_cells": [
+      {
+        "event_id": "syn-0033-e03",
+        "field": "timestamp",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e05",
+        "field": "src_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e05",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e04",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e02",
+        "field": "timestamp",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e04",
+        "field": "src_port",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0033-e02",
+        "field": "dst_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e03",
+        "field": "src_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e06",
+        "field": "fwd_pkts",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e02",
+        "field": "src_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e00",
+        "field": "src_port",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0033-e07",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e04",
+        "field": "bwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e06",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e03",
+        "field": "src_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e03",
+        "field": "bwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e02",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e05",
+        "field": "bwd_pkts",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e00",
+        "field": "fwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e01",
+        "field": "src_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e05",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e04",
+        "field": "bwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e03",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e00",
+        "field": "bwd_pkts",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0033-e05",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0033-e07",
+        "field": "fwd_bytes",
+        "mode": "drop"
+      }
+    ]
+  },
+  "correct": false,
+  "meta": {
+    "mode": "live",
+    "backend": "mock",
+    "model": "mock-agents-1",
+    "run_date": "2026-10-30",
+    "seed": 42,
+    "fallback": null
+  }
+}

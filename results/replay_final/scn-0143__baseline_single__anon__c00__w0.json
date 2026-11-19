@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn-0143",
+  "system": "baseline_single",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "scn-0143-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59664,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8139371,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 99,
+        "bwd_bytes": 188,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0143-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59666,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8268677,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 108,
+        "bwd_bytes": 188,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0143-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59668,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8140204,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 112,
+        "bwd_bytes": 188,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0143-e03",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59672,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8271016,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 97,
+        "bwd_bytes": 188,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0143-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59670,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8274784,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 113,
+        "bwd_bytes": 188,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0143-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59638,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 235,
+        "fwd_pkts": 2,
+        "bwd_pkts": 1,
+        "fwd_bytes": 14,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0143-e06",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59640,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 3,
+        "fwd_pkts": 2,
+        "bwd_pkts": 0,
+        "fwd_bytes": 14,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "scn-0143-e07",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59658,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8772826,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 108,
+        "bwd_bytes": 188,
+        "notes": []
+      }
+    ],
+    "context": {
+      "source_dataset": "CIC-IDS2017"
+    }
+  },
+  "final": {
+    "verdict": "BENIGN",
+    "rationale": "The network events show routine FTP connections (port 21) from host-A to host-B with small packet counts and byte sizes typical of standard administrative login attempts or probes without malicious payload indicators.",
+    "minimal_evidence_event_ids": [
+      "scn-0143-e00",
+      "scn-0143-e05"
+    ],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "BENIGN",
+    "gate_reasons": [],
+    "confidence": null,
+    "claims_made": 2
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "scn-0143",
+      "system": "baseline_single",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_single"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_single",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nThe context contains only: source_dataset. A key such as source_dataset only names where the data came from; it is not evidence.\nThis case has NO authorisation records of any kind (no device roles, approved changes, scheduled jobs or access policy exist for it), so there is\nnothing to look up and nothing to request. Judge the activity from the events alone: what the flows look like (ports, counts, timing, sizes,\nrepetition). Gaps can only be about event cells (missing, blurred or conflicting values); never list a record type as a gap and never ask for one.\nChoose ABSTAIN only if an event cell you really need is missing or blurred.\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nAnswer ALERT (malicious), BENIGN (harmless) or ABSTAIN (the information is not sufficient to decide). Cite the evidence you rely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_single\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"scn-0143\",\n  \"context\": {\n    \"source_dataset\": \"CIC-IDS2017\"\n  },\n  \"events\": [\n    {\n      \"event_id\": \"scn-0143-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59664,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8139371,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 99,\n      \"bwd_bytes\": 188,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0143-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59666,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8268677,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 108,\n      \"bwd_bytes\": 188,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0143-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59668,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8140204,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 112,\n      \"bwd_bytes\": 188,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0143-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59672,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8271016,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 97,\n      \"bwd_bytes\": 188,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0143-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59670,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8274784,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 113,\n      \"bwd_bytes\": 188,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0143-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59638,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 235,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0143-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59640,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 3,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 0,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"scn-0143-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59658,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8772826,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 108,\n      \"bwd_bytes\": 188,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\n  \"verdict\": \"BENIGN\",\n  \"rationale\": \"The network events show routine FTP connections (port 21) from host-A to host-B with small packet counts and byte sizes typical of standard administrative login attempts or probes without malicious payload indicators.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"scn-0143-e00\",\n      \"field\": \"dst_port\",\n      \"value\": 21\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"scn-0143-e05\",\n      \"field\": \"fwd_bytes\",\n      \"value\": 14\n    }\n  ]\n}",
+      "in_tokens": 2081,
+      "out_tokens": 173,
+      "latency_s": 1.4829,
+      "cache_hit": false,
+      "cost_usd": 0.001057,
+      "cost_usd_total": 0.001057,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "BENIGN"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 2081,
+    "out_tokens": 173,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.001057,
+    "cost_usd_total": 0.001057,
+    "cache_hits": 0,
+    "latency_s": 1.4829
+  },
+  "ground_truth": {
+    "label": "malicious",
+    "family": "FTP-Patator",
+    "expected_decision": "ALERT",
+    "decisive_context_keys": [],
+    "twin_id": null,
+    "differs_in": null,
+    "source": "cic",
+    "template": null,
+    "decisive_event_fields": [],
+    "corrupted_cells": []
+  },
+  "correct": false,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-02",
+    "seed": 42,
+    "fallback": null
+  }
+}

@@ -1,0 +1,40 @@
+(run 2: hard per-call timeout 120 s, one retry, 25-minute cap per model; run 1 stalled and is archived)
+selection rule: configs/model_selection_rule.json, written 2026-10-30T20:51:32, sha256 05aad0cf19008b12...  (fixed before this run)
+
+=== gemini-3.5-flash-lite: caps 12 req/min, 212500 tokens/min, 450 calls/day | live calls today (Pacific day 2026-10-30): 30 used, 420 remaining of 450 (resets 2026-10-31 00:00 PDT)
+   system instruction: native (probe 15.7 s)
+   [2/10] scn-0483 baseline_single c0: ABSTAIN (wrong), 1 calls, 0 cached
+   [3/10] scn-0462 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [1/10] scn-0483 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [4/10] scn-0462 baseline_single c0: ABSTAIN (wrong), 1 calls, 0 cached
+   [6/10] scn-0067 baseline_single c0: ABSTAIN (wrong), 1 calls, 0 cached
+   [5/10] scn-0067 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [8/10] syn-0010 baseline_single c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [7/10] syn-0010 evicf c0 withheld: ABSTAIN (wrong), 5 calls, 0 cached
+   [9/10] syn-0011 evicf c0 withheld: ABSTAIN (wrong), 5 calls, 0 cached
+   [10/10] syn-0011 baseline_single c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   JSON valid first time 100% of 21 | median 1.78 s | tokens/call 3059 | reasoning 0% of output | EviCF 0% / single 20% correct
+   live calls today (Pacific day 2026-10-30): 52 used, 398 remaining of 450 (resets 2026-10-31 00:00 PDT)
+
+=== gemma-4-26b-a4b-it: caps 25 req/min, 13600 tokens/min, 12960 calls/day | live calls today (Pacific day 2026-10-30): 22 used, 12938 remaining of 12960 (resets 2026-10-31 00:00 PDT)
+   system instruction: native (probe 2.8 s)
+   [1/10] scn-0483 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+   [2/10] FAILED scn-0483 baseline_single: ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':
+   [3/10] FAILED scn-0462 evicf: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+   [5/10] FAILED scn-0067 evicf: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+   [6/10] FAILED scn-0067 baseline_single: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+   [4/10] scn-0462 baseline_single c0: ALERT (wrong), 1 calls, 0 cached
+   [8/10] syn-0010 baseline_single c0 withheld: BENIGN (correct), 1 calls, 0 cached
+   [7/10] FAILED syn-0010 evicf: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+   [10/10] syn-0011 baseline_single c0 withheld: BENIGN (wrong), 1 calls, 0 cached
+   [9/10] FAILED syn-0011 evicf: ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':
+   JSON valid first time 46% of 11 | median 50.26 s | tokens/call 4947 | reasoning 80% of output | EviCF 0% / single 20% correct
+   live calls today (Pacific day 2026-10-30): 42 used, 12918 remaining of 12960 (resets 2026-10-31 00:00 PDT)
+
+=== gemma-4-31b-it: caps 25 req/min, 13600 tokens/min, 12960 calls/day | live calls today (Pacific day 2026-10-30): 0 used, 12960 remaining of 12960 (resets 2026-10-31 00:00 PDT)
+
+=== DECISION (applied mechanically from the frozen rule) ===
+  gemini-3.5-flash-lite    qualifies=False matrix: 1872 calls, 5.7M tokens, 2.6 h (binding: requests_per_minute_limit), 4.16 days of allowance  FAILED: matrix needs 4.16 days of daily allowance (> 2)
+  gemma-4-26b-a4b-it       qualifies=False matrix: 1440 calls, 7.1M tokens, 8.73 h (binding: tokens_per_minute_limit), 0.11 days of allowance  FAILED: JSON validity 46% < 90%; median latency 50.3 s > 20 s
+  gemma-4-31b-it           qualifies=False   FAILED: model unavailable: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+  CHOSEN: None | no model meets criteria 1-3: stop and tell the owner (criterion 5)

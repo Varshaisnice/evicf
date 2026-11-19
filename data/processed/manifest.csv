@@ -1,0 +1,578 @@
+scenario_id,window_id,split,stratum,reason,label,family,host,n_attack_flows,span_minutes,first_timestamp,week1
+scn-0000,254840,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:20:00,False
+scn-0001,347243,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:09:00,False
+scn-0002,288170,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,7,0.0,2017-07-05 11:18:00,False
+scn-0003,288184,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,7,0.0,2017-07-05 11:19:00,False
+scn-0004,285361,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:59:00,False
+scn-0005,287948,dev,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:18:00,False
+scn-0006,257411,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:15:00,True
+scn-0007,188384,test,benign_random,,benign,,23.208.165.24,0,15.0,2017-07-04 09:57:00,False
+scn-0008,257201,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:06:00,False
+scn-0009,288700,ambiguous,ambiguous:Web Attack - SQL Injection,rare_family,malicious,Web Attack - SQL Injection,172.16.0.1,8,1.0,2017-07-06 10:40:00,False
+scn-0010,257164,dev,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:05:00,False
+scn-0011,288639,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:21:00,True
+scn-0012,287080,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:11:00,False
+scn-0013,255626,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:08:00,True
+scn-0014,330201,test,benign_random,,benign,,23.111.11.111,0,0.1,2017-07-03 10:07:50,True
+scn-0015,216033,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,2,1.0,2017-07-06 14:29:00,False
+scn-0016,256555,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,5,1.0,2017-07-04 15:10:00,False
+scn-0017,146206,dev,benign_random,,benign,,192.168.10.14,0,0.0,2017-07-07 11:46:00,False
+scn-0018,256970,dev,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:59:00,False
+scn-0019,256621,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:49:00,False
+scn-0020,327079,dev,benign_random,,benign,,52.84.145.117,0,0.0,2017-07-04 11:41:00,False
+scn-0021,288614,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:59:00,False
+scn-0022,347278,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:37:00,False
+scn-0023,341633,test,benign_random,,benign,,52.84.145.136,0,4.0,2017-07-04 13:00:00,False
+scn-0024,334047,test,benign_random,,benign,,35.186.227.40,0,0.1,2017-07-03 11:43:36,False
+scn-0025,347318,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:50:00,False
+scn-0026,327133,dev,benign_random,,benign,,52.84.145.117,0,0.0,2017-07-04 14:37:00,False
+scn-0027,226429,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.8,1,0.0,2017-07-07 11:06:00,False
+scn-0028,299909,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:54:00,False
+scn-0029,327758,test,benign_random,,benign,,52.84.145.207,0,2.0,2017-07-04 11:28:00,False
+scn-0030,327752,test,benign_random,,benign,,52.84.145.207,0,7.0,2017-07-04 11:07:00,True
+scn-0031,170802,dev,benign_random,,benign,,192.168.10.5,0,0.02,2017-07-03 12:31:41,False
+scn-0032,256969,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:59:00,True
+scn-0033,288646,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:22:00,False
+scn-0034,283108,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:58:00,False
+scn-0035,288405,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 14:36:00,False
+scn-0036,288645,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:22:00,False
+scn-0037,342061,test,benign_random,,benign,,117.53.117.16,0,1.0,2017-07-05 15:18:00,False
+scn-0038,288539,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,1.0,2017-07-06 09:43:00,True
+scn-0039,250292,dev,benign_random,,benign,,104.19.194.102,0,47.0,2017-07-04 15:29:00,False
+scn-0040,288634,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,1.0,2017-07-06 10:19:00,False
+scn-0041,250846,test,benign_random,,benign,,68.67.178.111,0,38.12,2017-07-03 09:24:55,False
+scn-0042,287842,dev,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:17:00,False
+scn-0043,257540,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,3,1.0,2017-07-05 10:21:00,False
+scn-0044,279634,dev,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:55:00,False
+scn-0045,347240,dev,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:05:00,False
+scn-0046,288741,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0047,257199,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:06:00,False
+scn-0048,287567,dev,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:13:00,False
+scn-0049,338622,dev,benign_random,,benign,,87.250.247.184,0,0.0,2017-07-04 10:36:00,False
+scn-0050,294980,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0051,257125,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:04:00,True
+scn-0052,239257,test,benign_random,,benign,,192.168.10.15,0,0.0,2017-07-05 11:49:00,False
+scn-0053,188528,dev,benign_random,,benign,,152.163.66.165,0,5.13,2017-07-03 16:01:34,False
+scn-0054,288303,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 11:46:00,True
+scn-0055,339186,dev,benign_random,,benign,,172.217.12.129,0,2.0,2017-07-04 14:49:00,False
+scn-0056,256260,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:46:00,False
+scn-0057,262420,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,6,1.0,2017-07-05 10:44:00,False
+scn-0058,261194,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:44:00,False
+scn-0059,268917,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,5,0.0,2017-07-05 10:48:00,False
+scn-0060,258054,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:35:00,False
+scn-0061,303814,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:55:00,False
+scn-0062,341622,test,benign_random,,benign,,52.84.145.136,0,0.0,2017-07-04 12:43:00,True
+scn-0063,165577,dev,benign_random,,benign,,23.194.141.179,0,13.45,2017-07-03 15:48:22,False
+scn-0064,318707,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:08:00,False
+scn-0065,288621,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:16:00,False
+scn-0066,267186,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,5,0.0,2017-07-05 10:47:00,False
+scn-0067,199606,dev,benign_random,,benign,,172.217.10.70,0,54.0,2017-07-05 11:04:00,False
+scn-0068,339603,test,benign_random,,benign,,54.192.37.69,0,1.0,2017-07-04 14:13:00,False
+scn-0069,288658,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:25:00,False
+scn-0070,249998,dev,benign_random,,benign,,172.217.10.14,0,34.93,2017-07-03 11:37:27,False
+scn-0071,295535,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,True
+scn-0072,272949,dev,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:51:00,False
+scn-0073,249266,dev,benign_random,,benign,,142.0.160.53,0,0.0,2017-07-06 15:08:00,False
+scn-0074,328014,test,benign_random,,benign,,162.208.22.34,0,0.0,2017-07-05 15:14:00,True
+scn-0075,268218,dev,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:48:00,False
+scn-0076,288682,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:31:00,False
+scn-0077,269178,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:49:00,False
+scn-0078,295291,dev,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0079,288472,dev,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:30:00,False
+scn-0080,288394,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 14:32:00,False
+scn-0081,257408,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:15:00,False
+scn-0082,124559,test,benign_random,,benign,,192.168.10.19,0,0.0,2017-07-06 10:06:00,True
+scn-0083,288819,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0084,288701,ambiguous,ambiguous:Web Attack - SQL Injection,rare_family,malicious,Web Attack - SQL Injection,172.16.0.1,8,1.0,2017-07-06 10:41:00,False
+scn-0085,287181,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:11:00,False
+scn-0086,288536,dev,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:43:00,False
+scn-0087,10962,test,benign_random,,benign,,192.168.10.9,0,0.0,2017-07-05 14:11:00,False
+scn-0088,345677,test,benign_random,,benign,,52.84.40.9,0,21.0,2017-07-05 10:36:00,False
+scn-0089,333096,dev,benign_random,,benign,,205.185.208.27,0,0.02,2017-07-03 13:49:01,False
+scn-0090,248716,test,benign_random,,benign,,172.217.3.98,0,3.88,2017-07-03 12:20:37,True
+scn-0091,256919,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,4,1.0,2017-07-05 09:57:00,False
+scn-0092,288262,dev,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:19:00,False
+scn-0093,108570,test,benign_random,,benign,,192.168.10.25,0,0.0,2017-07-04 11:07:00,False
+scn-0094,347309,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:48:00,False
+scn-0095,334321,dev,benign_random,,benign,,35.186.227.40,0,0.55,2017-07-03 16:36:03,False
+scn-0096,256008,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:25:00,False
+scn-0097,326139,test,benign_random,,benign,,172.217.12.202,0,30.0,2017-07-04 09:28:00,True
+scn-0098,257588,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:22:00,False
+scn-0099,257668,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,7,0.0,2017-07-05 10:22:00,False
+scn-0100,256885,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,5,1.0,2017-07-05 09:56:00,False
+scn-0101,330751,test,benign_random,,benign,,89.186.73.156,0,1.3,2017-07-03 12:29:29,False
+scn-0102,313234,dev,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:01:00,False
+scn-0103,340902,test,benign_random,,benign,,151.101.20.250,0,0.0,2017-07-03 15:12:32,False
+scn-0104,255420,dev,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:56:00,False
+scn-0105,287303,dev,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:12:00,False
+scn-0106,221005,test,benign_random,,benign,,192.168.10.8,0,0.0,2017-07-06 15:26:00,False
+scn-0107,288664,dev,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,1.0,2017-07-06 10:26:00,False
+scn-0108,83999,dev,benign_random,,benign,,192.168.10.17,0,0.0,2017-07-06 09:11:00,False
+scn-0109,288420,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 14:54:00,False
+scn-0110,307205,dev,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 15:09:00,False
+scn-0111,347262,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:31:00,False
+scn-0112,165258,dev,benign_random,,benign,,151.101.20.166,0,0.48,2017-07-03 10:11:22,False
+scn-0113,257172,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:06:00,False
+scn-0114,229268,test,benign_random,,benign,,50.63.243.230,0,11.0,2017-07-07 14:56:00,False
+scn-0115,257324,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,2,0.0,2017-07-05 10:10:00,False
+scn-0116,249635,dev,benign_random,,benign,,23.194.109.232,0,0.23,2017-07-03 11:54:06,False
+scn-0117,97635,dev,benign_random,,benign,,192.168.10.50,0,0.0,2017-07-07 16:03:00,False
+scn-0118,329531,test,benign_random,,benign,,23.52.155.27,0,9.0,2017-07-06 11:34:00,False
+scn-0119,248864,dev,benign_random,,benign,,23.194.180.133,0,0.1,2017-07-03 09:21:21,False
+scn-0120,342094,test,benign_random,,benign,,208.111.171.200,0,0.7,2017-07-03 16:30:54,True
+scn-0121,287754,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,2,0.0,2017-07-05 11:14:00,False
+scn-0122,58749,test,benign_random,,benign,,192.168.10.12,0,0.02,2017-07-03 11:48:10,False
+scn-0123,288815,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,True
+scn-0124,257570,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:22:00,False
+scn-0125,337994,test,benign_random,,benign,,54.183.56.16,0,30.8,2017-07-03 11:38:26,False
+scn-0126,331416,test,benign_random,,benign,,172.217.6.194,0,0.08,2017-07-03 11:24:07,False
+scn-0127,324772,test,benign_random,,benign,,172.217.12.168,0,39.0,2017-07-05 09:41:00,False
+scn-0128,310736,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 15:58:00,True
+scn-0129,256429,dev,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 15:00:00,False
+scn-0130,255618,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:08:00,False
+scn-0131,288363,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 14:14:00,False
+scn-0132,288672,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,1.0,2017-07-06 10:28:00,False
+scn-0133,254617,test,benign_random,,benign,,172.217.10.66,0,2.0,2017-07-05 14:05:00,False
+scn-0134,257910,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,6,0.0,2017-07-05 10:32:00,False
+scn-0135,287402,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:12:00,False
+scn-0136,261823,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:44:00,True
+scn-0137,343123,test,benign_random,,benign,,104.24.29.35,0,0.0,2017-07-04 09:51:00,False
+scn-0138,288673,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:29:00,False
+scn-0139,305388,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:55:00,False
+scn-0140,333566,test,benign_random,,benign,,54.191.136.137,0,16.4,2017-07-03 11:33:51,False
+scn-0141,338218,dev,benign_random,,benign,,50.18.196.63,0,33.88,2017-07-03 11:45:52,False
+scn-0142,298962,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:54:00,False
+scn-0143,255750,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:16:00,True
+scn-0144,257395,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:15:00,False
+scn-0145,198938,test,benign_random,,benign,,157.240.18.19,0,35.0,2017-07-06 11:47:00,False
+scn-0146,302154,dev,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:55:00,False
+scn-0147,255525,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:02:00,True
+scn-0148,257923,dev,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:33:00,False
+scn-0149,288625,dev,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:17:00,False
+scn-0150,338448,test,benign_random,,benign,,52.9.9.68,0,0.02,2017-07-03 11:51:43,False
+scn-0151,344446,dev,benign_random,,benign,,104.27.121.110,0,0.0,2017-07-04 15:18:00,False
+scn-0152,256367,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:54:00,False
+scn-0153,310923,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 15:59:00,False
+scn-0154,288428,ambiguous,ambiguous:Heartbleed,mixed,malicious,Heartbleed,172.16.0.1,7,14.0,2017-07-05 15:10:00,False
+scn-0155,288629,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:18:00,True
+scn-0156,257335,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,7,1.0,2017-07-05 10:14:00,False
+scn-0157,287358,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:12:00,False
+scn-0158,245355,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.15,1,0.0,2017-07-07 10:09:00,False
+scn-0159,328520,test,benign_random,,benign,,172.217.12.132,0,15.0,2017-07-06 09:08:00,False
+scn-0160,255970,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:22:00,False
+scn-0161,113656,test,benign_random,,benign,,192.168.10.25,0,0.0,2017-07-06 15:51:00,False
+scn-0162,229039,test,benign_random,,benign,,172.217.6.238,0,4.0,2017-07-06 15:16:00,False
+scn-0163,288323,dev,benign_attacker_ip,,benign,,172.16.0.1,0,1.0,2017-07-05 13:49:00,False
+scn-0164,288514,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,1.0,2017-07-06 09:38:00,False
+scn-0165,287759,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,2,1.0,2017-07-05 11:16:00,False
+scn-0166,199286,test,benign_random,,benign,,172.217.9.225,0,4.0,2017-07-04 11:49:00,False
+scn-0167,288282,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,1,1.0,2017-07-05 11:19:00,False
+scn-0168,290292,dev,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0169,247405,test,benign_random,,benign,,192.168.10.15,0,0.0,2017-07-07 15:26:00,False
+scn-0170,288330,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 13:54:00,False
+scn-0171,257863,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,4,1.0,2017-07-05 10:26:00,False
+scn-0172,276912,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:54:00,False
+scn-0173,256746,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:52:00,False
+scn-0174,257359,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:15:00,False
+scn-0175,347253,dev,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:27:00,False
+scn-0176,250709,dev,benign_random,,benign,,172.217.12.194,0,1.0,2017-07-06 09:37:00,False
+scn-0177,188854,test,benign_random,,benign,,172.217.12.174,0,5.67,2017-07-03 13:52:06,True
+scn-0178,288628,dev,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:18:00,False
+scn-0179,277784,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:54:00,False
+scn-0180,313629,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:02:00,False
+scn-0181,342718,test,benign_random,,benign,,104.97.91.19,0,27.0,2017-07-04 11:52:00,False
+scn-0182,317588,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:07:00,False
+scn-0183,288702,ambiguous,ambiguous:Web Attack - SQL Injection,mixed,malicious,Web Attack - SQL Injection,172.16.0.1,3,24.0,2017-07-06 10:42:00,False
+scn-0184,306465,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 15:08:00,False
+scn-0185,254959,dev,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:27:00,False
+scn-0186,221942,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,0.0,2017-07-06 15:31:00,False
+scn-0187,256412,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:58:00,False
+scn-0188,164510,dev,benign_random,,benign,,23.50.75.27,0,5.0,2017-07-06 13:12:00,False
+scn-0189,200559,dev,benign_random,,benign,,172.217.6.206,0,38.0,2017-07-04 14:37:00,False
+scn-0190,257679,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:24:00,False
+scn-0191,329396,test,benign_random,,benign,,172.217.10.1,0,3.6,2017-07-03 16:20:21,False
+scn-0192,288836,test,benign_attacker_ip,,benign,,172.16.0.1,0,4.0,2017-07-06 16:29:00,False
+scn-0193,335558,test,benign_random,,benign,,151.101.44.250,0,0.02,2017-07-03 10:54:23,False
+scn-0194,106497,test,benign_random,,benign,,192.168.10.25,0,0.03,2017-07-03 13:00:04,True
+scn-0195,226983,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.8,2,1.0,2017-07-07 11:52:00,False
+scn-0196,257398,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:15:00,False
+scn-0197,248801,test,benign_random,,benign,,172.217.3.98,0,11.0,2017-07-06 11:40:00,True
+scn-0198,328656,test,benign_random,,benign,,172.217.11.3,0,44.0,2017-07-06 13:58:00,False
+scn-0199,115597,test,benign_random,,benign,,72.21.91.29,0,1.0,2017-07-04 09:56:00,False
+scn-0200,166239,test,benign_random,,benign,,172.217.12.206,0,29.0,2017-07-05 08:53:00,False
+scn-0201,256538,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,5,0.0,2017-07-04 15:09:00,False
+scn-0202,328421,test,benign_random,,benign,,199.244.48.55,0,0.0,2017-07-07 15:30:00,False
+scn-0203,347297,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:44:00,False
+scn-0204,255753,dev,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:16:00,False
+scn-0205,288496,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:35:00,False
+scn-0206,230189,test,benign_random,,benign,,52.84.145.252,0,6.0,2017-07-04 14:48:00,False
+scn-0207,115758,test,benign_random,,benign,,72.21.91.29,0,2.0,2017-07-05 09:25:00,False
+scn-0208,255147,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:39:00,False
+scn-0209,260303,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,1,0.0,2017-07-05 10:43:00,False
+scn-0210,322593,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:13:00,False
+scn-0211,341629,test,benign_random,,benign,,52.84.145.136,0,0.0,2017-07-04 12:59:00,False
+scn-0212,288655,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:24:00,False
+scn-0213,331224,test,benign_random,,benign,,151.101.32.166,0,1.0,2017-07-04 16:25:00,False
+scn-0214,292027,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0215,250001,test,benign_random,,benign,,172.217.10.14,0,28.5,2017-07-03 13:39:30,False
+scn-0216,164818,test,benign_random,,benign,,172.217.10.110,0,3.0,2017-07-06 14:46:00,False
+scn-0217,347295,dev,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:44:00,False
+scn-0218,323366,dev,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:14:00,False
+scn-0219,257168,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,7,1.0,2017-07-05 10:05:00,False
+scn-0220,256524,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,1,1.0,2017-07-04 15:08:00,False
+scn-0221,347245,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,4.0,2017-07-07 10:15:00,False
+scn-0222,270981,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:50:00,False
+scn-0223,287946,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:18:00,False
+scn-0224,256883,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,7,0.0,2017-07-05 09:56:00,False
+scn-0225,256513,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,2,1.0,2017-07-04 15:07:00,False
+scn-0226,333652,test,benign_random,,benign,,23.194.180.128,0,0.03,2017-07-03 12:29:49,False
+scn-0227,288595,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:55:00,False
+scn-0228,287565,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:13:00,False
+scn-0229,1503,test,benign_random,,benign,,192.168.10.9,0,0.02,2017-07-03 09:57:33,False
+scn-0230,145926,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.14,2,3.0,2017-07-07 11:12:00,False
+scn-0231,257686,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,4,1.0,2017-07-05 10:24:00,False
+scn-0232,250585,dev,benign_random,,benign,,172.217.12.194,0,0.08,2017-07-03 11:17:46,False
+scn-0233,288736,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0234,257122,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:04:00,False
+scn-0235,276311,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:53:00,False
+scn-0236,347273,dev,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:36:00,False
+scn-0237,258080,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:40:00,False
+scn-0238,253789,test,benign_random,,benign,,151.101.2.2,0,15.0,2017-07-07 11:42:00,True
+scn-0239,220102,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,0.0,2017-07-06 15:21:00,False
+scn-0240,337539,dev,benign_random,,benign,,23.194.110.74,0,0.05,2017-07-03 15:54:22,False
+scn-0241,305061,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:55:00,False
+scn-0242,164559,dev,benign_random,,benign,,23.50.75.27,0,7.0,2017-07-07 13:43:00,False
+scn-0243,335170,dev,benign_random,,benign,,192.33.31.162,0,3.0,2017-07-04 11:00:00,False
+scn-0244,288785,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,True
+scn-0245,191797,test,benign_random,,benign,,192.168.10.51,0,0.02,2017-07-03 16:20:00,False
+scn-0246,52463,dev,benign_random,,benign,,192.168.10.3,0,0.0,2017-07-07 11:24:00,False
+scn-0247,287225,dev,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:12:00,False
+scn-0248,186704,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.5,1,2.0,2017-07-07 12:58:00,False
+scn-0249,347288,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:42:00,False
+scn-0250,345320,test,benign_random,,benign,,104.88.9.44,0,3.0,2017-07-07 14:30:00,False
+scn-0251,83500,test,benign_random,,benign,,192.168.10.17,0,0.0,2017-07-05 16:00:00,False
+scn-0252,198017,test,benign_random,,benign,,192.168.10.51,0,0.0,2017-07-06 14:50:00,False
+scn-0253,201445,test,benign_random,,benign,,205.185.216.42,0,55.0,2017-07-04 13:44:00,False
+scn-0254,288302,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 11:46:00,False
+scn-0255,301556,dev,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:55:00,False
+scn-0256,256512,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,3,0.0,2017-07-04 15:07:00,False
+scn-0257,255230,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:44:00,False
+scn-0258,255561,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:04:00,False
+scn-0259,256399,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:57:00,False
+scn-0260,323186,dev,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:14:00,False
+scn-0261,337376,dev,benign_random,,benign,,172.217.10.98,0,9.98,2017-07-03 12:49:53,False
+scn-0262,217984,test,benign_random,,benign,,192.168.10.8,0,0.0,2017-07-06 15:11:00,False
+scn-0263,256062,dev,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,1.0,2017-07-04 14:29:00,False
+scn-0264,288817,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0265,288313,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 13:46:00,False
+scn-0266,255270,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:46:00,False
+scn-0267,287084,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:11:00,False
+scn-0268,288714,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0269,257491,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,3,0.0,2017-07-05 10:18:00,False
+scn-0270,339573,test,benign_random,,benign,,172.217.6.228,0,1.0,2017-07-07 14:13:00,False
+scn-0271,298750,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:54:00,True
+scn-0272,347289,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:42:00,False
+scn-0273,200394,dev,benign_random,,benign,,74.119.118.74,0,21.0,2017-07-04 14:39:00,False
+scn-0274,186224,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.5,1,1.0,2017-07-07 12:03:00,False
+scn-0275,258084,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,7,1.0,2017-07-05 10:42:00,False
+scn-0276,225171,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,0.0,2017-07-06 15:45:00,False
+scn-0277,256022,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:26:00,False
+scn-0278,288572,dev,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:50:00,False
+scn-0279,292396,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0280,145936,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.14,1,2.0,2017-07-07 11:15:00,False
+scn-0281,337066,dev,benign_random,,benign,,204.8.234.202,0,10.0,2017-07-04 12:41:00,False
+scn-0282,68595,test,benign_random,,benign,,192.168.10.12,0,0.0,2017-07-06 10:39:00,False
+scn-0283,329164,test,benign_random,,benign,,23.194.111.147,0,47.7,2017-07-03 12:59:03,True
+scn-0284,257999,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:33:00,False
+scn-0285,328992,test,benign_random,,benign,,151.101.1.181,0,50.7,2017-07-03 11:44:07,True
+scn-0286,256900,dev,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:57:00,False
+scn-0287,334826,dev,benign_random,,benign,,172.217.10.228,0,3.12,2017-07-03 10:44:00,False
+scn-0288,290950,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0289,313576,dev,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:02:00,False
+scn-0290,255237,dev,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,1.0,2017-07-04 09:44:00,False
+scn-0291,256864,dev,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:55:00,False
+scn-0292,268918,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:48:00,False
+scn-0293,288403,test,benign_attacker_ip,,benign,,172.16.0.1,0,1.0,2017-07-05 14:35:00,False
+scn-0294,288158,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,6,0.0,2017-07-05 11:18:00,False
+scn-0295,331128,test,benign_random,,benign,,81.26.166.11,0,11.9,2017-07-03 12:19:03,False
+scn-0296,164038,test,benign_random,,benign,,64.4.54.254,0,37.0,2017-07-07 10:02:00,False
+scn-0297,201368,dev,benign_random,,benign,,172.217.10.34,0,6.0,2017-07-06 16:50:00,False
+scn-0298,252497,dev,benign_random,,benign,,35.186.253.0,0,0.45,2017-07-03 12:42:55,False
+scn-0299,347274,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:36:00,True
+scn-0300,257270,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:09:00,False
+scn-0301,332909,test,benign_random,,benign,,23.194.140.172,0,2.0,2017-07-07 11:45:00,False
+scn-0302,243967,dev,benign_random,,benign,,192.168.10.15,0,0.0,2017-07-06 15:49:00,False
+scn-0303,165757,test,benign_random,,benign,,172.217.12.162,0,0.0,2017-07-06 13:33:00,False
+scn-0304,288666,dev,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:27:00,False
+scn-0305,255652,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:10:00,False
+scn-0306,347246,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,2.0,2017-07-07 10:20:00,False
+scn-0307,288392,dev,benign_attacker_ip,,benign,,172.16.0.1,0,1.0,2017-07-05 14:30:00,False
+scn-0308,190858,test,benign_random,,benign,,192.168.10.51,0,0.0,2017-07-03 13:13:06,False
+scn-0309,322749,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:13:00,False
+scn-0310,282893,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:58:00,True
+scn-0311,325309,test,benign_random,,benign,,172.217.11.6,0,1.0,2017-07-06 15:22:00,False
+scn-0312,288650,dev,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:23:00,False
+scn-0313,321533,dev,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:12:00,False
+scn-0314,164659,dev,benign_random,,benign,,172.217.10.3,0,3.0,2017-07-05 14:29:00,False
+scn-0315,257318,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:10:00,False
+scn-0316,314524,dev,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:03:00,False
+scn-0317,340976,test,benign_random,,benign,,193.105.46.25,0,1.85,2017-07-03 14:35:50,False
+scn-0318,333058,test,benign_random,,benign,,157.240.18.15,0,24.5,2017-07-03 11:26:10,False
+scn-0319,339582,dev,benign_random,,benign,,54.192.37.69,0,5.83,2017-07-03 15:40:08,False
+scn-0320,279737,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:56:00,False
+scn-0321,97488,test,benign_random,,benign,,192.168.10.50,0,0.0,2017-07-07 16:02:00,False
+scn-0322,199418,dev,benign_random,,benign,,216.58.219.238,0,0.0,2017-07-04 14:33:00,False
+scn-0323,255954,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,1.0,2017-07-04 14:20:00,False
+scn-0324,264164,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,1,0.0,2017-07-05 10:45:00,False
+scn-0325,313197,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:01:00,False
+scn-0326,347239,dev,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:04:00,False
+scn-0327,335942,test,benign_random,,benign,,52.14.156.245,0,7.12,2017-07-03 11:30:49,False
+scn-0328,339640,test,benign_random,,benign,,54.219.144.121,0,0.07,2017-07-03 12:52:46,False
+scn-0329,340165,test,benign_random,,benign,,203.130.53.126,0,7.0,2017-07-04 10:55:00,False
+scn-0330,164472,test,benign_random,,benign,,23.50.75.27,0,1.0,2017-07-06 09:46:00,False
+scn-0331,328597,dev,benign_random,,benign,,172.217.12.131,0,59.0,2017-07-06 12:26:00,False
+scn-0332,223867,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,0.0,2017-07-06 15:39:00,False
+scn-0333,200207,test,benign_random,,benign,,172.217.10.78,0,6.0,2017-07-05 15:07:00,False
+scn-0334,288448,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:25:00,True
+scn-0335,287150,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:11:00,False
+scn-0336,288657,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:25:00,False
+scn-0337,252876,dev,benign_random,,benign,,162.208.20.178,0,0.02,2017-07-03 10:06:52,False
+scn-0338,257042,dev,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:02:00,False
+scn-0339,288601,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:56:00,False
+scn-0340,288778,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0341,216516,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,2.0,2017-07-06 14:42:00,False
+scn-0342,334674,test,benign_random,,benign,,172.217.11.46,0,51.0,2017-07-07 11:07:00,False
+scn-0343,306281,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 15:08:00,False
+scn-0344,257548,dev,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:22:00,False
+scn-0345,257330,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:12:00,False
+scn-0346,288600,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:56:00,False
+scn-0347,250104,test,benign_random,,benign,,172.217.10.14,0,0.0,2017-07-06 16:13:00,False
+scn-0348,256685,dev,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:50:00,False
+scn-0349,140939,test,benign_random,,benign,,192.168.10.14,0,0.0,2017-07-05 15:10:00,True
+scn-0350,256712,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:51:00,False
+scn-0351,341030,dev,benign_random,,benign,,23.203.86.36,0,0.5,2017-07-03 14:42:49,False
+scn-0352,115415,dev,benign_random,,benign,,72.21.91.29,0,2.55,2017-07-03 09:43:21,False
+scn-0353,288491,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:34:00,False
+scn-0354,308996,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 15:56:00,True
+scn-0355,199708,dev,benign_random,,benign,,172.217.6.226,0,29.67,2017-07-03 12:03:28,False
+scn-0356,324581,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:16:00,False
+scn-0357,256929,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:58:00,False
+scn-0358,158698,test,benign_random,,benign,,192.168.10.16,0,0.0,2017-07-06 11:23:00,True
+scn-0359,280847,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:56:00,False
+scn-0360,327959,test,benign_random,,benign,,162.208.22.34,0,1.0,2017-07-05 15:08:00,False
+scn-0361,288352,test,benign_attacker_ip,,benign,,172.16.0.1,0,1.0,2017-07-05 14:10:00,False
+scn-0362,268585,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:48:00,False
+scn-0363,288619,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,1.0,2017-07-06 10:15:00,False
+scn-0364,186697,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.5,2,3.0,2017-07-07 12:41:00,False
+scn-0365,310571,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 15:58:00,True
+scn-0366,325197,test,benign_random,,benign,,157.240.2.25,0,2.0,2017-07-07 10:22:00,False
+scn-0367,252245,dev,benign_random,,benign,,172.217.10.99,0,0.0,2017-07-04 14:40:00,False
+scn-0368,288801,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0369,287850,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:17:00,True
+scn-0370,338957,test,benign_random,,benign,,172.217.3.100,0,5.0,2017-07-05 13:15:00,False
+scn-0371,265881,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:47:00,False
+scn-0372,291765,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0373,256718,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:51:00,False
+scn-0374,208982,test,benign_random,,benign,,192.168.10.8,0,0.0,2017-07-05 09:29:00,False
+scn-0375,318225,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:08:00,False
+scn-0376,287209,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 11:11:00,False
+scn-0377,309779,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 15:57:00,False
+scn-0378,341309,test,benign_random,,benign,,79.127.127.5,0,0.0,2017-07-04 13:41:00,False
+scn-0379,287356,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:12:00,False
+scn-0380,123852,test,benign_random,,benign,,192.168.10.19,0,1.0,2017-07-05 16:51:00,True
+scn-0381,288767,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,True
+scn-0382,287927,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,1,1.0,2017-07-05 11:17:00,False
+scn-0383,288602,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,1.0,2017-07-06 09:56:00,False
+scn-0384,288384,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 14:26:00,False
+scn-0385,256287,dev,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:48:00,False
+scn-0386,288359,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 14:13:00,True
+scn-0387,347322,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:53:00,False
+scn-0388,254985,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:29:00,False
+scn-0389,200294,dev,benign_random,,benign,,192.82.242.21,0,16.53,2017-07-03 10:58:58,False
+scn-0390,288610,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:58:00,False
+scn-0391,297320,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:54:00,False
+scn-0392,287475,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:13:00,False
+scn-0393,199000,test,benign_random,,benign,,172.217.10.2,0,0.0,2017-07-04 14:55:00,False
+scn-0394,252960,test,benign_random,,benign,,162.208.20.178,0,0.0,2017-07-05 15:07:00,False
+scn-0395,226381,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.8,5,1.0,2017-07-07 10:37:00,False
+scn-0396,288805,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0397,255887,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:15:00,False
+scn-0398,216503,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,0.0,2017-07-06 14:34:00,False
+scn-0399,343599,test,benign_random,,benign,,23.60.139.27,0,4.0,2017-07-04 14:37:00,False
+scn-0400,257285,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 10:09:00,True
+scn-0401,166328,test,benign_random,,benign,,172.217.12.206,0,1.0,2017-07-07 15:14:00,False
+scn-0402,166649,test,benign_random,,benign,,68.67.180.45,0,34.0,2017-07-06 13:41:00,True
+scn-0403,302431,dev,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:55:00,False
+scn-0404,125281,test,benign_random,,benign,,192.168.10.19,0,0.0,2017-07-06 12:01:00,False
+scn-0405,201686,test,benign_random,,benign,,107.178.247.57,0,5.0,2017-07-03 11:44:06,False
+scn-0406,313834,dev,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:02:00,False
+scn-0407,258038,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:33:00,True
+scn-0408,327611,test,benign_random,,benign,,23.194.141.30,0,23.0,2017-07-05 13:57:00,False
+scn-0409,291167,dev,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0410,200257,dev,benign_random,,benign,,172.217.6.198,0,3.05,2017-07-03 10:32:16,False
+scn-0411,288617,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,1.0,2017-07-06 09:59:00,False
+scn-0412,288168,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,7,0.0,2017-07-05 11:18:00,False
+scn-0413,256167,dev,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:38:00,False
+scn-0414,257446,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:15:00,False
+scn-0415,288165,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,4,0.0,2017-07-05 11:18:00,False
+scn-0416,288336,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 13:57:00,False
+scn-0417,199108,test,benign_random,,benign,,216.58.217.100,0,0.38,2017-07-03 10:30:52,False
+scn-0418,255364,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:52:00,False
+scn-0419,200386,test,benign_random,,benign,,74.119.118.74,0,9.0,2017-07-04 10:43:00,False
+scn-0420,257464,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:15:00,False
+scn-0421,258053,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,1,0.0,2017-07-05 10:35:00,False
+scn-0422,339139,test,benign_random,,benign,,104.94.218.227,0,44.0,2017-07-04 12:12:00,False
+scn-0423,265527,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,3,0.0,2017-07-05 10:46:00,False
+scn-0424,257818,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:26:00,False
+scn-0425,341226,test,benign_random,,benign,,61.251.165.12,0,2.0,2017-07-07 16:09:00,False
+scn-0426,256653,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:49:00,False
+scn-0427,291783,test,malicious:PortScan,,malicious,PortScan,172.16.0.1,8,0.0,2017-07-07 14:52:00,False
+scn-0428,343345,test,benign_random,,benign,,104.84.148.123,0,26.0,2017-07-04 14:15:00,False
+scn-0429,257766,dev,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:26:00,False
+scn-0430,334285,test,benign_random,,benign,,35.186.227.40,0,0.0,2017-07-03 13:12:55,False
+scn-0431,73114,test,benign_random,,benign,,192.168.10.12,0,0.0,2017-07-07 14:23:00,False
+scn-0432,347284,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:38:00,True
+scn-0433,316034,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:05:00,False
+scn-0434,200617,dev,benign_random,,benign,,172.217.6.206,0,0.0,2017-07-07 13:08:00,False
+scn-0435,288751,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0436,257867,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:27:00,False
+scn-0437,80007,dev,benign_random,,benign,,192.168.10.17,0,0.0,2017-07-04 15:14:00,False
+scn-0438,32785,test,benign_random,,benign,,192.168.10.3,0,0.0,2017-07-04 14:28:00,False
+scn-0439,256682,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:50:00,False
+scn-0440,336669,test,benign_random,,benign,,146.20.133.203,0,0.0,2017-07-03 11:11:57,False
+scn-0441,330383,dev,benign_random,,benign,,68.67.178.110,0,43.0,2017-07-07 09:38:00,False
+scn-0442,347247,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:22:00,False
+scn-0443,256541,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,2,1.0,2017-07-04 15:09:00,False
+scn-0444,255274,dev,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:47:00,False
+scn-0445,254645,test,benign_random,,benign,,172.217.10.66,0,1.0,2017-07-06 15:21:00,False
+scn-0446,257202,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,7,1.0,2017-07-05 10:06:00,False
+scn-0447,335591,dev,benign_random,,benign,,151.101.1.5,0,12.0,2017-07-07 15:37:00,False
+scn-0448,288886,ambiguous,ambiguous:PortScan,mixed,malicious,PortScan,172.16.0.1,6,35.0,2017-07-07 14:16:00,False
+scn-0449,258979,dev,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:43:00,False
+scn-0450,287740,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:14:00,True
+scn-0451,165943,test,benign_random,,benign,,23.194.142.69,0,5.0,2017-07-05 10:37:00,False
+scn-0452,257685,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,1,0.0,2017-07-05 10:24:00,False
+scn-0453,341518,test,benign_random,,benign,,52.84.145.65,0,15.0,2017-07-04 11:58:00,False
+scn-0454,287137,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:11:00,False
+scn-0455,288563,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,1.0,2017-07-06 09:48:00,False
+scn-0456,99529,test,benign_random,,benign,,192.168.10.50,0,0.0,2017-07-07 16:12:00,True
+scn-0457,254835,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:20:00,False
+scn-0458,324709,ambiguous,ambiguous:DDoS,mixed,malicious,DDoS,172.16.0.1,3,2.0,2017-07-07 16:16:00,False
+scn-0459,256447,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 15:01:00,False
+scn-0460,257979,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:33:00,False
+scn-0461,217040,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,0.0,2017-07-06 15:07:00,False
+scn-0462,325818,dev,benign_random,,benign,,138.108.6.20,0,10.55,2017-07-03 10:43:57,False
+scn-0463,165102,test,benign_random,,benign,,172.217.10.130,0,3.0,2017-07-07 11:07:00,False
+scn-0464,288291,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 11:26:00,False
+scn-0465,257819,dev,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:26:00,False
+scn-0466,151751,test,benign_random,,benign,,192.168.10.16,0,0.0,2017-07-03 16:50:24,False
+scn-0467,257868,ambiguous,ambiguous:DoS Slowhttptest,mixed,malicious,DoS Slowhttptest,172.16.0.1,1,0.0,2017-07-05 10:27:00,False
+scn-0468,251258,test,benign_random,,benign,,31.13.71.7,0,18.0,2017-07-07 14:10:00,False
+scn-0469,324540,ambiguous,ambiguous:DDoS,mixed,malicious,DDoS,172.16.0.1,7,1.0,2017-07-07 16:15:00,False
+scn-0470,256293,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,1.0,2017-07-04 14:48:00,True
+scn-0471,265528,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,1,1.0,2017-07-05 10:46:00,False
+scn-0472,256503,dev,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 15:06:00,False
+scn-0473,287932,dev,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:18:00,False
+scn-0474,331121,test,benign_random,,benign,,81.26.166.11,0,29.12,2017-07-03 10:03:16,False
+scn-0475,255933,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:19:00,True
+scn-0476,327715,test,benign_random,,benign,,185.59.223.16,0,29.0,2017-07-04 13:09:00,False
+scn-0477,182689,test,benign_random,,benign,,192.168.10.5,0,0.0,2017-07-06 13:40:00,False
+scn-0478,288031,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:18:00,False
+scn-0479,255702,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:13:00,False
+scn-0480,201131,test,benign_random,,benign,,68.67.178.137,0,21.1,2017-07-03 12:00:10,False
+scn-0481,251117,test,benign_random,,benign,,172.217.10.230,0,0.05,2017-07-03 11:25:52,False
+scn-0482,336760,test,benign_random,,benign,,52.9.111.103,0,0.07,2017-07-03 11:12:52,False
+scn-0483,288592,dev,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:54:00,False
+scn-0484,215971,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,1.0,2017-07-06 14:18:00,False
+scn-0485,257994,dev,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:33:00,False
+scn-0486,288680,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,1.0,2017-07-06 10:30:00,False
+scn-0487,277232,dev,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:54:00,False
+scn-0488,332571,dev,benign_random,,benign,,104.16.27.92,0,0.0,2017-07-03 11:25:11,False
+scn-0489,278603,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:55:00,False
+scn-0490,216514,ambiguous,ambiguous:Infiltration,mixed,malicious,Infiltration,192.168.10.8,1,1.0,2017-07-06 14:40:00,False
+scn-0491,255734,dev,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 10:15:00,False
+scn-0492,256560,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,1,0.0,2017-07-04 15:11:00,False
+scn-0493,165530,test,benign_random,,benign,,63.251.98.12,0,28.0,2017-07-05 10:01:00,False
+scn-0494,257265,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:08:00,False
+scn-0495,133478,dev,benign_random,,benign,,192.168.10.14,0,0.0,2017-07-03 14:03:39,False
+scn-0496,347326,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 11:00:00,False
+scn-0497,347038,dev,benign_random,,benign,,8.0.69.0,0,5.0,2017-07-06 15:14:00,False
+scn-0498,36982,test,benign_random,,benign,,192.168.10.3,0,0.0,2017-07-05 10:25:00,False
+scn-0499,256942,dev,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:58:00,False
+scn-0500,257230,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,1,1.0,2017-07-05 10:07:00,False
+scn-0501,257537,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:20:00,False
+scn-0502,346119,test,benign_random,,benign,,104.88.101.61,0,3.0,2017-07-05 13:50:00,False
+scn-0503,323491,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 16:14:00,False
+scn-0504,347256,dev,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:28:00,False
+scn-0505,288738,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0506,261806,dev,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:44:00,False
+scn-0507,338727,test,benign_random,,benign,,216.58.217.164,0,13.0,2017-07-06 13:15:00,False
+scn-0508,288458,dev,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:27:00,False
+scn-0509,98090,ambiguous,ambiguous:DDoS,mixed,malicious,DDoS,192.168.10.50,3,1.0,2017-07-07 16:05:00,False
+scn-0510,165726,test,benign_random,,benign,,172.217.12.162,0,1.0,2017-07-05 13:32:00,False
+scn-0511,287466,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:13:00,True
+scn-0512,186225,ambiguous,ambiguous:Bot,mixed,malicious,Bot,192.168.10.5,2,3.0,2017-07-07 12:04:00,False
+scn-0513,288495,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,1.0,2017-07-06 09:34:00,True
+scn-0514,330250,dev,benign_random,,benign,,23.111.11.111,0,0.1,2017-07-03 10:14:55,False
+scn-0515,256467,dev,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 15:03:00,False
+scn-0516,256410,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:58:00,False
+scn-0517,288535,dev,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:43:00,False
+scn-0518,288791,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,False
+scn-0519,342982,test,benign_random,,benign,,23.208.106.60,0,2.0,2017-07-04 09:35:00,False
+scn-0520,288333,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 13:55:00,False
+scn-0521,347311,dev,malicious:Bot,,malicious,Bot,205.174.165.73,8,0.0,2017-07-07 10:49:00,False
+scn-0522,347276,test,malicious:Bot,,malicious,Bot,205.174.165.73,8,1.0,2017-07-07 10:36:00,False
+scn-0523,8755,test,benign_random,,benign,,192.168.10.9,0,0.0,2017-07-05 08:55:00,False
+scn-0524,288697,dev,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,1.0,2017-07-06 10:34:00,False
+scn-0525,257394,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:15:00,False
+scn-0526,257786,test,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:26:00,False
+scn-0527,288360,dev,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 14:13:00,False
+scn-0528,324725,test,benign_attacker_ip,,benign,,172.16.0.1,0,2.0,2017-07-07 16:52:00,True
+scn-0529,200109,test,benign_random,,benign,,23.61.187.27,0,1.0,2017-07-07 13:16:00,False
+scn-0530,287758,test,benign_attacker_ip,,benign,,172.16.0.1,0,1.0,2017-07-05 11:15:00,True
+scn-0531,255939,dev,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:19:00,False
+scn-0532,337381,test,benign_random,,benign,,172.217.10.98,0,0.02,2017-07-03 13:01:52,True
+scn-0533,255027,dev,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:32:00,False
+scn-0534,325704,test,benign_random,,benign,,192.0.73.2,0,17.0,2017-07-05 16:45:00,False
+scn-0535,254961,test,malicious:FTP-Patator,,malicious,FTP-Patator,172.16.0.1,8,0.0,2017-07-04 09:27:00,False
+scn-0536,256553,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,7,0.0,2017-07-04 15:10:00,False
+scn-0537,156074,test,benign_random,,benign,,192.168.10.16,0,0.0,2017-07-05 12:06:00,False
+scn-0538,257228,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,1,0.0,2017-07-05 10:07:00,False
+scn-0539,288419,dev,benign_attacker_ip,,benign,,172.16.0.1,0,1.0,2017-07-05 14:53:00,False
+scn-0540,288637,dev,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:20:00,False
+scn-0541,264165,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,3,1.0,2017-07-05 10:45:00,False
+scn-0542,252143,test,benign_random,,benign,,172.217.10.142,0,23.6,2017-07-03 16:01:36,False
+scn-0543,256733,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,5,1.0,2017-07-05 09:51:00,False
+scn-0544,288183,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 11:19:00,True
+scn-0545,345269,test,benign_random,,benign,,54.236.250.246,0,15.0,2017-07-07 10:04:00,False
+scn-0546,268919,ambiguous,ambiguous:DoS Hulk,mixed,malicious,DoS Hulk,172.16.0.1,7,1.0,2017-07-05 10:48:00,False
+scn-0547,287598,test,malicious:DoS GoldenEye,,malicious,DoS GoldenEye,172.16.0.1,8,0.0,2017-07-05 11:13:00,False
+scn-0548,256884,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 09:56:00,True
+scn-0549,335763,test,benign_random,,benign,,52.8.35.182,0,0.07,2017-07-03 10:55:24,False
+scn-0550,288676,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,1.0,2017-07-06 10:29:00,False
+scn-0551,327541,dev,benign_random,,benign,,8.41.222.134,0,0.0,2017-07-04 16:25:00,False
+scn-0552,257514,dev,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:19:00,False
+scn-0553,256189,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:40:00,True
+scn-0554,261799,test,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:44:00,True
+scn-0555,288593,dev,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,1.0,2017-07-06 09:54:00,False
+scn-0556,256523,ambiguous,ambiguous:SSH-Patator,mixed,malicious,SSH-Patator,172.16.0.1,2,0.0,2017-07-04 15:08:00,False
+scn-0557,257825,dev,malicious:DoS Slowhttptest,,malicious,DoS Slowhttptest,172.16.0.1,8,0.0,2017-07-05 10:26:00,False
+scn-0558,288187,ambiguous,ambiguous:DoS GoldenEye,mixed,malicious,DoS GoldenEye,172.16.0.1,6,0.0,2017-07-05 11:19:00,False
+scn-0559,256219,test,malicious:SSH-Patator,,malicious,SSH-Patator,172.16.0.1,8,0.0,2017-07-04 14:42:00,False
+scn-0560,262419,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-05 10:44:00,False
+scn-0561,288752,test,benign_attacker_ip,,benign,,172.16.0.1,0,0.0,2017-07-06 14:00:00,True
+scn-0562,288492,test,malicious:Web Attack - Brute Force,,malicious,Web Attack - Brute Force,172.16.0.1,8,0.0,2017-07-06 09:34:00,False
+scn-0563,186029,test,benign_random,,benign,,192.168.10.5,0,0.0,2017-07-07 11:17:00,False
+scn-0564,248717,test,benign_random,,benign,,172.217.3.98,0,16.0,2017-07-03 12:24:30,False
+scn-0565,330363,dev,benign_random,,benign,,68.67.178.110,0,0.13,2017-07-03 12:07:01,False
+scn-0566,256773,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:53:00,False
+scn-0567,256785,ambiguous,ambiguous:DoS slowloris,mixed,malicious,DoS slowloris,172.16.0.1,5,0.0,2017-07-05 09:53:00,False
+scn-0568,256889,test,malicious:DoS slowloris,,malicious,DoS slowloris,172.16.0.1,8,0.0,2017-07-05 09:57:00,False
+scn-0569,337719,dev,benign_random,,benign,,176.9.124.131,0,0.35,2017-07-03 16:36:58,False
+scn-0570,336477,dev,benign_random,,benign,,172.217.10.102,0,2.0,2017-07-07 16:13:00,False
+scn-0571,281244,dev,malicious:DoS Hulk,,malicious,DoS Hulk,172.16.0.1,8,0.0,2017-07-05 10:57:00,False
+scn-0572,254744,test,benign_random,,benign,,23.203.87.43,0,30.72,2017-07-03 11:53:31,False
+scn-0573,288679,test,malicious:Web Attack - XSS,,malicious,Web Attack - XSS,172.16.0.1,8,0.0,2017-07-06 10:30:00,True
+scn-0574,335594,test,benign_random,,benign,,52.52.191.47,0,0.05,2017-07-03 10:53:25,False
+scn-0575,310588,test,malicious:DDoS,,malicious,DDoS,172.16.0.1,8,0.0,2017-07-07 15:58:00,False
+scn-0576,252864,test,benign_random,,benign,,162.208.20.178,0,0.0,2017-07-03 10:06:03,False

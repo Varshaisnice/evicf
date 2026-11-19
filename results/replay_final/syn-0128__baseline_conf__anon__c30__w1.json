@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0128",
+  "system": "baseline_conf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.3,
+    "time_mode": "relative",
+    "context_withheld": true,
+    "prompt_hashes": {
+      "baseline_conf": "62eff608a02ec55eacc3ca8dbf9d47d3481e08fd8c667bed292013183f3d2f52"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0128-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 52721,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": null,
+        "duration_us": "~10^4",
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 213,
+        "bwd_bytes": 137,
+        "notes": [
+          "sensor-B reports bwd_bytes=68",
+          "sensor-B reports dst_port=21613"
+        ]
+      },
+      {
+        "event_id": "syn-0128-e01",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": null,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": null,
+        "duration_us": null,
+        "fwd_pkts": 5,
+        "bwd_pkts": 4,
+        "fwd_bytes": 214,
+        "bwd_bytes": 143,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0128-e02",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 52723,
+        "dst_ip": "host-B",
+        "dst_port": null,
+        "protocol": "TCP",
+        "duration_us": 70920,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 1043,
+        "bwd_bytes": 138,
+        "notes": [
+          "sensor-B reports fwd_bytes=521",
+          "sensor-B reports bwd_bytes=69"
+        ]
+      },
+      {
+        "event_id": "syn-0128-e03",
+        "timestamp": "~+0 min",
+        "src_ip": "host-A",
+        "src_port": null,
+        "dst_ip": null,
+        "dst_port": null,
+        "protocol": "TCP",
+        "duration_us": null,
+        "fwd_pkts": 5,
+        "bwd_pkts": 4,
+        "fwd_bytes": 216,
+        "bwd_bytes": 142,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0128-e04",
+        "timestamp": "~+0 min",
+        "src_ip": "host-A",
+        "src_port": null,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 103318,
+        "fwd_pkts": 34,
+        "bwd_pkts": "~10^1",
+        "fwd_bytes": 207424,
+        "bwd_bytes": 598,
+        "notes": [
+          "sensor-B reports duration_us=309954"
+        ]
+      },
+      {
+        "event_id": "syn-0128-e05",
+        "timestamp": "+00:01:00",
+        "src_ip": "unknown-host",
+        "src_port": 52726,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": null,
+        "duration_us": 66402,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 204,
+        "bwd_bytes": 137,
+        "notes": [
+          "sensor-B reports bwd_pkts=6"
+        ]
+      },
+      {
+        "event_id": "syn-0128-e06",
+        "timestamp": "+00:01:00",
+        "src_ip": null,
+        "src_port": 52727,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 67256,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 202,
+        "bwd_bytes": 134,
+        "notes": [
+          "sensor-B reports bwd_pkts=6"
+        ]
+      },
+      {
+        "event_id": "syn-0128-e07",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 52727,
+        "dst_ip": "host-B",
+        "dst_port": null,
+        "protocol": "TCP",
+        "duration_us": 0,
+        "fwd_pkts": null,
+        "bwd_pkts": 1,
+        "fwd_bytes": 6,
+        "bwd_bytes": 6,
+        "notes": []
+      }
+    ],
+    "context": {
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "device_roles": {
+        "src_host": {
+          "device_role": "vendor update relay",
+          "role_description": "Fetches updates from vendor servers for internal devices."
+        },
+        "dst_host": {
+          "device_role": "data feed service",
+          "role_description": "External service that supplies a data feed."
+        },
+        "other_host_1": {
+          "device_role": "office workstation",
+          "role_description": "Desktop used by office staff."
+        },
+        "other_host_2": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        }
+      },
+      "scheduled_jobs": [],
+      "access_policy": [],
+      "maintenance_notices": [
+        "UPS battery test planned for other_host_2 next month"
+      ],
+      "vendor_status_page": "vendor reports a scheduled maintenance next week",
+      "traffic_baseline_note": "src_host normally produces 49 flows per hour",
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ]
+    }
+  },
+  "final": {
+    "verdict": "BENIGN",
+    "rationale": "The observed events correspond to normal data retrieval by the vendor update relay from the data feed service, and no unauthorized or suspicious patterns are confirmed.",
+    "minimal_evidence_event_ids": [],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "BENIGN",
+    "gate_reasons": [],
+    "confidence": 0.85,
+    "claims_made": 1
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0128",
+      "system": "baseline_conf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.3,
+        "time_mode": "relative",
+        "context_withheld": true,
+        "prompt_hashes": {
+          "baseline_conf": "62eff608a02ec55eacc3ca8dbf9d47d3481e08fd8c667bed292013183f3d2f52"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_conf"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_conf",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: host_keys, device_roles, scheduled_jobs, access_policy, maintenance_notices, vendor_status_page, traffic_baseline_note, record_types_available.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nNot provided (listed above but absent from the context, so UNKNOWN and requestable): approved_changes.\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nAnswer ALERT (malicious) or BENIGN (harmless) and give your confidence as a number from 0 to 1 (1 = certain). Cite the evidence you\nrely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_conf\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0128\",\n  \"context\": {\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"vendor update relay\",\n        \"role_description\": \"Fetches updates from vendor servers for internal devices.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"data feed service\",\n        \"role_description\": \"External service that supplies a data feed.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"maintenance_notices\": [\n      \"UPS battery test planned for other_host_2 next month\"\n    ],\n    \"vendor_status_page\": \"vendor reports a scheduled maintenance next week\",\n    \"traffic_baseline_note\": \"src_host normally produces 49 flows per hour\",\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0128-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52721,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": null,\n      \"duration_us\": \"~10^4\",\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 213,\n      \"bwd_bytes\": 137,\n      \"notes\": [\n        \"sensor-B reports bwd_bytes=68\",\n        \"sensor-B reports dst_port=21613\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0128-e01\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": null,\n      \"duration_us\": null,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 214,\n      \"bwd_bytes\": 143,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0128-e02\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52723,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 70920,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 1043,\n      \"bwd_bytes\": 138,\n      \"notes\": [\n        \"sensor-B reports fwd_bytes=521\",\n        \"sensor-B reports bwd_bytes=69\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0128-e03\",\n      \"timestamp\": \"~+0 min\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": null,\n      \"dst_port\": null,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 216,\n      \"bwd_bytes\": 142,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0128-e04\",\n      \"timestamp\": \"~+0 min\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 103318,\n      \"fwd_pkts\": 34,\n      \"bwd_pkts\": \"~10^1\",\n      \"fwd_bytes\": 207424,\n      \"bwd_bytes\": 598,\n      \"notes\": [\n        \"sensor-B reports duration_us=309954\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0128-e05\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 52726,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": null,\n      \"duration_us\": 66402,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 204,\n      \"bwd_bytes\": 137,\n      \"notes\": [\n        \"sensor-B reports bwd_pkts=6\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0128-e06\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": null,\n      \"src_port\": 52727,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 67256,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 202,\n      \"bwd_bytes\": 134,\n      \"notes\": [\n        \"sensor-B reports bwd_pkts=6\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0128-e07\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52727,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 0,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 6,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN\", \"confidence\": 0.0, \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\n  \"verdict\": \"BENIGN\",\n  \"confidence\": 0.85,\n  \"rationale\": \"The observed events correspond to normal data retrieval by the vendor update relay from the data feed service, and no unauthorized or suspicious patterns are confirmed.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"vendor update relay\",\n          \"role_description\": \"Fetches updates from vendor servers for internal devices.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"data feed service\",\n          \"role_description\": \"External service that supplies a data feed.\"\n        }\n      }\n    }\n  ]\n}",
+      "in_tokens": 2673,
+      "out_tokens": 181,
+      "latency_s": 1.3013,
+      "cache_hit": false,
+      "cost_usd": 0.001254,
+      "cost_usd_total": 0.001254,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "BENIGN"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 2673,
+    "out_tokens": 181,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.001254,
+    "cost_usd_total": 0.001254,
+    "cache_hits": 0,
+    "latency_s": 1.3013
+  },
+  "ground_truth": {
+    "label": "benign",
+    "family": null,
+    "expected_decision": "BENIGN",
+    "decisive_context_keys": [
+      "approved_changes"
+    ],
+    "twin_id": "pair-064",
+    "differs_in": "authorization_missing",
+    "source": "synthetic",
+    "template": "authorized_integration",
+    "decisive_event_fields": [],
+    "corrupted_cells": [
+      {
+        "event_id": "syn-0128-e00",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0128-e04",
+        "field": "duration_us",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0128-e03",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e00",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e01",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e05",
+        "field": "bwd_pkts",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0128-e06",
+        "field": "src_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e03",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e00",
+        "field": "bwd_bytes",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0128-e01",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e03",
+        "field": "dst_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e02",
+        "field": "fwd_bytes",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0128-e05",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e03",
+        "field": "src_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e00",
+        "field": "dst_port",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0128-e01",
+        "field": "src_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e04",
+        "field": "timestamp",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0128-e05",
+        "field": "src_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0128-e02",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e04",
+        "field": "bwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0128-e02",
+        "field": "bwd_bytes",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0128-e07",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e03",
+        "field": "timestamp",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0128-e07",
+        "field": "fwd_pkts",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0128-e06",
+        "field": "bwd_pkts",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0128-e04",
+        "field": "src_port",
+        "mode": "drop"
+      }
+    ]
+  },
+  "correct": true,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-02",
+    "seed": 42,
+    "fallback": null
+  }
+}

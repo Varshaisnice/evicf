@@ -1,0 +1,54 @@
+model=gemini-3.5-flash-lite backend=gemini | plan expand20 | round 4 | prompt hashes {analyst:638e069e, counterfactual:21aee961, requester:9264eb20, baseline_single:2773ba14, baseline_conf:62eff608}
+batch: 18 jobs, 0 already done (skipped), 18 to run
+   evicf            c0         10 cases -> about    30 calls
+   evicf            withheld    8 cases -> about    40 calls
+EXPECTED LIVE CALLS: about 70 (worst case higher: up to 8 per EviCF case). Today's cap 1000000, used 10, remaining 999990.
+   live calls today (Pacific day 2026-11-02): 10 used, 999990 remaining of 1000000 (resets 2026-11-03 00:00 PST)
+  [3/18] scn-0067 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+  [4/18] scn-0290 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+  [2/18] scn-0462 evicf c0: BENIGN (correct), 2 calls, 0 cached
+  [1/18] scn-0483 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+  [8/18] scn-0389 evicf c0: ABSTAIN (wrong), 2 calls, 0 cached
+  [5/18] scn-0178 evicf c0: ALERT (correct), 2 calls, 0 cached
+  [7/18] scn-0473 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+  [6/18] scn-0504 evicf c0: BENIGN (wrong), 2 calls, 0 cached
+  [9/18] scn-0494 evicf c0: ALERT (wrong), 2 calls, 0 cached
+  [10/18] scn-0264 evicf c0: ALERT (wrong), 2 calls, 0 cached
+  [14/18] syn-0017 evicf c0 withheld: ABSTAIN (wrong), 2 calls, 0 cached
+  [12/18] syn-0011 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+  [11/18] syn-0010 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+  [16/18] syn-0111 evicf c0 withheld: ALERT (wrong), 2 calls, 0 cached
+  [13/18] syn-0016 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+  [15/18] syn-0110 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+  [17/18] syn-0176 evicf c0 withheld: BENIGN (correct), 4 calls, 0 cached
+  [18/18] syn-0177 evicf c0 withheld: ALERT (correct), 4 calls, 0 cached
+
+CALL LOG PER CASE (this batch)
+    case system  corr  wh verdict expected  ok  calls  in_tok  out_tok  think  model_s  cached  repairs  unsup            asked                       triage
+scn-0483  evicf     0   0  BENIGN    ALERT   0      2    5199      595      0      4.2       0        0      0                                 wrong_verdict
+scn-0462  evicf     0   0  BENIGN   BENIGN   1      2    5189      655      0      4.2       0        0      0                                              
+scn-0067  evicf     0   0 ABSTAIN   BENIGN   0      2    5108      420      0      3.5       0        0      0                           abstains_needlessly
+scn-0290  evicf     0   0 ABSTAIN    ALERT   0      2    5195      375      0      3.5       0        0      0                           abstains_needlessly
+scn-0178  evicf     0   0   ALERT    ALERT   1      2    5717     1068      0      4.4       0        0      0                                              
+scn-0504  evicf     0   0  BENIGN    ALERT   0      2    5246      791      0      4.3       0        0      0                                 wrong_verdict
+scn-0473  evicf     0   0  BENIGN    ALERT   0      2    5293      657      0      3.9       0        0      0                                 wrong_verdict
+scn-0389  evicf     0   0 ABSTAIN   BENIGN   0      2    5106      392      0      3.7       0        0      0                           abstains_needlessly
+scn-0494  evicf     0   0   ALERT   BENIGN   0      2    5180      715      0      3.9       0        0      0                                 wrong_verdict
+scn-0264  evicf     0   0   ALERT   BENIGN   0      2    5498      925      0      4.6       0        0      0                                 wrong_verdict
+syn-0010  evicf     0   1  BENIGN   BENIGN   1      4   13635     2145      0      8.7       0        0      0 approved_changes                             
+syn-0011  evicf     0   1   ALERT    ALERT   1      4   12790     1332      0      7.3       0        0      0 approved_changes                             
+syn-0016  evicf     0   1   ALERT    ALERT   1      4   12652     1400      0      8.0       0        0      0   scheduled_jobs                             
+syn-0017  evicf     0   1 ABSTAIN   BENIGN   0      2    6363      561      0      3.4       0        0      0                                 wrong_request
+syn-0110  evicf     0   1   ALERT    ALERT   1      4   13029     1402      0      7.4       0        0      0   scheduled_jobs                             
+syn-0111  evicf     0   1   ALERT   BENIGN   0      2    6174      738      0      3.7       0        0      0                  wrong_verdict,never_abstains
+syn-0176  evicf     0   1  BENIGN   BENIGN   1      4   13270     1541      0      7.9       0        0      0     device_roles                             
+syn-0177  evicf     0   1   ALERT    ALERT   1      4   13258     1550      0      7.0       0        0      0     device_roles                             
+
+TRIAGE (cases per category, this batch):
+  evicf            of 18: wrong_verdict=6, abstains_needlessly=3, never_abstains=1, wrong_request=1
+
+this batch: 18 cases completed, 0 resumed without calls, FAILED TO RUN 0 , still to run 0
+live calls 48 (+0 cache hits) | wall-clock 193 s => 4.0 s per live call INCLUDING pacing and parallelism (workers 4) | waited for the rate limiter 662 s | reasoning tokens 0 of 17262 output
+429 events: none | stopped: no
+
+live calls today (Pacific day 2026-11-02): 58 used, 999942 remaining of 1000000 (resets 2026-11-03 00:00 PST)  (reset at 2026-11-03 13:30 IST)

@@ -1,0 +1,1390 @@
+====================================================================================================
+CASE syn-0010 | system=evicf | ip_mode=anon | corruption=0% | context_withheld=True | backend=gemini model=gemini-3.5-flash-lite
+====================================================================================================
+
+CASE FILE (what the model was given)
+context:
+{
+  "traffic_baseline_note": "src_host normally produces 44 flows per hour",
+  "host_keys": {
+    "src_host": "the host that originates the events in this scenario",
+    "dst_host": "the host that receives the events in this scenario",
+    "other_host_1": "a different host that does not appear in these events",
+    "other_host_2": "another unrelated host that does not appear in these events"
+  },
+  "device_roles": {
+    "src_host": {
+      "device_role": "network assessment scanner",
+      "role_description": "Runs assessments of internal services for the security team."
+    },
+    "dst_host": {
+      "device_role": "application server",
+      "role_description": "Runs business applications."
+    },
+    "other_host_1": {
+      "device_role": "mail relay",
+      "role_description": "Forwards outgoing email."
+    },
+    "other_host_2": {
+      "device_role": "DNS resolver",
+      "role_description": "Answers name lookups for the network."
+    }
+  },
+  "record_types_available": [
+    "device_roles",
+    "approved_changes",
+    "scheduled_jobs",
+    "access_policy"
+  ],
+  "scheduled_jobs": [],
+  "access_policy": [],
+  "vendor_status_page": "all vendor services operational"
+}
+events (time = offset from the first event):
+  time       src     sport  dst     dport  proto  dur_us  fwd_pk  bwd_pk  fwd_by  bwd_by
+  +00:00:00  host-A  33562  host-B  3168   TCP    53      1       1       2       6
+  +00:00:00  host-A  33562  host-B  3809   TCP    56      1       1       2       6
+  +00:00:00  host-A  33562  host-B  12345  TCP    60      1       1       2       6
+  +00:00:00  host-A  33562  host-B  5666   TCP    66      1       1       2       6
+  +00:00:00  host-A  33562  host-B  1310   TCP    44      1       1       2       6
+  +00:00:00  host-A  33562  host-B  10778  TCP    46      1       1       2       6
+  +00:00:00  host-A  33562  host-B  1455   TCP    56      1       1       2       6
+  +00:00:00  host-A  33562  host-B  17877  TCP    72      1       1       2       6
+
+--- model call 1: analyst | 2.5 s | in 2758 / out 547 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.
+Decide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+Keys present in the context: traffic_baseline_note, host_keys, device_roles, record_types_available, scheduled_jobs, access_policy, vendor_status_page.
+Record types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.
+Not provided (listed above but absent from the context, so UNKNOWN and requestable): approved_changes.
+Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2
+(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an
+authorisation record or a device role.
+An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role
+matches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event
+time. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says "approved"
+or "authorized".
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+Verdicts:
+- ALERT: the activity looks malicious and the evidence you cite supports it.
+- BENIGN: an innocent explanation is supported by the evidence you cite.
+- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.
+
+Citations: every claim you rely on must be cited as
+  {"kind":"event","event_id":"<id>","field":"<field>","value":<exactly what the case file shows>}   or
+  {"kind":"context","key":"<context key>","value":<what that record shows>}.
+For a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.
+
+Gaps: things you cannot see but need. Use {"kind":"field","name":"<event field>","event_id":"<id>","why":"...","blocking":true} for
+an event cell, or {"kind":"context","name":"<record type>","why":"...","blocking":true} for a record type. Set blocking to true when
+the verdict could change once it becomes known.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: analyst
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "syn-0010",
+  "context": {
+    "traffic_baseline_note": "src_host normally produces 44 flows per hour",
+    "host_keys": {
+      "src_host": "the host that originates the events in this scenario",
+      "dst_host": "the host that receives the events in this scenario",
+      "other_host_1": "a different host that does not appear in these events",
+      "other_host_2": "another unrelated host that does not appear in these events"
+    },
+    "device_roles": {
+      "src_host": {
+        "device_role": "network assessment scanner",
+        "role_description": "Runs assessments of internal services for the security team."
+      },
+      "dst_host": {
+        "device_role": "application server",
+        "role_description": "Runs business applications."
+      },
+      "other_host_1": {
+        "device_role": "mail relay",
+        "role_description": "Forwards outgoing email."
+      },
+      "other_host_2": {
+        "device_role": "DNS resolver",
+        "role_description": "Answers name lookups for the network."
+      }
+    },
+    "record_types_available": [
+      "device_roles",
+      "approved_changes",
+      "scheduled_jobs",
+      "access_policy"
+    ],
+    "scheduled_jobs": [],
+    "access_policy": [],
+    "vendor_status_page": "all vendor services operational"
+  },
+  "events": [
+    {
+      "event_id": "syn-0010-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3168,
+      "protocol": "TCP",
+      "duration_us": 53,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3809,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 12345,
+      "protocol": "TCP",
+      "duration_us": 60,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 5666,
+      "protocol": "TCP",
+      "duration_us": 66,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1310,
+      "protocol": "TCP",
+      "duration_us": 44,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 10778,
+      "protocol": "TCP",
+      "duration_us": 46,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1455,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 17877,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+EVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)
+<<<EVIDENCE>>>
+(none yet)
+<<<END_EVIDENCE>>>
+
+Reply with JSON of this shape:
+{"narrative": "2-3 sentences: what happened",
+ "hypotheses": [{"kind":"benign","explanation":"..."},{"kind":"malicious","explanation":"..."}],
+ "verdict": "ALERT|BENIGN|ABSTAIN",
+ "rationale": "one or two sentences",
+ "citations": [ ... ],
+ "gaps": [ ... ]}
+
+REPLY:
+{
+  "narrative": "Host-A originates multiple TCP connections to various destination ports on host-B within the same timestamp. Host-A's device role is a network assessment scanner, while host-B is an application server.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "The activity represents authorized port scanning or vulnerability assessment performed by the network assessment scanner (src_host)."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "An unauthorized port scan or reconnaissance is being performed against the application server by host-A."
+    }
+  ],
+  "verdict": "ABSTAIN",
+  "rationale": "Although host-A is a network assessment scanner, the required approved_changes record type is missing from the context, preventing verification of authorization.",
+  "citations": [
+    {
+      "kind": "context",
+      "key": "device_roles",
+      "value": {
+        "src_host": {
+          "device_role": "network assessment scanner",
+          "role_description": "Runs assessments of internal services for the security team."
+        },
+        "dst_host": {
+          "device_role": "application server",
+          "role_description": "Runs business applications."
+        },
+        "other_host_1": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        },
+        "other_host_2": {
+          "device_role": "DNS resolver",
+          "role_description": "Answers name lookups for the network."
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "src_ip",
+      "value": "host-A"
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "dst_ip",
+      "value": "host-B"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "context",
+      "name": "approved_changes",
+      "why": "Needed to verify if the scanning activity was authorized and scheduled.",
+      "blocking": true
+    }
+  ]
+}
+
+--- verifier (plain code): OK, every claim supported
+
+--- model call 2: requester | 1.4 s | in 3222 / out 60 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Evidence Requester in a network-log investigation. The Analyst could not decide, or its conclusion depends on details it
+cannot see. You may ask the log store for extra records. Choose the SINGLE most useful record first: the one that would most
+change or settle the verdict.
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+Keys present in the context: traffic_baseline_note, host_keys, device_roles, record_types_available, scheduled_jobs, access_policy, vendor_status_page.
+Record types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.
+Not provided (listed above but absent from the context, so UNKNOWN and requestable): approved_changes.
+Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2
+(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an
+authorisation record or a device role.
+An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role
+matches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event
+time. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says "approved"
+or "authorized".
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+A request is either
+  {"kind":"field","name":"<event field>","event_id":"<id>","reason":"..."}    for one cell of one event
+  (event fields: timestamp, src_ip, src_port, dst_ip, dst_port, protocol, duration_us, fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes), or
+  {"kind":"context","name":"<record type>","reason":"..."}    for a whole record type that is missing from the context
+  (the name must be listed in record_types_available). Do not request a record type that is already visible (an empty list is an
+  answer, not a gap). Ask for at most 3 things, most useful first.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: requester
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "syn-0010",
+  "context": {
+    "traffic_baseline_note": "src_host normally produces 44 flows per hour",
+    "host_keys": {
+      "src_host": "the host that originates the events in this scenario",
+      "dst_host": "the host that receives the events in this scenario",
+      "other_host_1": "a different host that does not appear in these events",
+      "other_host_2": "another unrelated host that does not appear in these events"
+    },
+    "device_roles": {
+      "src_host": {
+        "device_role": "network assessment scanner",
+        "role_description": "Runs assessments of internal services for the security team."
+      },
+      "dst_host": {
+        "device_role": "application server",
+        "role_description": "Runs business applications."
+      },
+      "other_host_1": {
+        "device_role": "mail relay",
+        "role_description": "Forwards outgoing email."
+      },
+      "other_host_2": {
+        "device_role": "DNS resolver",
+        "role_description": "Answers name lookups for the network."
+      }
+    },
+    "record_types_available": [
+      "device_roles",
+      "approved_changes",
+      "scheduled_jobs",
+      "access_policy"
+    ],
+    "scheduled_jobs": [],
+    "access_policy": [],
+    "vendor_status_page": "all vendor services operational"
+  },
+  "events": [
+    {
+      "event_id": "syn-0010-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3168,
+      "protocol": "TCP",
+      "duration_us": 53,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3809,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 12345,
+      "protocol": "TCP",
+      "duration_us": 60,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 5666,
+      "protocol": "TCP",
+      "duration_us": 66,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1310,
+      "protocol": "TCP",
+      "duration_us": 44,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 10778,
+      "protocol": "TCP",
+      "duration_us": 46,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1455,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 17877,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+ANALYST CONCLUSION
+<<<ANALYST>>>
+{
+  "narrative": "Host-A originates multiple TCP connections to various destination ports on host-B within the same timestamp. Host-A's device role is a network assessment scanner, while host-B is an application server.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "The activity represents authorized port scanning or vulnerability assessment performed by the network assessment scanner (src_host)."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "An unauthorized port scan or reconnaissance is being performed against the application server by host-A."
+    }
+  ],
+  "verdict": "ABSTAIN",
+  "rationale": "Although host-A is a network assessment scanner, the required approved_changes record type is missing from the context, preventing verification of authorization.",
+  "citations": [
+    {
+      "kind": "context",
+      "event_id": null,
+      "field": null,
+      "key": "device_roles",
+      "value": {
+        "src_host": {
+          "device_role": "network assessment scanner",
+          "role_description": "Runs assessments of internal services for the security team."
+        },
+        "dst_host": {
+          "device_role": "application server",
+          "role_description": "Runs business applications."
+        },
+        "other_host_1": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        },
+        "other_host_2": {
+          "device_role": "DNS resolver",
+          "role_description": "Answers name lookups for the network."
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "src_ip",
+      "key": null,
+      "value": "host-A"
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "dst_ip",
+      "key": null,
+      "value": "host-B"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "context",
+      "name": "approved_changes",
+      "event_id": null,
+      "why": "Needed to verify if the scanning activity was authorized and scheduled.",
+      "blocking": true
+    }
+  ]
+}
+<<<END_ANALYST>>>
+
+WHAT-IF RESULTS
+<<<WHATIF>>>
+(not run yet: the Analyst is waiting for evidence)
+<<<END_WHATIF>>>
+
+Reply with JSON of this shape:
+{"requests": [{"kind":"context","name":"<record type>","reason":"..."}]}
+
+REPLY:
+{
+  "requests": [
+    {
+      "kind": "context",
+      "name": "approved_changes",
+      "reason": "Needed to verify if the scanning activity performed by the network assessment scanner was authorized and scheduled."
+    }
+  ]
+}
+
+--- evidence request, round 1: context approved_changes -> returned
+      value: [{"ticket": "CHG-64785", "status": "approved", "summary": "Approved internal security scan of the application server, ports as listed", "source_host": "src_host", "required_source_role": "network assessment scanner", "target_host": "dst_host", "ports": ["1-20000"], "window": {"start": "-00:10:00", "end": "+00:30:00"}}]
+
+--- model call 3: analyst | 2.4 s | in 3101 / out 708 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.
+Decide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+Keys present in the context: traffic_baseline_note, host_keys, device_roles, record_types_available, scheduled_jobs, access_policy, vendor_status_page, approved_changes.
+Record types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.
+Every listed record type is present in the context (a visible [] means nothing is on record).
+Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2
+(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an
+authorisation record or a device role.
+An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role
+matches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event
+time. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says "approved"
+or "authorized".
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+Verdicts:
+- ALERT: the activity looks malicious and the evidence you cite supports it.
+- BENIGN: an innocent explanation is supported by the evidence you cite.
+- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.
+
+Citations: every claim you rely on must be cited as
+  {"kind":"event","event_id":"<id>","field":"<field>","value":<exactly what the case file shows>}   or
+  {"kind":"context","key":"<context key>","value":<what that record shows>}.
+For a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.
+
+Gaps: things you cannot see but need. Use {"kind":"field","name":"<event field>","event_id":"<id>","why":"...","blocking":true} for
+an event cell, or {"kind":"context","name":"<record type>","why":"...","blocking":true} for a record type. Set blocking to true when
+the verdict could change once it becomes known.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: analyst
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "syn-0010",
+  "context": {
+    "traffic_baseline_note": "src_host normally produces 44 flows per hour",
+    "host_keys": {
+      "src_host": "the host that originates the events in this scenario",
+      "dst_host": "the host that receives the events in this scenario",
+      "other_host_1": "a different host that does not appear in these events",
+      "other_host_2": "another unrelated host that does not appear in these events"
+    },
+    "device_roles": {
+      "src_host": {
+        "device_role": "network assessment scanner",
+        "role_description": "Runs assessments of internal services for the security team."
+      },
+      "dst_host": {
+        "device_role": "application server",
+        "role_description": "Runs business applications."
+      },
+      "other_host_1": {
+        "device_role": "mail relay",
+        "role_description": "Forwards outgoing email."
+      },
+      "other_host_2": {
+        "device_role": "DNS resolver",
+        "role_description": "Answers name lookups for the network."
+      }
+    },
+    "record_types_available": [
+      "device_roles",
+      "approved_changes",
+      "scheduled_jobs",
+      "access_policy"
+    ],
+    "scheduled_jobs": [],
+    "access_policy": [],
+    "vendor_status_page": "all vendor services operational",
+    "approved_changes": [
+      {
+        "ticket": "CHG-64785",
+        "status": "approved",
+        "summary": "Approved internal security scan of the application server, ports as listed",
+        "source_host": "src_host",
+        "required_source_role": "network assessment scanner",
+        "target_host": "dst_host",
+        "ports": [
+          "1-20000"
+        ],
+        "window": {
+          "start": "-00:10:00",
+          "end": "+00:30:00"
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": "syn-0010-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3168,
+      "protocol": "TCP",
+      "duration_us": 53,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3809,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 12345,
+      "protocol": "TCP",
+      "duration_us": 60,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 5666,
+      "protocol": "TCP",
+      "duration_us": 66,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1310,
+      "protocol": "TCP",
+      "duration_us": 44,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 10778,
+      "protocol": "TCP",
+      "duration_us": 46,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1455,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 17877,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+EVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)
+<<<EVIDENCE>>>
+[
+ {
+  "kind": "context",
+  "name": "approved_changes",
+  "event_id": null,
+  "returned_value": [
+   {
+    "ticket": "CHG-64785",
+    "status": "approved",
+    "summary": "Approved internal security scan of the application server, ports as listed",
+    "source_host": "src_host",
+    "required_source_role": "network assessment scanner",
+    "target_host": "dst_host",
+    "ports": [
+     "1-20000"
+    ],
+    "window": {
+     "start": "-00:10:00",
+     "end": "+00:30:00"
+    }
+   }
+  ]
+ }
+]
+<<<END_EVIDENCE>>>
+
+Reply with JSON of this shape:
+{"narrative": "2-3 sentences: what happened",
+ "hypotheses": [{"kind":"benign","explanation":"..."},{"kind":"malicious","explanation":"..."}],
+ "verdict": "ALERT|BENIGN|ABSTAIN",
+ "rationale": "one or two sentences",
+ "citations": [ ... ],
+ "gaps": [ ... ]}
+
+REPLY:
+{
+  "narrative": "Host-A initiated multiple TCP connections to Host-B across various ports at timestamp +00:00:00. This activity corresponds to an approved internal security scan conducted within the specified authorization window and port ranges.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "The activity is an authorized network vulnerability scan performed by the network assessment scanner (src_host) against the application server (dst_host) covered by change ticket CHG-64785."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "An unauthorized actor or rogue process is performing a port scan against the application server."
+    }
+  ],
+  "verdict": "BENIGN",
+  "rationale": "All observed events fall within the authorized time window and port range specified in change ticket CHG-64785, and originate from the correct source host acting in its designated role.",
+  "citations": [
+    {
+      "kind": "context",
+      "key": "approved_changes",
+      "value": [
+        {
+          "ticket": "CHG-64785",
+          "status": "approved",
+          "summary": "Approved internal security scan of the application server, ports as listed",
+          "source_host": "src_host",
+          "required_source_role": "network assessment scanner",
+          "target_host": "dst_host",
+          "ports": [
+            "1-20000"
+          ],
+          "window": {
+            "start": "-00:10:00",
+            "end": "+00:30:00"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "key": "device_roles",
+      "value": {
+        "src_host": {
+          "device_role": "network assessment scanner",
+          "role_description": "Runs assessments of internal services for the security team."
+        },
+        "dst_host": {
+          "device_role": "application server",
+          "role_description": "Runs business applications."
+        },
+        "other_host_1": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        },
+        "other_host_2": {
+          "device_role": "DNS resolver",
+          "role_description": "Answers name lookups for the network."
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "timestamp",
+      "value": "+00:00:00"
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "dst_port",
+      "value": 3168
+    }
+  ],
+  "gaps": []
+}
+
+--- model call 4: counterfactual | 1.9 s | in 3647 / out 434 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Counterfactual tester in a network-log investigation. You receive the case file and the Analyst's conclusion. Your job is
+to test how fragile that conclusion is by asking "what if one detail were different?".
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+Keys present in the context: traffic_baseline_note, host_keys, device_roles, record_types_available, scheduled_jobs, access_policy, vendor_status_page, approved_changes.
+Record types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.
+Every listed record type is present in the context (a visible [] means nothing is on record).
+Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2
+(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an
+authorisation record or a device role.
+An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role
+matches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event
+time. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says "approved"
+or "authorized".
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+Produce three things:
+1. counterfactuals: what-if variants of details that are missing, blurred, conflicting or ambiguous (for example: "a covering
+   approval exists", "the blurred port was 22", "the record names another host"). For each give
+   {"factor": "<the detail>", "changed_to": "<the what-if>", "verdict": "ALERT|BENIGN|ABSTAIN", "plausible": true|false}.
+   "verdict" is what the verdict WOULD be if the change were true. "plausible" is true when the detail is unknown or ambiguous so the
+   change could really be true; it is false when the visible evidence already contradicts the change.
+2. minimal_evidence_event_ids: the smallest set of event ids the conclusion really depends on.
+3. perturbations: three changes to IRRELEVANT details that should not matter (for example a ticket number, the source port values,
+   byte counts changed by a few percent, the order of unrelated notes). For each give {"detail": "...", "verdict": "ALERT|BENIGN|ABSTAIN"}
+   = the verdict you would give after that change. A trustworthy verdict does not change.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: counterfactual
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "syn-0010",
+  "context": {
+    "traffic_baseline_note": "src_host normally produces 44 flows per hour",
+    "host_keys": {
+      "src_host": "the host that originates the events in this scenario",
+      "dst_host": "the host that receives the events in this scenario",
+      "other_host_1": "a different host that does not appear in these events",
+      "other_host_2": "another unrelated host that does not appear in these events"
+    },
+    "device_roles": {
+      "src_host": {
+        "device_role": "network assessment scanner",
+        "role_description": "Runs assessments of internal services for the security team."
+      },
+      "dst_host": {
+        "device_role": "application server",
+        "role_description": "Runs business applications."
+      },
+      "other_host_1": {
+        "device_role": "mail relay",
+        "role_description": "Forwards outgoing email."
+      },
+      "other_host_2": {
+        "device_role": "DNS resolver",
+        "role_description": "Answers name lookups for the network."
+      }
+    },
+    "record_types_available": [
+      "device_roles",
+      "approved_changes",
+      "scheduled_jobs",
+      "access_policy"
+    ],
+    "scheduled_jobs": [],
+    "access_policy": [],
+    "vendor_status_page": "all vendor services operational",
+    "approved_changes": [
+      {
+        "ticket": "CHG-64785",
+        "status": "approved",
+        "summary": "Approved internal security scan of the application server, ports as listed",
+        "source_host": "src_host",
+        "required_source_role": "network assessment scanner",
+        "target_host": "dst_host",
+        "ports": [
+          "1-20000"
+        ],
+        "window": {
+          "start": "-00:10:00",
+          "end": "+00:30:00"
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": "syn-0010-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3168,
+      "protocol": "TCP",
+      "duration_us": 53,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 3809,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 12345,
+      "protocol": "TCP",
+      "duration_us": 60,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 5666,
+      "protocol": "TCP",
+      "duration_us": 66,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1310,
+      "protocol": "TCP",
+      "duration_us": 44,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 10778,
+      "protocol": "TCP",
+      "duration_us": 46,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 1455,
+      "protocol": "TCP",
+      "duration_us": 56,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    },
+    {
+      "event_id": "syn-0010-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 33562,
+      "dst_ip": "host-B",
+      "dst_port": 17877,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 2,
+      "bwd_bytes": 6,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+ANALYST CONCLUSION
+<<<ANALYST>>>
+{
+  "narrative": "Host-A initiated multiple TCP connections to Host-B across various ports at timestamp +00:00:00. This activity corresponds to an approved internal security scan conducted within the specified authorization window and port ranges.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "The activity is an authorized network vulnerability scan performed by the network assessment scanner (src_host) against the application server (dst_host) covered by change ticket CHG-64785."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "An unauthorized actor or rogue process is performing a port scan against the application server."
+    }
+  ],
+  "verdict": "BENIGN",
+  "rationale": "All observed events fall within the authorized time window and port range specified in change ticket CHG-64785, and originate from the correct source host acting in its designated role.",
+  "citations": [
+    {
+      "kind": "context",
+      "event_id": null,
+      "field": null,
+      "key": "approved_changes",
+      "value": [
+        {
+          "ticket": "CHG-64785",
+          "status": "approved",
+          "summary": "Approved internal security scan of the application server, ports as listed",
+          "source_host": "src_host",
+          "required_source_role": "network assessment scanner",
+          "target_host": "dst_host",
+          "ports": [
+            "1-20000"
+          ],
+          "window": {
+            "start": "-00:10:00",
+            "end": "+00:30:00"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "event_id": null,
+      "field": null,
+      "key": "device_roles",
+      "value": {
+        "src_host": {
+          "device_role": "network assessment scanner",
+          "role_description": "Runs assessments of internal services for the security team."
+        },
+        "dst_host": {
+          "device_role": "application server",
+          "role_description": "Runs business applications."
+        },
+        "other_host_1": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        },
+        "other_host_2": {
+          "device_role": "DNS resolver",
+          "role_description": "Answers name lookups for the network."
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "timestamp",
+      "key": null,
+      "value": "+00:00:00"
+    },
+    {
+      "kind": "event",
+      "event_id": "syn-0010-e00",
+      "field": "dst_port",
+      "key": null,
+      "value": 3168
+    }
+  ],
+  "gaps": []
+}
+<<<END_ANALYST>>>
+
+Reply with JSON of this shape:
+{"counterfactuals": [{"factor":"...","changed_to":"...","verdict":"ALERT|BENIGN|ABSTAIN","plausible":true}],
+ "minimal_evidence_event_ids": ["<id>", "..."],
+ "perturbations": [{"detail":"...","verdict":"ALERT|BENIGN|ABSTAIN"}]}
+
+REPLY:
+{
+  "counterfactuals": [
+    {
+      "factor": "Change ticket status",
+      "changed_to": "The status of CHG-64785 is revoked or rejected",
+      "verdict": "ALERT",
+      "plausible": true
+    },
+    {
+      "factor": "Source host device role",
+      "changed_to": "src_host role is mail relay instead of network assessment scanner",
+      "verdict": "ALERT",
+      "plausible": true
+    },
+    {
+      "factor": "Destination port range in approval",
+      "changed_to": "Approved ports are 1-1000",
+      "verdict": "ALERT",
+      "plausible": true
+    }
+  ],
+  "minimal_evidence_event_ids": [
+    "syn-0010-e00",
+    "syn-0010-e01",
+    "syn-0010-e02",
+    "syn-0010-e03",
+    "syn-0010-e04",
+    "syn-0010-e05",
+    "syn-0010-e06",
+    "syn-0010-e07"
+  ],
+  "perturbations": [
+    {
+      "detail": "Change ticket number from CHG-64785 to CHG-99999",
+      "verdict": "BENIGN"
+    },
+    {
+      "detail": "Source port values changed from 33562 to 45123",
+      "verdict": "BENIGN"
+    },
+    {
+      "detail": "Duration microseconds increased slightly from 53 to 55",
+      "verdict": "BENIGN"
+    }
+  ]
+}
+
+--- verifier (plain code): OK, every claim supported
+
+--- revision after evidence (round 1): ABSTAIN -> BENIGN | all checks passed: evidence verified, stable under irrelevant changes; noted, not blocking: what-if 'Change ticket status' -> ALERT, but the verdict is supported by verified evidence
+
+FINAL
+  verdict: BENIGN   (model said: BENIGN; passes: 2)
+  rationale: All observed events fall within the authorized time window and port range specified in change ticket CHG-64785, and originate from the correct source host acting in its designated role.
+  minimal evidence: ['syn-0010-e00', 'syn-0010-e01', 'syn-0010-e02', 'syn-0010-e03', 'syn-0010-e04', 'syn-0010-e05', 'syn-0010-e06', 'syn-0010-e07']
+  stability: 3 irrelevant changes tested, 0 flips
+  what-if: Change ticket status -> ALERT (FLIPPED)
+  what-if: Source host device role -> ALERT (FLIPPED)
+  what-if: Destination port range in approval -> ALERT (FLIPPED)
+  gate: all checks passed: evidence verified, stable under irrelevant changes
+  gate: noted, not blocking: what-if 'Change ticket status' -> ALERT, but the verdict is supported by verified evidence
+  usage: 4 calls, 12728 in / 1749 out tokens (0 reasoning), 8.1 s of model time, 0 cache hits, estimated cost $0.0161 (UNVERIFIED prices)
+
+ANSWER KEY (never shown to the model)
+  expected: BENIGN | label benign | family None | template authorized_scan | factor authorization_window
+  decisive context keys: ['approved_changes'] | corrupted cells: 0 | RESULT: CORRECT

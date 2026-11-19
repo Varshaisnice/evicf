@@ -1,0 +1,21 @@
+# Text for the Overview screen. [[term]] becomes a glossary tooltip.
+intro: "A one-page summary of the question, the three possible answers, and what we measured."
+problem: "Real network logs are incomplete. Can an AI say \"I cannot decide yet, here is the one record I need\" instead of guessing, and can we measure honestly whether that helps?"
+how_title: "How a case flows through the system"
+how_note: "Purple boxes are AI calls. Dashed boxes are plain code. Click a stage to open it in the Pipeline explorer. If the gate needs more evidence, the Evidence Requester asks the log store and the Analyst looks again."
+flow:
+  - {name: "Case file", sub: "[[flow|flows]] + paperwork", kind: data}
+  - {name: "Analyst", sub: "AI call", kind: ai, stage: analyst}
+  - {name: "Counterfactual", sub: "AI call, what-ifs", kind: ai, stage: counterfactual}
+  - {name: "Verifier", sub: "plain code", kind: code, stage: verifier}
+  - {name: "Decision Gate", sub: "plain code", kind: code, stage: gate}
+  - {name: "Evidence Requester", sub: "AI call, if needed", kind: ai, stage: requester}
+verdicts_title: "The three verdicts"
+status_title: "What we measured"
+status_sentence: "We study whether EviCF degrades more gracefully than a single prompt as logs get worse. Measured on the frozen final run ({jobs_done} of {jobs_total} jobs), the answer is:"
+findings:
+  - "When the decisive record is withheld, EviCF [[abstain|abstains]] and asks for the right record far more often than a single prompt. This is a code-generated test set."
+  - "On real traffic a one-line destination-[[port]] rule beat every AI system, and all AI systems abstained heavily once logs were [[corruption|corrupted]]."
+  - "The what-if step is a model-reported explanation. No accuracy benefit was shown."
+cta: "Open the Case Explorer"
+cta_results: "See the measured results"

@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0111",
+  "system": "evicf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": true,
+    "prompt_hashes": {
+      "analyst": "9386ea9b6d1b7e50f9cfe24796fbb9b410feaf1a92ebf5322ca9464c06dd9b71",
+      "counterfactual": "21aee9618163e5714025795c26deeb913c63baf496c3fb07ca6e3bba17d6ff8e",
+      "requester": "9264eb20b78506e804db837030d0762931f804fa8587482adf5ff3b055256c22"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0111-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54516,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8191665,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 102,
+        "bwd_bytes": 183,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0111-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54490,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 225,
+        "fwd_pkts": 2,
+        "bwd_pkts": 1,
+        "fwd_bytes": 14,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0111-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54492,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 213,
+        "fwd_pkts": 2,
+        "bwd_pkts": 1,
+        "fwd_bytes": 14,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0111-e03",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54510,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 8919712,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 103,
+        "bwd_bytes": 189,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0111-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54512,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 9235089,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 108,
+        "bwd_bytes": 192,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0111-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54486,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 227,
+        "fwd_pkts": 2,
+        "bwd_pkts": 1,
+        "fwd_bytes": 14,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0111-e06",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54488,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 207,
+        "fwd_pkts": 2,
+        "bwd_pkts": 1,
+        "fwd_bytes": 14,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0111-e07",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 54506,
+        "dst_ip": "host-B",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "duration_us": 9458817,
+        "fwd_pkts": 9,
+        "bwd_pkts": 15,
+        "fwd_bytes": 112,
+        "bwd_bytes": 189,
+        "notes": []
+      }
+    ],
+    "context": {
+      "approved_changes": [],
+      "vendor_status_page": "vendor reports a scheduled maintenance next week",
+      "device_roles": {
+        "src_host": {
+          "device_role": "nightly backup host",
+          "role_description": "Host that runs the nightly backup jobs."
+        },
+        "dst_host": {
+          "device_role": "file server",
+          "role_description": "Stores shared documents."
+        },
+        "other_host_1": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        },
+        "other_host_2": {
+          "device_role": "monitoring server",
+          "role_description": "Collects health metrics from servers."
+        }
+      },
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "compliance_notes": [
+        "Annual policy review completed; authorized exceptions are tracked in the change system"
+      ],
+      "access_policy": []
+    }
+  },
+  "final": {
+    "verdict": "BENIGN",
+    "rationale": "The activity is fully authorized by the scheduled backup job record matching the source host, target host, destination port, device role, and time window.",
+    "minimal_evidence_event_ids": [
+      "syn-0111-e00",
+      "syn-0111-e01",
+      "syn-0111-e02",
+      "syn-0111-e03",
+      "syn-0111-e04",
+      "syn-0111-e05",
+      "syn-0111-e06",
+      "syn-0111-e07"
+    ],
+    "counterfactuals": [
+      {
+        "factor": "Scheduled job status",
+        "changed_to": "inactive",
+        "verdict": "ALERT",
+        "flipped": true
+      },
+      {
+        "factor": "Source host role",
+        "changed_to": "mail relay",
+        "verdict": "ALERT",
+        "flipped": true
+      },
+      {
+        "factor": "Destination port",
+        "changed_to": "22",
+        "verdict": "ALERT",
+        "flipped": true
+      }
+    ],
+    "stability": {
+      "perturbations_tested": 3,
+      "flips": 0
+    },
+    "requested_evidence": [
+      {
+        "kind": "context",
+        "name": "scheduled_jobs",
+        "event_id": null,
+        "round": 1,
+        "returned_value": [
+          {
+            "job_id": "JOB-19226",
+            "status": "active",
+            "summary": "Automated FTP backup job targeting the file server",
+            "source_host": "src_host",
+            "required_source_role": "nightly backup host",
+            "target_host": "dst_host",
+            "ports": [
+              21,
+              873
+            ],
+            "window": {
+              "start": "-00:15:00",
+              "end": "+00:30:00"
+            }
+          }
+        ],
+        "found": true
+      }
+    ],
+    "rounds": 2,
+    "revision_history": [
+      {
+        "round": 1,
+        "verdict_before": "ABSTAIN",
+        "verdict_after": "BENIGN",
+        "reason": "all checks passed: evidence verified, stable under irrelevant changes; noted, not blocking: what-if 'Scheduled job status' -> ALERT, but the verdict is supported by verified evidence"
+      }
+    ],
+    "unsupported_claims": [],
+    "analyst_verdict": "BENIGN",
+    "gate_reasons": [
+      "all checks passed: evidence verified, stable under irrelevant changes",
+      "noted, not blocking: what-if 'Scheduled job status' -> ALERT, but the verdict is supported by verified evidence"
+    ],
+    "confidence": null,
+    "claims_made": 12
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0111",
+      "system": "evicf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": true,
+        "prompt_hashes": {
+          "analyst": "9386ea9b6d1b7e50f9cfe24796fbb9b410feaf1a92ebf5322ca9464c06dd9b71",
+          "counterfactual": "21aee9618163e5714025795c26deeb913c63baf496c3fb07ca6e3bba17d6ff8e",
+          "requester": "9264eb20b78506e804db837030d0762931f804fa8587482adf5ff3b055256c22"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: approved_changes, vendor_status_page, device_roles, record_types_available, host_keys, compliance_notes, access_policy.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nNot provided (listed above but absent from the context, so UNKNOWN and requestable): scheduled_jobs.\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0111\",\n  \"context\": {\n    \"approved_changes\": [],\n    \"vendor_status_page\": \"vendor reports a scheduled maintenance next week\",\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"nightly backup host\",\n        \"role_description\": \"Host that runs the nightly backup jobs.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"compliance_notes\": [\n      \"Annual policy review completed; authorized exceptions are tracked in the change system\"\n    ],\n    \"access_policy\": []\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0111-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54516,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8191665,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 102,\n      \"bwd_bytes\": 183,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54490,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 225,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54492,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 213,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54510,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8919712,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 103,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54512,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9235089,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 108,\n      \"bwd_bytes\": 192,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54486,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 227,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54488,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 207,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54506,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9458817,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 112,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n(none yet)\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\n  \"narrative\": \"A nightly backup host initiates multiple TCP connections to port 21 (FTP) on a file server. Both the approved_changes and access_policy context records are explicitly empty, and the scheduled_jobs record type is missing from the context.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The nightly backup host is performing routine file transfers via FTP to the file server, but authorization records are missing or unrecorded.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An unauthorized host or process is utilizing FTP connections against the file server without any policy permission or approved change record.\"\n    }\n  ],\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"While approved_changes and access_policy are empty, the required scheduled_jobs record is missing entirely, preventing a definitive conclusion.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0111-e00\",\n      \"field\": \"dst_port\",\n      \"value\": 21\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"approved_changes\",\n      \"value\": []\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"access_policy\",\n      \"value\": []\n    }\n  ],\n  \"gaps\": [\n    {\n      \"kind\": \"context\",\n      \"name\": \"scheduled_jobs\",\n      \"why\": \"Needed to verify if the backup host is running a legitimate scheduled FTP backup job.\",\n      \"blocking\": true\n    }\n  ]\n}",
+      "in_tokens": 2792,
+      "out_tokens": 385,
+      "latency_s": 1.7874,
+      "cache_hit": false,
+      "cost_usd": 0.003538,
+      "cost_usd_total": 0.003538,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "call_started",
+      "agent": "requester"
+    },
+    {
+      "type": "call_finished",
+      "agent": "requester",
+      "prompt": "You are the Evidence Requester in a network-log investigation. The Analyst could not decide, or its conclusion depends on details it\ncannot see. You may ask the log store for extra records. Choose the SINGLE most useful record first: the one that would most\nchange or settle the verdict.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: approved_changes, vendor_status_page, device_roles, record_types_available, host_keys, compliance_notes, access_policy.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nNot provided (listed above but absent from the context, so UNKNOWN and requestable): scheduled_jobs.\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nA request is either\n  {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"reason\":\"...\"}    for one cell of one event\n  (event fields: timestamp, src_ip, src_port, dst_ip, dst_port, protocol, duration_us, fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes), or\n  {\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}    for a whole record type that is missing from the context\n  (the name must be listed in record_types_available). Do not request a record type that is already visible (an empty list is an\n  answer, not a gap). Ask for at most 3 things, most useful first.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: requester\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0111\",\n  \"context\": {\n    \"approved_changes\": [],\n    \"vendor_status_page\": \"vendor reports a scheduled maintenance next week\",\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"nightly backup host\",\n        \"role_description\": \"Host that runs the nightly backup jobs.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"compliance_notes\": [\n      \"Annual policy review completed; authorized exceptions are tracked in the change system\"\n    ],\n    \"access_policy\": []\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0111-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54516,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8191665,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 102,\n      \"bwd_bytes\": 183,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54490,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 225,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54492,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 213,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54510,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8919712,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 103,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54512,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9235089,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 108,\n      \"bwd_bytes\": 192,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54486,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 227,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54488,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 207,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54506,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9458817,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 112,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nANALYST CONCLUSION\n<<<ANALYST>>>\n{\n  \"narrative\": \"A nightly backup host initiates multiple TCP connections to port 21 (FTP) on a file server. Both the approved_changes and access_policy context records are explicitly empty, and the scheduled_jobs record type is missing from the context.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The nightly backup host is performing routine file transfers via FTP to the file server, but authorization records are missing or unrecorded.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An unauthorized host or process is utilizing FTP connections against the file server without any policy permission or approved change record.\"\n    }\n  ],\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"While approved_changes and access_policy are empty, the required scheduled_jobs record is missing entirely, preventing a definitive conclusion.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0111-e00\",\n      \"field\": \"dst_port\",\n      \"key\": null,\n      \"value\": 21\n    },\n    {\n      \"kind\": \"context\",\n      \"event_id\": null,\n      \"field\": null,\n      \"key\": \"approved_changes\",\n      \"value\": []\n    },\n    {\n      \"kind\": \"context\",\n      \"event_id\": null,\n      \"field\": null,\n      \"key\": \"access_policy\",\n      \"value\": []\n    }\n  ],\n  \"gaps\": [\n    {\n      \"kind\": \"context\",\n      \"name\": \"scheduled_jobs\",\n      \"event_id\": null,\n      \"why\": \"Needed to verify if the backup host is running a legitimate scheduled FTP backup job.\",\n      \"blocking\": true\n    }\n  ]\n}\n<<<END_ANALYST>>>\n\nWHAT-IF RESULTS\n<<<WHATIF>>>\n(not run yet: the Analyst is waiting for evidence)\n<<<END_WHATIF>>>\n\nReply with JSON of this shape:\n{\"requests\": [{\"kind\":\"context\",\"name\":\"<record type>\",\"reason\":\"...\"}]}",
+      "response": "{\n  \"requests\": [\n    {\n      \"kind\": \"context\",\n      \"name\": \"scheduled_jobs\",\n      \"reason\": \"Needed to verify if the backup host is running a legitimate scheduled FTP backup job.\"\n    }\n  ]\n}",
+      "in_tokens": 3103,
+      "out_tokens": 58,
+      "latency_s": 0.8243,
+      "cache_hit": false,
+      "cost_usd": 0.002545,
+      "cost_usd_total": 0.002545,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "evidence_requested",
+      "kind": "context",
+      "name": "scheduled_jobs",
+      "event_id": null,
+      "round": 1,
+      "returned_value": [
+        {
+          "job_id": "JOB-19226",
+          "status": "active",
+          "summary": "Automated FTP backup job targeting the file server",
+          "source_host": "src_host",
+          "required_source_role": "nightly backup host",
+          "target_host": "dst_host",
+          "ports": [
+            21,
+            873
+          ],
+          "window": {
+            "start": "-00:15:00",
+            "end": "+00:30:00"
+          }
+        }
+      ],
+      "found": true
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: approved_changes, vendor_status_page, device_roles, record_types_available, host_keys, compliance_notes, access_policy, scheduled_jobs.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0111\",\n  \"context\": {\n    \"approved_changes\": [],\n    \"vendor_status_page\": \"vendor reports a scheduled maintenance next week\",\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"nightly backup host\",\n        \"role_description\": \"Host that runs the nightly backup jobs.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"compliance_notes\": [\n      \"Annual policy review completed; authorized exceptions are tracked in the change system\"\n    ],\n    \"access_policy\": [],\n    \"scheduled_jobs\": [\n      {\n        \"job_id\": \"JOB-19226\",\n        \"status\": \"active\",\n        \"summary\": \"Automated FTP backup job targeting the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"nightly backup host\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          21,\n          873\n        ],\n        \"window\": {\n          \"start\": \"-00:15:00\",\n          \"end\": \"+00:30:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0111-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54516,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8191665,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 102,\n      \"bwd_bytes\": 183,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54490,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 225,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54492,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 213,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54510,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8919712,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 103,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54512,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9235089,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 108,\n      \"bwd_bytes\": 192,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54486,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 227,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54488,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 207,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54506,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9458817,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 112,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n[\n {\n  \"kind\": \"context\",\n  \"name\": \"scheduled_jobs\",\n  \"event_id\": null,\n  \"returned_value\": [\n   {\n    \"job_id\": \"JOB-19226\",\n    \"status\": \"active\",\n    \"summary\": \"Automated FTP backup job targeting the file server\",\n    \"source_host\": \"src_host\",\n    \"required_source_role\": \"nightly backup host\",\n    \"target_host\": \"dst_host\",\n    \"ports\": [\n     21,\n     873\n    ],\n    \"window\": {\n     \"start\": \"-00:15:00\",\n     \"end\": \"+00:30:00\"\n    }\n   }\n  ]\n }\n]\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\n  \"narrative\": \"Host-A connects to host-B over TCP port 21 across multiple concurrent flows at timestamp +00:00:00. This traffic matches the scheduled automated FTP backup job defined for the nightly backup host.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The network activity corresponds to an authorized, scheduled automated FTP backup job between the nightly backup host and the file server.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An attacker is spoofing or abusing the backup window to perform unauthorized file retrieval or data exfiltration over FTP.\"\n    }\n  ],\n  \"verdict\": \"BENIGN\",\n  \"rationale\": \"The activity is fully authorized by the scheduled backup job record matching the source host, target host, destination port, device role, and time window.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"key\": \"scheduled_jobs\",\n      \"value\": [\n        {\n          \"job_id\": \"JOB-19226\",\n          \"status\": \"active\",\n          \"summary\": \"Automated FTP backup job targeting the file server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"nightly backup host\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            21,\n            873\n          ],\n          \"window\": {\n            \"start\": \"-00:15:00\",\n            \"end\": \"+00:30:00\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"nightly backup host\",\n          \"role_description\": \"Host that runs the nightly backup jobs.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"file server\",\n          \"role_description\": \"Stores shared documents.\"\n        },\n        \"other_host_1\": {\n          \"device_role\": \"mail relay\",\n          \"role_description\": \"Forwards outgoing email.\"\n        },\n        \"other_host_2\": {\n          \"device_role\": \"monitoring server\",\n          \"role_description\": \"Collects health metrics from servers.\"\n        }\n      }\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0111-e00\",\n      \"field\": \"dst_port\",\n      \"value\": 21\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0111-e00\",\n      \"field\": \"timestamp\",\n      \"value\": \"+00:00:00\"\n    }\n  ],\n  \"gaps\": []\n}",
+      "in_tokens": 3131,
+      "out_tokens": 682,
+      "latency_s": 2.738,
+      "cache_hit": false,
+      "cost_usd": 0.004906,
+      "cost_usd_total": 0.004906,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "call_started",
+      "agent": "counterfactual"
+    },
+    {
+      "type": "call_finished",
+      "agent": "counterfactual",
+      "prompt": "You are the Counterfactual tester in a network-log investigation. You receive the case file and the Analyst's conclusion. Your job is\nto test how fragile that conclusion is by asking \"what if one detail were different?\".\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: approved_changes, vendor_status_page, device_roles, record_types_available, host_keys, compliance_notes, access_policy, scheduled_jobs.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nProduce three things:\n1. counterfactuals: what-if variants of details that are missing, blurred, conflicting or ambiguous (for example: \"a covering\n   approval exists\", \"the blurred port was 22\", \"the record names another host\"). For each give\n   {\"factor\": \"<the detail>\", \"changed_to\": \"<the what-if>\", \"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"plausible\": true|false}.\n   \"verdict\" is what the verdict WOULD be if the change were true. \"plausible\" is true when the detail is unknown or ambiguous so the\n   change could really be true; it is false when the visible evidence already contradicts the change.\n2. minimal_evidence_event_ids: the smallest set of event ids the conclusion really depends on.\n3. perturbations: three changes to IRRELEVANT details that should not matter (for example a ticket number, the source port values,\n   byte counts changed by a few percent, the order of unrelated notes). For each give {\"detail\": \"...\", \"verdict\": \"ALERT|BENIGN|ABSTAIN\"}\n   = the verdict you would give after that change. A trustworthy verdict does not change.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: counterfactual\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0111\",\n  \"context\": {\n    \"approved_changes\": [],\n    \"vendor_status_page\": \"vendor reports a scheduled maintenance next week\",\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"nightly backup host\",\n        \"role_description\": \"Host that runs the nightly backup jobs.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"compliance_notes\": [\n      \"Annual policy review completed; authorized exceptions are tracked in the change system\"\n    ],\n    \"access_policy\": [],\n    \"scheduled_jobs\": [\n      {\n        \"job_id\": \"JOB-19226\",\n        \"status\": \"active\",\n        \"summary\": \"Automated FTP backup job targeting the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"nightly backup host\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          21,\n          873\n        ],\n        \"window\": {\n          \"start\": \"-00:15:00\",\n          \"end\": \"+00:30:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0111-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54516,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8191665,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 102,\n      \"bwd_bytes\": 183,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54490,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 225,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54492,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 213,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54510,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 8919712,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 103,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54512,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9235089,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 108,\n      \"bwd_bytes\": 192,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54486,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 227,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54488,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 207,\n      \"fwd_pkts\": 2,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 14,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0111-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 54506,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 21,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 9458817,\n      \"fwd_pkts\": 9,\n      \"bwd_pkts\": 15,\n      \"fwd_bytes\": 112,\n      \"bwd_bytes\": 189,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nANALYST CONCLUSION\n<<<ANALYST>>>\n{\n  \"narrative\": \"Host-A connects to host-B over TCP port 21 across multiple concurrent flows at timestamp +00:00:00. This traffic matches the scheduled automated FTP backup job defined for the nightly backup host.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The network activity corresponds to an authorized, scheduled automated FTP backup job between the nightly backup host and the file server.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An attacker is spoofing or abusing the backup window to perform unauthorized file retrieval or data exfiltration over FTP.\"\n    }\n  ],\n  \"verdict\": \"BENIGN\",\n  \"rationale\": \"The activity is fully authorized by the scheduled backup job record matching the source host, target host, destination port, device role, and time window.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"event_id\": null,\n      \"field\": null,\n      \"key\": \"scheduled_jobs\",\n      \"value\": [\n        {\n          \"job_id\": \"JOB-19226\",\n          \"status\": \"active\",\n          \"summary\": \"Automated FTP backup job targeting the file server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"nightly backup host\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            21,\n            873\n          ],\n          \"window\": {\n            \"start\": \"-00:15:00\",\n            \"end\": \"+00:30:00\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"context\",\n      \"event_id\": null,\n      \"field\": null,\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"nightly backup host\",\n          \"role_description\": \"Host that runs the nightly backup jobs.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"file server\",\n          \"role_description\": \"Stores shared documents.\"\n        },\n        \"other_host_1\": {\n          \"device_role\": \"mail relay\",\n          \"role_description\": \"Forwards outgoing email.\"\n        },\n        \"other_host_2\": {\n          \"device_role\": \"monitoring server\",\n          \"role_description\": \"Collects health metrics from servers.\"\n        }\n      }\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0111-e00\",\n      \"field\": \"dst_port\",\n      \"key\": null,\n      \"value\": 21\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0111-e00\",\n      \"field\": \"timestamp\",\n      \"key\": null,\n      \"value\": \"+00:00:00\"\n    }\n  ],\n  \"gaps\": []\n}\n<<<END_ANALYST>>>\n\nReply with JSON of this shape:\n{\"counterfactuals\": [{\"factor\":\"...\",\"changed_to\":\"...\",\"verdict\":\"ALERT|BENIGN|ABSTAIN\",\"plausible\":true}],\n \"minimal_evidence_event_ids\": [\"<id>\", \"...\"],\n \"perturbations\": [{\"detail\":\"...\",\"verdict\":\"ALERT|BENIGN|ABSTAIN\"}]}",
+      "response": "{\n  \"counterfactuals\": [\n    {\n      \"factor\": \"Scheduled job status\",\n      \"changed_to\": \"inactive\",\n      \"verdict\": \"ALERT\",\n      \"plausible\": true\n    },\n    {\n      \"factor\": \"Source host role\",\n      \"changed_to\": \"mail relay\",\n      \"verdict\": \"ALERT\",\n      \"plausible\": true\n    },\n    {\n      \"factor\": \"Destination port\",\n      \"changed_to\": \"22\",\n      \"verdict\": \"ALERT\",\n      \"plausible\": true\n    }\n  ],\n  \"minimal_evidence_event_ids\": [\n    \"syn-0111-e00\",\n    \"syn-0111-e01\",\n    \"syn-0111-e02\",\n    \"syn-0111-e03\",\n    \"syn-0111-e04\",\n    \"syn-0111-e05\",\n    \"syn-0111-e06\",\n    \"syn-0111-e07\"\n  ],\n  \"perturbations\": [\n    {\n      \"detail\": \"Change job_id from JOB-19226 to JOB-99999\",\n      \"verdict\": \"BENIGN\"\n    },\n    {\n      \"detail\": \"Change source port values by a few increments\",\n      \"verdict\": \"BENIGN\"\n    },\n    {\n      \"detail\": \"Change fwd_bytes and bwd_bytes slightly across all events\",\n      \"verdict\": \"BENIGN\"\n    }\n  ]\n}",
+      "in_tokens": 3653,
+      "out_tokens": 389,
+      "latency_s": 1.4001,
+      "cache_hit": false,
+      "cost_usd": 0.004198,
+      "cost_usd_total": 0.004198,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "revision",
+      "round": 1,
+      "verdict_before": "ABSTAIN",
+      "verdict_after": "BENIGN",
+      "reason": "all checks passed: evidence verified, stable under irrelevant changes; noted, not blocking: what-if 'Scheduled job status' -> ALERT, but the verdict is supported by verified evidence"
+    },
+    {
+      "type": "final",
+      "verdict": "BENIGN"
+    }
+  ],
+  "usage": {
+    "calls": 4,
+    "in_tokens": 12679,
+    "out_tokens": 1514,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.015187,
+    "cost_usd_total": 0.015187,
+    "cache_hits": 0,
+    "latency_s": 6.7497
+  },
+  "ground_truth": {
+    "label": "benign",
+    "family": null,
+    "expected_decision": "BENIGN",
+    "decisive_context_keys": [
+      "scheduled_jobs"
+    ],
+    "twin_id": "pair-055",
+    "differs_in": "authorization_other_host",
+    "source": "synthetic",
+    "template": "scheduled_backup",
+    "decisive_event_fields": [],
+    "corrupted_cells": []
+  },
+  "correct": true,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-10-31",
+    "seed": 42,
+    "fallback": null
+  }
+}

@@ -1,0 +1,632 @@
+{
+ "label": "post-hoc, defined after the main results",
+ "levels": {
+  "full|0.0": {
+   "context_withheld": false,
+   "corruption": 0.0,
+   "n_cases": 60,
+   "n_pairs": 30,
+   "metrics": [
+    {
+     "name": "had at least one counterfactual",
+     "value": 0.9833333333333333,
+     "n": 60,
+     "ci_low": 0.95,
+     "ci_high": 1.0
+    },
+    {
+     "name": "named the decisive record (any counterfactual)",
+     "value": 0.8166666666666667,
+     "n": 60,
+     "ci_low": 0.7166666666666667,
+     "ci_high": 0.9166666666666666
+    },
+    {
+     "name": "named the decisive factor (differs_in keyword)",
+     "value": 0.5666666666666667,
+     "n": 60,
+     "ci_low": 0.4666666666666667,
+     "ci_high": 0.6666666666666666
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (all cases)",
+     "value": 0.7833333333333333,
+     "n": 60,
+     "ci_low": 0.6833333333333333,
+     "ci_high": 0.8833333333333333
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (only cases that named the record)",
+     "value": 0.9591836734693877,
+     "n": 49,
+     "ci_low": 0.8979591836734694,
+     "ci_high": 1.0
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (all cases)",
+     "value": 0.6666666666666666,
+     "n": 60,
+     "ci_low": 0.5333333333333333,
+     "ci_high": 0.8
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (only cases that named the record)",
+     "value": 0.8163265306122449,
+     "n": 49,
+     "ci_low": 0.68,
+     "ci_high": 0.9318181818181818
+    },
+    {
+     "name": "differs_in-named items: predicted verdict = twin's real answer (all cases)",
+     "value": 0.5333333333333333,
+     "n": 60,
+     "ci_low": 0.43333333333333335,
+     "ci_high": 0.65
+    },
+    {
+     "name": "trivial reference: 'opposite of A's own verdict' = twin's real answer",
+     "value": 0.85,
+     "n": 60,
+     "ci_low": 0.7666666666666667,
+     "ci_high": 0.9333333333333333
+    },
+    {
+     "name": "trivial reference on the same subset (only cases that named the record)",
+     "value": 0.8775510204081632,
+     "n": 49,
+     "ci_low": 0.7872340425531915,
+     "ci_high": 0.9607843137254902
+    },
+    {
+     "name": "EviCF's actual verdict on the twin is correct (context)",
+     "value": 0.85,
+     "n": 60,
+     "ci_low": 0.7666666666666667,
+     "ci_high": 0.9333333333333333
+    }
+   ],
+   "irrelevant": {
+    "name": "flip rate on irrelevant changes (flips / changes tested)",
+    "value": 0.0,
+    "n": 59,
+    "changes_tested": 177,
+    "flips": 0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "cases_with_any_flip": 0.0
+   }
+  },
+  "full|0.3": {
+   "context_withheld": false,
+   "corruption": 0.3,
+   "n_cases": 60,
+   "n_pairs": 30,
+   "metrics": [
+    {
+     "name": "had at least one counterfactual",
+     "value": 0.9166666666666666,
+     "n": 60,
+     "ci_low": 0.85,
+     "ci_high": 0.9833333333333333
+    },
+    {
+     "name": "named the decisive record (any counterfactual)",
+     "value": 0.6666666666666666,
+     "n": 60,
+     "ci_low": 0.5666666666666667,
+     "ci_high": 0.7666666666666667
+    },
+    {
+     "name": "named the decisive factor (differs_in keyword)",
+     "value": 0.45,
+     "n": 60,
+     "ci_low": 0.35,
+     "ci_high": 0.55
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (all cases)",
+     "value": 0.6333333333333333,
+     "n": 60,
+     "ci_low": 0.5333333333333333,
+     "ci_high": 0.7333333333333333
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (only cases that named the record)",
+     "value": 0.95,
+     "n": 40,
+     "ci_low": 0.8809523809523809,
+     "ci_high": 1.0
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (all cases)",
+     "value": 0.4666666666666667,
+     "n": 60,
+     "ci_low": 0.31666666666666665,
+     "ci_high": 0.6166666666666667
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (only cases that named the record)",
+     "value": 0.7,
+     "n": 40,
+     "ci_low": 0.5116279069767442,
+     "ci_high": 0.8571428571428571
+    },
+    {
+     "name": "differs_in-named items: predicted verdict = twin's real answer (all cases)",
+     "value": 0.43333333333333335,
+     "n": 60,
+     "ci_low": 0.35,
+     "ci_high": 0.5333333333333333
+    },
+    {
+     "name": "trivial reference: 'opposite of A's own verdict' = twin's real answer",
+     "value": 0.8,
+     "n": 60,
+     "ci_low": 0.7,
+     "ci_high": 0.9
+    },
+    {
+     "name": "trivial reference on the same subset (only cases that named the record)",
+     "value": 0.9,
+     "n": 40,
+     "ci_low": 0.8,
+     "ci_high": 0.9767441860465116
+    },
+    {
+     "name": "EviCF's actual verdict on the twin is correct (context)",
+     "value": 0.8,
+     "n": 60,
+     "ci_low": 0.7,
+     "ci_high": 0.9
+    }
+   ],
+   "irrelevant": {
+    "name": "flip rate on irrelevant changes (flips / changes tested)",
+    "value": 0.0,
+    "n": 55,
+    "changes_tested": 165,
+    "flips": 0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "cases_with_any_flip": 0.0
+   }
+  },
+  "full|0.5": {
+   "context_withheld": false,
+   "corruption": 0.5,
+   "n_cases": 60,
+   "n_pairs": 30,
+   "metrics": [
+    {
+     "name": "had at least one counterfactual",
+     "value": 0.8833333333333333,
+     "n": 60,
+     "ci_low": 0.8,
+     "ci_high": 0.95
+    },
+    {
+     "name": "named the decisive record (any counterfactual)",
+     "value": 0.7166666666666667,
+     "n": 60,
+     "ci_low": 0.6,
+     "ci_high": 0.8333333333333334
+    },
+    {
+     "name": "named the decisive factor (differs_in keyword)",
+     "value": 0.5166666666666667,
+     "n": 60,
+     "ci_low": 0.4166666666666667,
+     "ci_high": 0.6166666666666667
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (all cases)",
+     "value": 0.6166666666666667,
+     "n": 60,
+     "ci_low": 0.5,
+     "ci_high": 0.7333333333333333
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (only cases that named the record)",
+     "value": 0.8604651162790697,
+     "n": 43,
+     "ci_low": 0.7619047619047619,
+     "ci_high": 0.9523809523809523
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (all cases)",
+     "value": 0.43333333333333335,
+     "n": 60,
+     "ci_low": 0.3,
+     "ci_high": 0.5833333333333334
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (only cases that named the record)",
+     "value": 0.6046511627906976,
+     "n": 43,
+     "ci_low": 0.43902439024390244,
+     "ci_high": 0.7659574468085106
+    },
+    {
+     "name": "differs_in-named items: predicted verdict = twin's real answer (all cases)",
+     "value": 0.45,
+     "n": 60,
+     "ci_low": 0.3333333333333333,
+     "ci_high": 0.5666666666666667
+    },
+    {
+     "name": "trivial reference: 'opposite of A's own verdict' = twin's real answer",
+     "value": 0.75,
+     "n": 60,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.8333333333333334
+    },
+    {
+     "name": "trivial reference on the same subset (only cases that named the record)",
+     "value": 0.8604651162790697,
+     "n": 43,
+     "ci_low": 0.7674418604651163,
+     "ci_high": 0.9512195121951219
+    },
+    {
+     "name": "EviCF's actual verdict on the twin is correct (context)",
+     "value": 0.75,
+     "n": 60,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.8333333333333334
+    }
+   ],
+   "irrelevant": {
+    "name": "flip rate on irrelevant changes (flips / changes tested)",
+    "value": 0.0,
+    "n": 53,
+    "changes_tested": 159,
+    "flips": 0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "cases_with_any_flip": 0.0
+   }
+  },
+  "withheld|0.0": {
+   "context_withheld": true,
+   "corruption": 0.0,
+   "n_cases": 60,
+   "n_pairs": 30,
+   "metrics": [
+    {
+     "name": "had at least one counterfactual",
+     "value": 1.0,
+     "n": 60,
+     "ci_low": 1.0,
+     "ci_high": 1.0
+    },
+    {
+     "name": "named the decisive record (any counterfactual)",
+     "value": 0.9,
+     "n": 60,
+     "ci_low": 0.8166666666666667,
+     "ci_high": 0.9666666666666667
+    },
+    {
+     "name": "named the decisive factor (differs_in keyword)",
+     "value": 0.5666666666666667,
+     "n": 60,
+     "ci_low": 0.4666666666666667,
+     "ci_high": 0.6666666666666666
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (all cases)",
+     "value": 0.7666666666666667,
+     "n": 60,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.85
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (only cases that named the record)",
+     "value": 0.8518518518518519,
+     "n": 54,
+     "ci_low": 0.7636363636363637,
+     "ci_high": 0.9285714285714286
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (all cases)",
+     "value": 0.6166666666666667,
+     "n": 60,
+     "ci_low": 0.4666666666666667,
+     "ci_high": 0.7666666666666667
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (only cases that named the record)",
+     "value": 0.6851851851851852,
+     "n": 54,
+     "ci_low": 0.5272727272727272,
+     "ci_high": 0.84
+    },
+    {
+     "name": "differs_in-named items: predicted verdict = twin's real answer (all cases)",
+     "value": 0.4666666666666667,
+     "n": 60,
+     "ci_low": 0.36666666666666664,
+     "ci_high": 0.5666666666666667
+    },
+    {
+     "name": "trivial reference: 'opposite of A's own verdict' = twin's real answer",
+     "value": 0.8,
+     "n": 60,
+     "ci_low": 0.7166666666666667,
+     "ci_high": 0.8833333333333333
+    },
+    {
+     "name": "trivial reference on the same subset (only cases that named the record)",
+     "value": 0.7962962962962963,
+     "n": 54,
+     "ci_low": 0.6981132075471698,
+     "ci_high": 0.8909090909090909
+    },
+    {
+     "name": "EviCF's actual verdict on the twin is correct (context)",
+     "value": 0.8,
+     "n": 60,
+     "ci_low": 0.7166666666666667,
+     "ci_high": 0.8833333333333333
+    }
+   ],
+   "irrelevant": {
+    "name": "flip rate on irrelevant changes (flips / changes tested)",
+    "value": 0.0,
+    "n": 60,
+    "changes_tested": 180,
+    "flips": 0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "cases_with_any_flip": 0.0
+   }
+  },
+  "withheld|0.3": {
+   "context_withheld": true,
+   "corruption": 0.3,
+   "n_cases": 60,
+   "n_pairs": 30,
+   "metrics": [
+    {
+     "name": "had at least one counterfactual",
+     "value": 0.9666666666666667,
+     "n": 60,
+     "ci_low": 0.9166666666666666,
+     "ci_high": 1.0
+    },
+    {
+     "name": "named the decisive record (any counterfactual)",
+     "value": 0.8333333333333334,
+     "n": 60,
+     "ci_low": 0.75,
+     "ci_high": 0.9166666666666666
+    },
+    {
+     "name": "named the decisive factor (differs_in keyword)",
+     "value": 0.5666666666666667,
+     "n": 60,
+     "ci_low": 0.5,
+     "ci_high": 0.6333333333333333
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (all cases)",
+     "value": 0.7666666666666667,
+     "n": 60,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.85
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (only cases that named the record)",
+     "value": 0.92,
+     "n": 50,
+     "ci_low": 0.84,
+     "ci_high": 0.98
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (all cases)",
+     "value": 0.6,
+     "n": 60,
+     "ci_low": 0.45,
+     "ci_high": 0.75
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (only cases that named the record)",
+     "value": 0.72,
+     "n": 50,
+     "ci_low": 0.574468085106383,
+     "ci_high": 0.8541666666666666
+    },
+    {
+     "name": "differs_in-named items: predicted verdict = twin's real answer (all cases)",
+     "value": 0.5333333333333333,
+     "n": 60,
+     "ci_low": 0.45,
+     "ci_high": 0.6166666666666667
+    },
+    {
+     "name": "trivial reference: 'opposite of A's own verdict' = twin's real answer",
+     "value": 0.8333333333333334,
+     "n": 60,
+     "ci_low": 0.75,
+     "ci_high": 0.9166666666666666
+    },
+    {
+     "name": "trivial reference on the same subset (only cases that named the record)",
+     "value": 0.92,
+     "n": 50,
+     "ci_low": 0.8461538461538461,
+     "ci_high": 0.9807692307692307
+    },
+    {
+     "name": "EviCF's actual verdict on the twin is correct (context)",
+     "value": 0.8333333333333334,
+     "n": 60,
+     "ci_low": 0.75,
+     "ci_high": 0.9166666666666666
+    }
+   ],
+   "irrelevant": {
+    "name": "flip rate on irrelevant changes (flips / changes tested)",
+    "value": 0.0,
+    "n": 58,
+    "changes_tested": 174,
+    "flips": 0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "cases_with_any_flip": 0.0
+   }
+  },
+  "withheld|0.5": {
+   "context_withheld": true,
+   "corruption": 0.5,
+   "n_cases": 60,
+   "n_pairs": 30,
+   "metrics": [
+    {
+     "name": "had at least one counterfactual",
+     "value": 0.95,
+     "n": 60,
+     "ci_low": 0.8833333333333333,
+     "ci_high": 1.0
+    },
+    {
+     "name": "named the decisive record (any counterfactual)",
+     "value": 0.8166666666666667,
+     "n": 60,
+     "ci_low": 0.7166666666666667,
+     "ci_high": 0.9
+    },
+    {
+     "name": "named the decisive factor (differs_in keyword)",
+     "value": 0.55,
+     "n": 60,
+     "ci_low": 0.45,
+     "ci_high": 0.65
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (all cases)",
+     "value": 0.75,
+     "n": 60,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.8333333333333334
+    },
+    {
+     "name": "predicted twin verdict = twin's real answer (only cases that named the record)",
+     "value": 0.9183673469387755,
+     "n": 49,
+     "ci_low": 0.8409090909090909,
+     "ci_high": 0.9803921568627451
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (all cases)",
+     "value": 0.6,
+     "n": 60,
+     "ci_low": 0.4666666666666667,
+     "ci_high": 0.7333333333333333
+    },
+    {
+     "name": "predicted twin verdict = EviCF's actual verdict on the twin (only cases that named the record)",
+     "value": 0.7346938775510204,
+     "n": 49,
+     "ci_low": 0.5918367346938775,
+     "ci_high": 0.8627450980392157
+    },
+    {
+     "name": "differs_in-named items: predicted verdict = twin's real answer (all cases)",
+     "value": 0.5166666666666667,
+     "n": 60,
+     "ci_low": 0.4166666666666667,
+     "ci_high": 0.6333333333333333
+    },
+    {
+     "name": "trivial reference: 'opposite of A's own verdict' = twin's real answer",
+     "value": 0.85,
+     "n": 60,
+     "ci_low": 0.7666666666666667,
+     "ci_high": 0.9333333333333333
+    },
+    {
+     "name": "trivial reference on the same subset (only cases that named the record)",
+     "value": 0.8979591836734694,
+     "n": 49,
+     "ci_low": 0.8163265306122449,
+     "ci_high": 0.9782608695652174
+    },
+    {
+     "name": "EviCF's actual verdict on the twin is correct (context)",
+     "value": 0.85,
+     "n": 60,
+     "ci_low": 0.7666666666666667,
+     "ci_high": 0.9333333333333333
+    }
+   ],
+   "irrelevant": {
+    "name": "flip rate on irrelevant changes (flips / changes tested)",
+    "value": 0.0,
+    "n": 57,
+    "changes_tested": 171,
+    "flips": 0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "cases_with_any_flip": 0.0
+   }
+  }
+ },
+ "keywords": {
+  "authorization_missing": [
+   "status",
+   "exist",
+   "missing",
+   "absent",
+   "approved",
+   "rejected",
+   "revoked",
+   "cancel",
+   "present",
+   "valid",
+   "ticket"
+  ],
+  "authorization_other_host": [
+   "host",
+   "target",
+   "dst",
+   "destination",
+   "asset",
+   "different",
+   "other"
+  ],
+  "authorization_scope": [
+   "port",
+   "scope",
+   "range",
+   "subnet",
+   "protocol",
+   "service"
+  ],
+  "authorization_window": [
+   "window",
+   "time",
+   "hour",
+   "schedule",
+   "expire",
+   "expiry",
+   "date",
+   "duration",
+   "start",
+   "end",
+   "before",
+   "after",
+   "outside"
+  ],
+  "role_mismatch": [
+   "role",
+   "scanner",
+   "workstation",
+   "server",
+   "jump",
+   "bastion",
+   "admin",
+   "type"
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+# The Pipeline explorer: one entry per stage, in pipeline order.
+intro: "Click a stage to see what it does, in plain words and with an everyday comparison."
+kind_ai: "AI call"
+kind_code: "Plain code, no AI"
+labels: {does: "What it does", analogy: "Think of it as", gets: "It receives", gives: "It produces", note: "Worth knowing"}
+stages:
+  analyst:
+    name: "Analyst"
+    kind: ai
+    does: "Reads the case file, writes the innocent and the malicious explanation, picks a verdict, cites the event fields and records it relied on, and lists what it cannot see."
+    analogy: "A detective reading a thin file: \"here are two stories, here is the page I relied on, and here is what is missing.\""
+    gets: "The events, the paperwork, and any evidence returned so far. Never the true answer."
+    gives: "A verdict, citations and a list of gaps."
+    note: "Nearly all abstentions start here, with the Analyst's own answer."
+  counterfactual:
+    name: "Counterfactual"
+    kind: ai
+    does: "Writes what-if variants: if this one detail were different, what would the verdict be? It also names the smallest set of events the verdict depends on, and checks that irrelevant details would not change the answer."
+    analogy: "Asking the detective: \"would you still say that if the door had been locked?\" You hear what they say they would conclude, nothing is re-enacted."
+    gets: "The case file and the Analyst's conclusion."
+    gives: "What-if rows, minimal evidence and irrelevant-detail checks."
+    note_from_data: counterfactual_note
+  requester:
+    name: "Evidence Requester"
+    kind: ai
+    does: "When the gate wants more evidence, picks the single most useful missing field or record. The log store answers and the Analyst looks again."
+    analogy: "A good clerk who asks the records office for one specific page instead of the whole archive."
+    gets: "The case file, the Analyst's gaps and the what-ifs."
+    gives: "A ranked request, answered by the simulated log store."
+    note: "This is where EviCF clearly helped: when the decisive record was withheld, it asked for it far more often than a single prompt."
+  verifier:
+    name: "Verifier"
+    kind: code
+    does: "Checks every citation against the case file: the event and field must exist, the quoted value must match, and nobody may state a precise value for a missing or blurred cell."
+    analogy: "A proofreader with the original document open, ticking each quotation."
+    gets: "The citations and the case file. Never the true answer."
+    gives: "Pass or fail, with the list of unsupported claims."
+    note: "It runs on every system, baselines included. Rates were low for all of them, and no system was shown to have fewer unsupported claims."
+  gate:
+    name: "Decision Gate"
+    kind: code
+    does: "Turns the agents' work into ALERT, BENIGN or ABSTAIN using fixed rules, and decides whether asking for more evidence could help."
+    analogy: "A checklist at the end of the process: unless every box is ticked, the case stays open."
+    gets: "The Analyst's verdict, the what-ifs and the Verifier's report."
+    gives: "The final verdict and the reasons."
+    note: "A plausible what-if can no longer override a verdict whose cited evidence the Verifier accepted; such flips are noted, not blocking."
+    rules_title: "The gate abstains when"
+    rules:
+      - "R1: the verdict flips when an irrelevant detail changes."
+      - "R2: the Verifier found an unsupported claim."
+      - "R3: the Analyst says ABSTAIN or names a blocking gap."
+      - "R4: a plausible what-if would flip a verdict that is not yet supported by verified evidence."
+      - "R5: a decisive verdict cites no evidence at all."

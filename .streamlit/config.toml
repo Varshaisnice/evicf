@@ -1,0 +1,22 @@
+# Base theme for the EviCF demo: the dark cyberpunk palette. The colours must match PALETTES["dark"] in app/theme/tokens.py (a test checks this).
+# Light mode is switched in the app's sidebar and restyled by app/theme/light_widgets.css.
+[theme]
+base = "dark"
+primaryColor = "#B57BFF"
+backgroundColor = "#07060D"
+secondaryBackgroundColor = "#110E1C"
+textColor = "#ECE8FA"
+borderColor = "#2E2650"
+linkColor = "#B57BFF"
+codeBackgroundColor = "#1A1530"
+showWidgetBorder = true
+baseRadius = "small"
+font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, sans-serif"
+headingFont = "'Chakra Petch':https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap, sans-serif"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

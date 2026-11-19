@@ -1,0 +1,20 @@
+# secrets: never commit
+.env
+.streamlit/secrets.toml
+
+# environments and tool caches
+.venv/
+.venv-ui/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# LLM cache: keep only the response cache the demo replays from
+cache/*
+!cache/.gitkeep
+!cache/llm_cache.sqlite
+
+# raw CIC-IDS2017 CSVs (1.2 GB) and the rebuildable flows cache (238 MB): too large for GitHub
+data/raw/*
+!data/raw/.gitkeep
+data/processed/flows.pkl

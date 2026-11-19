@@ -1,0 +1,61 @@
+{
+  "written_at_local": "2026-10-30T20:51:32",
+  "purpose": "Choose the model for Part 5 and the week-1 final run. Written BEFORE the bake-off is run; applied mechanically by scripts/model_bakeoff.py.",
+  "candidates": [
+    "gemini-3.5-flash-lite",
+    "gemma-4-26b-a4b-it",
+    "gemma-4-31b-it"
+  ],
+  "larger_first_for_ties": [
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it",
+    "gemini-3.5-flash-lite"
+  ],
+  "bakeoff_cases": {
+    "real": 3,
+    "synthetic_with_withheld_context": 2,
+    "corruption": 0,
+    "ip_mode": "anon",
+    "systems_run": [
+      "evicf",
+      "baseline_single"
+    ],
+    "note": "dev scenarios only; the 2 synthetic cases are one twin pair; the 3 real cases are seeded (1 malicious + 2 benign by the pick_dev_ids rule)"
+  },
+  "criteria": {
+    "1_json_validity": "share of ALL model calls in the bake-off (both systems, every agent) whose FIRST reply parsed and validated with no repair; must be >= 0.90",
+    "2_median_latency_s": "median seconds per call over the same calls; must be <= 20",
+    "3_fits_without_billing": "projected week-1 matrix (360 cases = 120 scenarios x corruption 0/30/50, systems evicf + baseline_single + baseline_conf, 4 workers) must need <= 10 hours of wall-clock at 85% of the requests/min AND tokens/min limits, AND <= 2 days of daily allowance (2 x 90% of requests/day) of live calls",
+    "4_selection": "among models meeting 1-3: highest EviCF accuracy on the 5 bake-off cases (verdict == expected decision; ABSTAIN counts as wrong); ties go to the larger model (see larger_first_for_ties)",
+    "5_none_qualifies": "stop and tell the owner; change nothing"
+  },
+  "matrix_projection_assumptions": {
+    "scenarios": 120,
+    "levels": 3,
+    "evicf_calls_per_case": "mean measured in the bake-off",
+    "baseline_single_calls_per_case": 1,
+    "baseline_conf_calls_per_case": 1,
+    "tokens_per_call": "mean measured in the bake-off (input + output + reasoning)",
+    "workers": 4
+  },
+  "limits_source": "owner's AI Studio dashboard (free tier)",
+  "limits": {
+    "gemini-3.5-flash-lite": {
+      "rpm": 15,
+      "tpm": 250000,
+      "rpd": 500
+    },
+    "gemma-4-26b-a4b-it": {
+      "rpm": 30,
+      "tpm": 16000,
+      "rpd": 14400
+    },
+    "gemma-4-31b-it": {
+      "rpm": 30,
+      "tpm": 16000,
+      "rpd": 14400
+    }
+  },
+  "limit_fraction": 0.85,
+  "daily_fraction": 0.9
+}

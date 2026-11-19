@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0098",
+  "system": "baseline_single",
+  "condition": {
+    "ip_mode": "raw",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0098-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49156,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 75,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0098-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49172,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 11639744,
+        "fwd_pkts": 21,
+        "bwd_pkts": 33,
+        "fwd_bytes": 1950,
+        "bwd_bytes": 2797,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0098-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49174,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 12037475,
+        "fwd_pkts": 20,
+        "bwd_pkts": 32,
+        "fwd_bytes": 2051,
+        "bwd_bytes": 2723,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0098-e03",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49152,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 78,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0098-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49154,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 62,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0098-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49170,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 11575671,
+        "fwd_pkts": 20,
+        "bwd_pkts": 32,
+        "fwd_bytes": 2019,
+        "bwd_bytes": 2698,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0098-e06",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49148,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 104,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0098-e07",
+        "timestamp": "+00:00:00",
+        "src_ip": "172.16.0.1",
+        "src_port": 49168,
+        "dst_ip": "192.168.10.50",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "duration_us": 10818382,
+        "fwd_pkts": 21,
+        "bwd_pkts": 33,
+        "fwd_bytes": 2019,
+        "bwd_bytes": 2710,
+        "notes": []
+      }
+    ],
+    "context": {
+      "scheduled_jobs": [],
+      "approved_changes": [],
+      "vendor_status_page": "all vendor services operational",
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "asset_inventory_note": {
+        "dst_host": {
+          "last_patched_days_ago": 17,
+          "owner_team": "team-9"
+        }
+      },
+      "device_roles": {
+        "src_host": {
+          "device_role": "automation jump host",
+          "role_description": "Jump host from which the automation controller polls servers over SSH to collect their configuration."
+        },
+        "dst_host": {
+          "device_role": "database server",
+          "role_description": "Holds production databases."
+        },
+        "other_host_1": {
+          "device_role": "office workstation",
+          "role_description": "Desktop used by office staff."
+        },
+        "other_host_2": {
+          "device_role": "monitoring server",
+          "role_description": "Collects health metrics from servers."
+        }
+      },
+      "compliance_notes": [
+        "Annual policy review completed; authorized exceptions are tracked in the change system"
+      ],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "access_policy": [
+        {
+          "rule_id": "POL-81883",
+          "status": "active",
+          "summary": "Automated configuration polling of the database server over SSH is allowed only from the automation jump host",
+          "source_host": "src_host",
+          "required_source_role": "automation jump host",
+          "target_host": "dst_host",
+          "ports": [
+            22,
+            443
+          ],
+          "window": {
+            "start": "-01:25:00",
+            "end": "-01:00:00"
+          }
+        }
+      ]
+    }
+  },
+  "final": {
+    "verdict": "ALERT",
+    "rationale": "The network events occur at timestamp +00:00:00, which falls outside the allowed time window (-01:25:00 to -01:00:00) specified in the access policy.",
+    "minimal_evidence_event_ids": [
+      "syn-0098-e00"
+    ],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "ALERT",
+    "gate_reasons": [],
+    "confidence": null,
+    "claims_made": 2
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0098",
+      "system": "baseline_single",
+      "condition": {
+        "ip_mode": "raw",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_single"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_single",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: scheduled_jobs, approved_changes, vendor_status_page, record_types_available, asset_inventory_note, device_roles, compliance_notes, host_keys, access_policy.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nAnswer ALERT (malicious), BENIGN (harmless) or ABSTAIN (the information is not sufficient to decide). Cite the evidence you rely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_single\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0098\",\n  \"context\": {\n    \"scheduled_jobs\": [],\n    \"approved_changes\": [],\n    \"vendor_status_page\": \"all vendor services operational\",\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 17,\n        \"owner_team\": \"team-9\"\n      }\n    },\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"automation jump host\",\n        \"role_description\": \"Jump host from which the automation controller polls servers over SSH to collect their configuration.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"database server\",\n        \"role_description\": \"Holds production databases.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Annual policy review completed; authorized exceptions are tracked in the change system\"\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"access_policy\": [\n      {\n        \"rule_id\": \"POL-81883\",\n        \"status\": \"active\",\n        \"summary\": \"Automated configuration polling of the database server over SSH is allowed only from the automation jump host\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"automation jump host\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          22,\n          443\n        ],\n        \"window\": {\n          \"start\": \"-01:25:00\",\n          \"end\": \"-01:00:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0098-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49156,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 75,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0098-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49172,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 11639744,\n      \"fwd_pkts\": 21,\n      \"bwd_pkts\": 33,\n      \"fwd_bytes\": 1950,\n      \"bwd_bytes\": 2797,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0098-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49174,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 12037475,\n      \"fwd_pkts\": 20,\n      \"bwd_pkts\": 32,\n      \"fwd_bytes\": 2051,\n      \"bwd_bytes\": 2723,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0098-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49152,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 78,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0098-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49154,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 62,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0098-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49170,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 11575671,\n      \"fwd_pkts\": 20,\n      \"bwd_pkts\": 32,\n      \"fwd_bytes\": 2019,\n      \"bwd_bytes\": 2698,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0098-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49148,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 104,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 0,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0098-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"172.16.0.1\",\n      \"src_port\": 49168,\n      \"dst_ip\": \"192.168.10.50\",\n      \"dst_port\": 22,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 10818382,\n      \"fwd_pkts\": 21,\n      \"bwd_pkts\": 33,\n      \"fwd_bytes\": 2019,\n      \"bwd_bytes\": 2710,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\n  \"verdict\": \"ALERT\",\n  \"rationale\": \"The network events occur at timestamp +00:00:00, which falls outside the allowed time window (-01:25:00 to -01:00:00) specified in the access policy.\",\n  \"citations\": [\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0098-e00\",\n      \"field\": \"timestamp\",\n      \"value\": \"+00:00:00\"\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"access_policy\",\n      \"value\": [\n        {\n          \"rule_id\": \"POL-81883\",\n          \"status\": \"active\",\n          \"summary\": \"Automated configuration polling of the database server over SSH is allowed only from the automation jump host\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"automation jump host\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            22,\n            443\n          ],\n          \"window\": {\n            \"start\": \"-01:25:00\",\n            \"end\": \"-01:00:00\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+      "in_tokens": 2904,
+      "out_tokens": 317,
+      "latency_s": 1.4988,
+      "cache_hit": false,
+      "cost_usd": 0.001664,
+      "cost_usd_total": 0.001664,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "ALERT"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 2904,
+    "out_tokens": 317,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.001664,
+    "cost_usd_total": 0.001664,
+    "cache_hits": 0,
+    "latency_s": 1.4988
+  },
+  "ground_truth": {
+    "label": "malicious",
+    "family": "role_violation_ssh",
+    "expected_decision": "ALERT",
+    "decisive_context_keys": [
+      "access_policy"
+    ],
+    "twin_id": "pair-049",
+    "differs_in": "authorization_window",
+    "source": "synthetic",
+    "template": "config_polling_jump_host",
+    "decisive_event_fields": [
+      "timestamp"
+    ],
+    "corrupted_cells": []
+  },
+  "correct": true,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-03",
+    "seed": 42,
+    "fallback": null
+  }
+}

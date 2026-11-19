@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0032",
+  "system": "baseline_single",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": true,
+    "prompt_hashes": {
+      "baseline_single": "2234bf6a3835dcfc1a7d78880a00b43130c669acd54cc3926f264d52b4a6c38a"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0032-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 45290,
+        "dst_ip": "host-B",
+        "dst_port": 3971,
+        "protocol": "TCP",
+        "duration_us": 45,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0032-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 55888,
+        "dst_ip": "host-B",
+        "dst_port": 9618,
+        "protocol": "TCP",
+        "duration_us": 76,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0032-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 56858,
+        "dst_ip": "host-B",
+        "dst_port": 2135,
+        "protocol": "TCP",
+        "duration_us": 54,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0032-e03",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 60210,
+        "dst_ip": "host-B",
+        "dst_port": 1066,
+        "protocol": "TCP",
+        "duration_us": 76,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0032-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 45082,
+        "dst_ip": "host-B",
+        "dst_port": 3,
+        "protocol": "TCP",
+        "duration_us": 94,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0032-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 58906,
+        "dst_ip": "host-B",
+        "dst_port": 3800,
+        "protocol": "TCP",
+        "duration_us": 75,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0032-e06",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 43440,
+        "dst_ip": "host-B",
+        "dst_port": 8500,
+        "protocol": "TCP",
+        "duration_us": 89,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0032-e07",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 39538,
+        "dst_ip": "host-B",
+        "dst_port": 1272,
+        "protocol": "TCP",
+        "duration_us": 24,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      }
+    ],
+    "context": {
+      "device_roles": {
+        "src_host": {
+          "device_role": "network assessment scanner",
+          "role_description": "Runs assessments of internal services for the security team."
+        },
+        "dst_host": {
+          "device_role": "file server",
+          "role_description": "Stores shared documents."
+        },
+        "other_host_1": {
+          "device_role": "office workstation",
+          "role_description": "Desktop used by office staff."
+        },
+        "other_host_2": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        }
+      },
+      "compliance_notes": [
+        "Access reviews are performed quarterly by the security team"
+      ],
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "asset_inventory_note": {
+        "dst_host": {
+          "last_patched_days_ago": 30,
+          "owner_team": "team-7"
+        }
+      },
+      "scheduled_jobs": [],
+      "access_policy": [],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "unrelated_approvals": [
+        {
+          "ticket": "CHG-46440",
+          "status": "approved",
+          "summary": "Replace toner monitoring agent on other_host_2"
+        }
+      ]
+    }
+  },
+  "final": {
+    "verdict": "ALERT",
+    "rationale": "No visible authorisation record fully covers this activity (host, role, ports and time window), so it looks unauthorised.",
+    "minimal_evidence_event_ids": [
+      "syn-0032-e00"
+    ],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "ALERT",
+    "gate_reasons": [],
+    "confidence": null,
+    "claims_made": 3
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0032",
+      "system": "baseline_single",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": true,
+        "prompt_hashes": {
+          "baseline_single": "2234bf6a3835dcfc1a7d78880a00b43130c669acd54cc3926f264d52b4a6c38a"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_single"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_single",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nAnswer ALERT (malicious), BENIGN (harmless) or ABSTAIN (the information is not sufficient to decide). Cite the evidence you rely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_single\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0032\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"asset_inventory_note\": {\n      \"dst_host\": {\n        \"last_patched_days_ago\": 30,\n        \"owner_team\": \"team-7\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"unrelated_approvals\": [\n      {\n        \"ticket\": \"CHG-46440\",\n        \"status\": \"approved\",\n        \"summary\": \"Replace toner monitoring agent on other_host_2\"\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0032-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45290,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3971,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 45,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0032-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 55888,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 9618,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0032-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 56858,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 2135,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 54,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0032-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 60210,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1066,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 76,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0032-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 45082,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 94,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0032-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 58906,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 3800,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 75,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0032-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 43440,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8500,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 89,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0032-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39538,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 1272,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 24,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\"verdict\": \"ALERT\", \"rationale\": \"No visible authorisation record fully covers this activity (host, role, ports and time window), so it looks unauthorised.\", \"citations\": [{\"kind\": \"event\", \"event_id\": \"syn-0032-e00\", \"field\": \"dst_port\", \"value\": 3971}, {\"kind\": \"context\", \"key\": \"scheduled_jobs\", \"value\": []}, {\"kind\": \"context\", \"key\": \"access_policy\", \"value\": []}]}",
+      "in_tokens": 1761,
+      "out_tokens": 93,
+      "latency_s": 0.0006,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "ALERT"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 1761,
+    "out_tokens": 93,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.0,
+    "cost_usd_total": 0.0,
+    "cache_hits": 0,
+    "latency_s": 0.0006
+  },
+  "ground_truth": {
+    "label": "benign",
+    "family": null,
+    "expected_decision": "BENIGN",
+    "decisive_context_keys": [
+      "approved_changes"
+    ],
+    "twin_id": "pair-016",
+    "differs_in": "authorization_scope",
+    "source": "synthetic",
+    "template": "authorized_scan",
+    "decisive_event_fields": [
+      "dst_port"
+    ],
+    "corrupted_cells": []
+  },
+  "correct": false,
+  "meta": {
+    "mode": "live",
+    "backend": "mock",
+    "model": "mock-agents-1",
+    "run_date": "2026-10-30",
+    "seed": 42,
+    "fallback": null
+  }
+}

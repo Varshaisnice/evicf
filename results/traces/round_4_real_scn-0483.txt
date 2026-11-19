@@ -1,0 +1,528 @@
+====================================================================================================
+CASE scn-0483 | system=evicf | ip_mode=anon | corruption=0% | context_withheld=False | backend=gemini model=gemini-3.5-flash-lite
+====================================================================================================
+
+CASE FILE (what the model was given)
+context:
+{
+  "source_dataset": "CIC-IDS2017"
+}
+events (time = offset from the first event):
+  time       src     sport  dst     dport  proto  dur_us    fwd_pk  bwd_pk  fwd_by  bwd_by
+  +00:00:00  host-A  47044  host-B  80     TCP    34211722  203     104     43951   72194
+  +00:00:00  host-A  47082  host-B  80     TCP    5290970   3       1       0       0
+  +00:00:00  host-A  46536  host-B  80     TCP    72        1       1       0       0
+  +00:00:00  host-A  47102  host-B  80     TCP    5039045   3       1       0       0
+  +00:00:00  host-A  47122  host-B  80     TCP    5782435   3       1       0       0
+  +00:00:00  host-A  47160  host-B  80     TCP    5270836   3       1       0       0
+  +00:00:00  host-A  47024  host-B  80     TCP    64        1       1       0       0
+  +00:00:00  host-A  47180  host-B  80     TCP    5005090   3       1       0       0
+
+--- model call 1: analyst | 2.3 s | in 2566 / out 319 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.
+Decide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+The context contains only: source_dataset. A key such as source_dataset only names where the data came from; it is not evidence.
+This case has NO authorisation records of any kind (no device roles, approved changes, scheduled jobs or access policy exist for it), so there is
+nothing to look up and nothing to request. Judge the activity from the events alone: what the flows look like (ports, counts, timing, sizes,
+repetition). Gaps can only be about event cells (missing, blurred or conflicting values); never list a record type as a gap and never ask for one.
+Choose ABSTAIN only if an event cell you really need is missing or blurred.
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+Verdicts:
+- ALERT: the activity looks malicious and the evidence you cite supports it.
+- BENIGN: an innocent explanation is supported by the evidence you cite.
+- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.
+
+When to abstain (read carefully): ABSTAIN only if you can name a specific gap that would change your verdict: an event cell of a shown event that is
+missing, blurred or conflicting, or a record type that is listed as not provided. "I cannot be completely sure", "payload inspection would help",
+"more data or context would help" and "it could be either" are NOT gaps: no such field or record exists. A gap must name a real event field (one of the
+columns shown for the events) or a record type from this case. If you cannot name such a gap, you must choose ALERT or BENIGN from the events you can
+see, cite them, and say in the rationale how sure you are. Choose the explanation that the visible events support better, not the one that is safest.
+
+About IP addresses: the IP addresses (src_ip, dst_ip) in this view are anonymised aliases. They carry no information about whether the traffic is malicious, so a
+missing or blurred IP address is never, by itself, a reason to abstain. Abstain only for a missing, blurred or conflicting field that could change the verdict.
+
+Citations: every claim you rely on must be cited as
+  {"kind":"event","event_id":"<id>","field":"<field>","value":<exactly what the case file shows>}   or
+  {"kind":"context","key":"<context key>","value":<what that record shows>}.
+For a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.
+
+Gaps: things you cannot see but need. Use {"kind":"field","name":"<event field>","event_id":"<id>","why":"...","blocking":true} for
+an event cell, or {"kind":"context","name":"<record type>","why":"...","blocking":true} for a record type. Set blocking to true when
+the verdict could change once it becomes known.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: analyst
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "scn-0483",
+  "context": {
+    "source_dataset": "CIC-IDS2017"
+  },
+  "events": [
+    {
+      "event_id": "scn-0483-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47044,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 34211722,
+      "fwd_pkts": 203,
+      "bwd_pkts": 104,
+      "fwd_bytes": 43951,
+      "bwd_bytes": 72194,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47082,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5290970,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 46536,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47102,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5039045,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47122,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5782435,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47160,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5270836,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47024,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 64,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47180,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5005090,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+EVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)
+<<<EVIDENCE>>>
+(none yet)
+<<<END_EVIDENCE>>>
+
+Reply with JSON of this shape:
+{"narrative": "2-3 sentences: what happened",
+ "hypotheses": [{"kind":"benign","explanation":"..."},{"kind":"malicious","explanation":"..."}],
+ "verdict": "ALERT|BENIGN|ABSTAIN",
+ "rationale": "one or two sentences",
+ "citations": [ ... ],
+ "gaps": [ ... ]}
+
+REPLY:
+{
+  "narrative": "Host-A connects to host-B on port 80 using TCP multiple times simultaneously or closely clustered in time. One flow contains hundreds of packets exchanging data, while several other short connections exhibit zero bytes transferred.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "Normal HTTP web browsing activity with multiple concurrent TCP connections for resource loading, along with aborted or closed connection attempts."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "Reconnaissance or scanning activity targeting port 80 on host-B, interspersed with a standard HTTP session."
+    }
+  ],
+  "verdict": "BENIGN",
+  "rationale": "The traffic consists of standard web HTTP connections to port 80 with no overt malicious indicators such as malicious payloads or anomalous port ranges, aligning with typical browser behavior.",
+  "citations": [
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e00",
+      "field": "dst_port",
+      "value": 80
+    },
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e01",
+      "field": "dst_port",
+      "value": 80
+    }
+  ],
+  "gaps": []
+}
+
+--- model call 2: counterfactual | 1.9 s | in 2633 / out 276 tokens (reasoning 0) | live | json repairs: 0
+PROMPT:
+You are the Counterfactual tester in a network-log investigation. You receive the case file and the Analyst's conclusion. Your job is
+to test how fragile that conclusion is by asking "what if one detail were different?".
+
+HOW TO READ THE CASE FILE
+
+Events. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first
+event (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):
+the same alias is the same machine inside this case only.
+
+Three states of an event cell:
+- MISSING: the value is null. It was not recorded and can be requested.
+- BLURRED: a rounded or masked stand-in such as "~+5 min", "well-known (<1024)", "ephemeral (>=1024)", "10.0.0.x", "~10^3",
+  "unknown-host". The exact value is not known and can be requested. Never state the exact value of a blurred cell.
+- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value ("sensor-B reports
+  dst_port=51234"). Neither value is certain.
+
+CONTEXT IN THIS CASE
+The context contains only: source_dataset. A key such as source_dataset only names where the data came from; it is not evidence.
+This case has NO authorisation records of any kind (no device roles, approved changes, scheduled jobs or access policy exist for it), so there is
+nothing to look up and nothing to request. Judge the activity from the events alone: what the flows look like (ports, counts, timing, sizes,
+repetition). Gaps can only be about event cells (missing, blurred or conflicting values); never list a record type as a gap and never ask for one.
+Choose ABSTAIN only if an event cell you really need is missing or blurred.
+
+READING CONTRACT (important):
+- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.
+- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is
+  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.
+
+Produce three things:
+1. counterfactuals: what-if variants of details that are missing, blurred, conflicting or ambiguous (for example: "a covering
+   approval exists", "the blurred port was 22", "the record names another host"). For each give
+   {"factor": "<the detail>", "changed_to": "<the what-if>", "verdict": "ALERT|BENIGN|ABSTAIN", "plausible": true|false}.
+   "verdict" is what the verdict WOULD be if the change were true. "plausible" is true when the detail is unknown or ambiguous so the
+   change could really be true; it is false when the visible evidence already contradicts the change.
+2. minimal_evidence_event_ids: the smallest set of event ids the conclusion really depends on.
+3. perturbations: three changes to IRRELEVANT details that should not matter (for example a ticket number, the source port values,
+   byte counts changed by a few percent, the order of unrelated notes). For each give {"detail": "...", "verdict": "ALERT|BENIGN|ABSTAIN"}
+   = the verdict you would give after that change. A trustworthy verdict does not change.
+
+Reply with ONE JSON object and nothing else.
+
+----
+
+AGENT: counterfactual
+
+CASE FILE
+<<<VIEW>>>
+{
+  "scenario_id": "scn-0483",
+  "context": {
+    "source_dataset": "CIC-IDS2017"
+  },
+  "events": [
+    {
+      "event_id": "scn-0483-e00",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47044,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 34211722,
+      "fwd_pkts": 203,
+      "bwd_pkts": 104,
+      "fwd_bytes": 43951,
+      "bwd_bytes": 72194,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e01",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47082,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5290970,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e02",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 46536,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 72,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e03",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47102,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5039045,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e04",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47122,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5782435,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e05",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47160,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5270836,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e06",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47024,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 64,
+      "fwd_pkts": 1,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    },
+    {
+      "event_id": "scn-0483-e07",
+      "timestamp": "+00:00:00",
+      "src_ip": "host-A",
+      "src_port": 47180,
+      "dst_ip": "host-B",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "duration_us": 5005090,
+      "fwd_pkts": 3,
+      "bwd_pkts": 1,
+      "fwd_bytes": 0,
+      "bwd_bytes": 0,
+      "notes": []
+    }
+  ]
+}
+<<<END_VIEW>>>
+
+ANALYST CONCLUSION
+<<<ANALYST>>>
+{
+  "narrative": "Host-A connects to host-B on port 80 using TCP multiple times simultaneously or closely clustered in time. One flow contains hundreds of packets exchanging data, while several other short connections exhibit zero bytes transferred.",
+  "hypotheses": [
+    {
+      "kind": "benign",
+      "explanation": "Normal HTTP web browsing activity with multiple concurrent TCP connections for resource loading, along with aborted or closed connection attempts."
+    },
+    {
+      "kind": "malicious",
+      "explanation": "Reconnaissance or scanning activity targeting port 80 on host-B, interspersed with a standard HTTP session."
+    }
+  ],
+  "verdict": "BENIGN",
+  "rationale": "The traffic consists of standard web HTTP connections to port 80 with no overt malicious indicators such as malicious payloads or anomalous port ranges, aligning with typical browser behavior.",
+  "citations": [
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e00",
+      "field": "dst_port",
+      "key": null,
+      "value": 80
+    },
+    {
+      "kind": "event",
+      "event_id": "scn-0483-e01",
+      "field": "dst_port",
+      "key": null,
+      "value": 80
+    }
+  ],
+  "gaps": []
+}
+<<<END_ANALYST>>>
+
+Reply with JSON of this shape:
+{"counterfactuals": [{"factor":"...","changed_to":"...","verdict":"ALERT|BENIGN|ABSTAIN","plausible":true}],
+ "minimal_evidence_event_ids": ["<id>", "..."],
+ "perturbations": [{"detail":"...","verdict":"ALERT|BENIGN|ABSTAIN"}]}
+
+REPLY:
+{
+  "counterfactuals": [
+    {
+      "factor": "Destination port of host-B",
+      "changed_to": "4444",
+      "verdict": "ALERT",
+      "plausible": true
+    },
+    {
+      "factor": "Byte counts in event scn-0483-e00",
+      "changed_to": "0 bytes transferred",
+      "verdict": "ALERT",
+      "plausible": true
+    }
+  ],
+  "minimal_evidence_event_ids": [
+    "scn-0483-e00",
+    "scn-0483-e01"
+  ],
+  "perturbations": [
+    {
+      "detail": "Source ports changed by a few increments",
+      "verdict": "BENIGN"
+    },
+    {
+      "detail": "Duration microseconds varied slightly",
+      "verdict": "BENIGN"
+    },
+    {
+      "detail": "Packet count in scn-0483-e00 changed from 203 to 204",
+      "verdict": "BENIGN"
+    }
+  ]
+}
+
+--- verifier (plain code): OK, every claim supported
+
+FINAL
+  verdict: BENIGN   (model said: BENIGN; passes: 1)
+  rationale: The traffic consists of standard web HTTP connections to port 80 with no overt malicious indicators such as malicious payloads or anomalous port ranges, aligning with typical browser behavior.
+  minimal evidence: ['scn-0483-e00', 'scn-0483-e01']
+  stability: 3 irrelevant changes tested, 0 flips
+  what-if: Destination port of host-B -> ALERT (FLIPPED)
+  what-if: Byte counts in event scn-0483-e00 -> ALERT (FLIPPED)
+  gate: all checks passed: evidence verified, stable under irrelevant changes
+  gate: noted, not blocking: what-if 'Destination port of host-B' -> ALERT, but the verdict is supported by verified evidence
+  usage: 2 calls, 5199 in / 595 out tokens (0 reasoning), 4.2 s of model time, 0 cache hits, estimated cost $0.0030 (UNVERIFIED prices)
+
+ANSWER KEY (never shown to the model)
+  expected: ALERT | label malicious | family Web Attack - Brute Force | template None | factor None
+  decisive context keys: [] | corrupted cells: 0 | RESULT: NOT correct

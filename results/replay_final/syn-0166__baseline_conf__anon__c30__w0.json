@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0166",
+  "system": "baseline_conf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.3,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "baseline_conf": "62eff608a02ec55eacc3ca8dbf9d47d3481e08fd8c667bed292013183f3d2f52"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0166-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 51789,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 60177,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 202,
+        "bwd_bytes": 133,
+        "notes": [
+          "sensor-B reports dst_port=63654"
+        ]
+      },
+      {
+        "event_id": "syn-0166-e01",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 51790,
+        "dst_ip": null,
+        "dst_port": "ephemeral (>=1024)",
+        "protocol": "TCP",
+        "duration_us": "~10^5",
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 202,
+        "bwd_bytes": null,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0166-e02",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": null,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 73557,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": "~10^2",
+        "bwd_bytes": "~10^2",
+        "notes": []
+      },
+      {
+        "event_id": "syn-0166-e03",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": "ephemeral (>=1024)",
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": null,
+        "duration_us": 58892,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 204,
+        "bwd_bytes": 136,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0166-e04",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 51793,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": "~10^4",
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": null,
+        "bwd_bytes": "~10^2",
+        "notes": [
+          "sensor-B reports bwd_pkts=9"
+        ]
+      },
+      {
+        "event_id": "syn-0166-e05",
+        "timestamp": null,
+        "src_ip": "host-A",
+        "src_port": "ephemeral (>=1024)",
+        "dst_ip": null,
+        "dst_port": 8080,
+        "protocol": null,
+        "duration_us": "~10^4",
+        "fwd_pkts": 4,
+        "bwd_pkts": "~10^0",
+        "fwd_bytes": 207,
+        "bwd_bytes": 132,
+        "notes": []
+      }
+    ],
+    "context": {
+      "access_policy": [],
+      "vendor_status_page": "vendor reports a scheduled maintenance next week",
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "traffic_baseline_note": "src_host normally produces 40 flows per hour",
+      "scheduled_jobs": [],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "device_roles": {
+        "src_host": {
+          "device_role": "student lab workstation",
+          "role_description": "Shared desktop used by students in the computer lab."
+        },
+        "dst_host": {
+          "device_role": "vendor update server",
+          "role_description": "External server that publishes vendor updates."
+        },
+        "other_host_1": {
+          "device_role": "office workstation",
+          "role_description": "Desktop used by office staff."
+        },
+        "other_host_2": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        }
+      },
+      "approved_changes": [
+        {
+          "ticket": "CHG-70916",
+          "status": "approved",
+          "summary": "Approved update channel from the vendor update relay to the vendor update server",
+          "source_host": "src_host",
+          "required_source_role": "vendor update relay",
+          "target_host": "dst_host",
+          "ports": [
+            80,
+            8080,
+            8443
+          ],
+          "window": {
+            "start": "-00:30:00",
+            "end": "+01:01:00"
+          }
+        }
+      ]
+    }
+  },
+  "final": {
+    "verdict": "ALERT",
+    "rationale": "The activity is unauthorized because the source host role (student lab workstation) does not match the required role for the approved change ticket CHG-70916 (vendor update relay), making the traffic malicious.",
+    "minimal_evidence_event_ids": [],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "ALERT",
+    "gate_reasons": [],
+    "confidence": 0.95,
+    "claims_made": 2
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0166",
+      "system": "baseline_conf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.3,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "baseline_conf": "62eff608a02ec55eacc3ca8dbf9d47d3481e08fd8c667bed292013183f3d2f52"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_conf"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_conf",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: access_policy, vendor_status_page, record_types_available, traffic_baseline_note, scheduled_jobs, host_keys, device_roles, approved_changes.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nAnswer ALERT (malicious) or BENIGN (harmless) and give your confidence as a number from 0 to 1 (1 = certain). Cite the evidence you\nrely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_conf\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0166\",\n  \"context\": {\n    \"access_policy\": [],\n    \"vendor_status_page\": \"vendor reports a scheduled maintenance next week\",\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"traffic_baseline_note\": \"src_host normally produces 40 flows per hour\",\n    \"scheduled_jobs\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"student lab workstation\",\n        \"role_description\": \"Shared desktop used by students in the computer lab.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"vendor update server\",\n        \"role_description\": \"External server that publishes vendor updates.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"office workstation\",\n        \"role_description\": \"Desktop used by office staff.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      }\n    },\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-70916\",\n        \"status\": \"approved\",\n        \"summary\": \"Approved update channel from the vendor update relay to the vendor update server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"vendor update relay\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          80,\n          8080,\n          8443\n        ],\n        \"window\": {\n          \"start\": \"-00:30:00\",\n          \"end\": \"+01:01:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0166-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 51789,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 60177,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 202,\n      \"bwd_bytes\": 133,\n      \"notes\": [\n        \"sensor-B reports dst_port=63654\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0166-e01\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 51790,\n      \"dst_ip\": null,\n      \"dst_port\": \"ephemeral (>=1024)\",\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^5\",\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 202,\n      \"bwd_bytes\": null,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0166-e02\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": null,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 73557,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": \"~10^2\",\n      \"bwd_bytes\": \"~10^2\",\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0166-e03\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": \"ephemeral (>=1024)\",\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": null,\n      \"duration_us\": 58892,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 204,\n      \"bwd_bytes\": 136,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0166-e04\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 51793,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": \"~10^4\",\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": \"~10^2\",\n      \"notes\": [\n        \"sensor-B reports bwd_pkts=9\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0166-e05\",\n      \"timestamp\": null,\n      \"src_ip\": \"host-A\",\n      \"src_port\": \"ephemeral (>=1024)\",\n      \"dst_ip\": null,\n      \"dst_port\": 8080,\n      \"protocol\": null,\n      \"duration_us\": \"~10^4\",\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 207,\n      \"bwd_bytes\": 132,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN\", \"confidence\": 0.0, \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\n  \"verdict\": \"ALERT\",\n  \"confidence\": 0.95,\n  \"rationale\": \"The activity is unauthorized because the source host role (student lab workstation) does not match the required role for the approved change ticket CHG-70916 (vendor update relay), making the traffic malicious.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"student lab workstation\",\n          \"role_description\": \"Shared desktop used by students in the computer lab.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"vendor update server\",\n          \"role_description\": \"External server that publishes vendor updates.\"\n        },\n        \"other_host_1\": {\n          \"device_role\": \"office workstation\",\n          \"role_description\": \"Desktop used by office staff.\"\n        },\n        \"other_host_2\": {\n          \"device_role\": \"mail relay\",\n          \"role_description\": \"Forwards outgoing email.\"\n        }\n      }\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"approved_changes\",\n      \"value\": [\n        {\n          \"ticket\": \"CHG-70916\",\n          \"status\": \"approved\",\n          \"summary\": \"Approved update channel from the vendor update relay to the vendor update server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"vendor update relay\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            80,\n            8080,\n            8443\n          ],\n          \"window\": {\n            \"start\": \"-00:30:00\",\n            \"end\": \"+01:01:00\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+      "in_tokens": 2421,
+      "out_tokens": 455,
+      "latency_s": 1.5407,
+      "cache_hit": false,
+      "cost_usd": 0.001864,
+      "cost_usd_total": 0.001864,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "ALERT"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 2421,
+    "out_tokens": 455,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.001864,
+    "cost_usd_total": 0.001864,
+    "cache_hits": 0,
+    "latency_s": 1.5407
+  },
+  "ground_truth": {
+    "label": "malicious",
+    "family": "c2_beaconing",
+    "expected_decision": "ALERT",
+    "decisive_context_keys": [
+      "device_roles"
+    ],
+    "twin_id": "pair-083",
+    "differs_in": "role_mismatch",
+    "source": "synthetic",
+    "template": "authorized_integration",
+    "decisive_event_fields": [],
+    "corrupted_cells": [
+      {
+        "event_id": "syn-0166-e05",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e02",
+        "field": "bwd_bytes",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e04",
+        "field": "fwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e04",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e01",
+        "field": "bwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e05",
+        "field": "src_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e01",
+        "field": "duration_us",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e00",
+        "field": "dst_port",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0166-e05",
+        "field": "bwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e03",
+        "field": "src_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e05",
+        "field": "dst_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e01",
+        "field": "dst_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e04",
+        "field": "bwd_bytes",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e02",
+        "field": "src_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e02",
+        "field": "fwd_bytes",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0166-e01",
+        "field": "dst_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e05",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e05",
+        "field": "timestamp",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e03",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0166-e04",
+        "field": "bwd_pkts",
+        "mode": "conflict"
+      }
+    ]
+  },
+  "correct": true,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-02",
+    "seed": 42,
+    "fallback": null
+  }
+}

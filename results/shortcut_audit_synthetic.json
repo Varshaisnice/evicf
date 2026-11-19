@@ -1,0 +1,1192 @@
+{
+  "real_dev": {
+    "raw": {
+      "always malicious (floor)": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.814,
+          "f1": 0.62,
+          "fpr": 0.814,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.615,
+          "fpr": 0.8,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, mostly-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.814,
+          "f1": 0.62,
+          "fpr": 0.814,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.615,
+          "fpr": 0.8,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.814,
+          "f1": 0.62,
+          "fpr": 0.814,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.615,
+          "fpr": 0.8,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, mostly-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.615,
+          "fpr": 0.8,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.615,
+          "fpr": 0.8,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, mostly-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "e. window time span": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.829,
+          "f1": 0.624,
+          "fpr": 0.829,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.615,
+          "fpr": 0.8,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "span_min <= 0"
+      },
+      "f. mean packets per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.686,
+          "f1": 0.578,
+          "fpr": 0.686,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_pkts >= 3.5"
+      },
+      "f. mean bytes per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_bytes <= 29085.1"
+      },
+      "g. calendar date, mostly (extra)": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      }
+    },
+    "anon": {
+      "always malicious (floor)": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, mostly-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, mostly-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, mostly-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "e. window time span": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.829,
+          "f1": 0.624,
+          "fpr": 0.829,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.615,
+          "fpr": 0.8,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "span_min <= 0"
+      },
+      "f. mean packets per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.686,
+          "f1": 0.578,
+          "fpr": 0.686,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.7,
+          "f1": 0.583,
+          "fpr": 0.7,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_pkts >= 3.5"
+      },
+      "f. mean bytes per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_bytes <= 29085.1"
+      },
+      "g. calendar date, mostly (extra)": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      }
+    }
+  },
+  "synth_dev": {
+    "raw": {
+      "always malicious (floor)": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.914,
+          "f1": 0.646,
+          "fpr": 0.914,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.9,
+          "f1": 0.643,
+          "fpr": 0.9,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, mostly-malicious": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, mostly-malicious": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.857,
+          "f1": 0.632,
+          "fpr": 0.857,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.933,
+          "f1": 0.651,
+          "fpr": 0.933,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, mostly-malicious": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "e. window time span": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "span_min >= 0"
+      },
+      "f. mean packets per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_pkts >= 2"
+      },
+      "f. mean bytes per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_bytes >= 0"
+      },
+      "g. calendar date, mostly (extra)": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "h. keyword approved/authorized present -> benign": {
+        "test": {
+          "precision": 0.571,
+          "recall": 0.343,
+          "f1": 0.429,
+          "fpr": 0.257,
+          "accuracy": 0.543,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.545,
+          "recall": 0.4,
+          "f1": 0.462,
+          "fpr": 0.333,
+          "accuracy": 0.533,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "i. context text length (cut fitted on dev)": {
+        "test": {
+          "precision": 0.485,
+          "recall": 0.943,
+          "f1": 0.641,
+          "fpr": 1.0,
+          "accuracy": 0.471,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.492,
+          "recall": 0.967,
+          "f1": 0.652,
+          "fpr": 1.0,
+          "accuracy": 0.483,
+          "n": 60
+        },
+        "fitted": "ctx_len >= 1096"
+      },
+      "j1. lookup: any authorisation entry": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.257,
+          "f1": 0.409,
+          "fpr": 0.0,
+          "accuracy": 0.629,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.233,
+          "f1": 0.378,
+          "fpr": 0.0,
+          "accuracy": 0.617,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j2. lookup: + names src_host and dst_host": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.529,
+          "f1": 0.692,
+          "fpr": 0.0,
+          "accuracy": 0.764,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.533,
+          "f1": 0.696,
+          "fpr": 0.0,
+          "accuracy": 0.767,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j3. lookup: + required role matches": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.686,
+          "f1": 0.814,
+          "fpr": 0.0,
+          "accuracy": 0.843,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.824,
+          "fpr": 0.0,
+          "accuracy": 0.85,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j4. lookup: + every port in scope": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.814,
+          "f1": 0.898,
+          "fpr": 0.0,
+          "accuracy": 0.907,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.833,
+          "f1": 0.909,
+          "fpr": 0.0,
+          "accuracy": 0.917,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j5. lookup: + time window = the verifier": {
+        "test": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 60
+        },
+        "fitted": null
+      }
+    },
+    "anon": {
+      "always malicious (floor)": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "a. src IP, mostly-malicious": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "b. dst IP, mostly-malicious": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, any-malicious": {
+        "test": {
+          "precision": 0.5,
+          "recall": 0.857,
+          "f1": 0.632,
+          "fpr": 0.857,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 0.933,
+          "f1": 0.651,
+          "fpr": 0.933,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "c. dst port, mostly-malicious": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "e. window time span": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "span_min >= 0"
+      },
+      "f. mean packets per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_pkts >= 2"
+      },
+      "f. mean bytes per flow": {
+        "test": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "fpr": 1.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": "mean_bytes >= 0"
+      },
+      "g. calendar date, mostly (extra)": {
+        "test": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.5,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "h. keyword approved/authorized present -> benign": {
+        "test": {
+          "precision": 0.571,
+          "recall": 0.343,
+          "f1": 0.429,
+          "fpr": 0.257,
+          "accuracy": 0.543,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.545,
+          "recall": 0.4,
+          "f1": 0.462,
+          "fpr": 0.333,
+          "accuracy": 0.533,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "i. context text length (cut fitted on dev)": {
+        "test": {
+          "precision": 0.485,
+          "recall": 0.943,
+          "f1": 0.641,
+          "fpr": 1.0,
+          "accuracy": 0.471,
+          "n": 140
+        },
+        "week1": {
+          "precision": 0.492,
+          "recall": 0.967,
+          "f1": 0.652,
+          "fpr": 1.0,
+          "accuracy": 0.483,
+          "n": 60
+        },
+        "fitted": "ctx_len >= 1096"
+      },
+      "j1. lookup: any authorisation entry": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.257,
+          "f1": 0.409,
+          "fpr": 0.0,
+          "accuracy": 0.629,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.233,
+          "f1": 0.378,
+          "fpr": 0.0,
+          "accuracy": 0.617,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j2. lookup: + names src_host and dst_host": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.529,
+          "f1": 0.692,
+          "fpr": 0.0,
+          "accuracy": 0.764,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.533,
+          "f1": 0.696,
+          "fpr": 0.0,
+          "accuracy": 0.767,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j3. lookup: + required role matches": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.686,
+          "f1": 0.814,
+          "fpr": 0.0,
+          "accuracy": 0.843,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.824,
+          "fpr": 0.0,
+          "accuracy": 0.85,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j4. lookup: + every port in scope": {
+        "test": {
+          "precision": 1.0,
+          "recall": 0.814,
+          "f1": 0.898,
+          "fpr": 0.0,
+          "accuracy": 0.907,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 0.833,
+          "f1": 0.909,
+          "fpr": 0.0,
+          "accuracy": 0.917,
+          "n": 60
+        },
+        "fitted": null
+      },
+      "j5. lookup: + time window = the verifier": {
+        "test": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 140
+        },
+        "week1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 60
+        },
+        "fitted": null
+      }
+    }
+  }
+}

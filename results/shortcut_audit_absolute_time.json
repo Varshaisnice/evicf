@@ -1,0 +1,938 @@
+{
+  "with_attacker_stratum": {
+    "raw": {
+      "always malicious (floor)": {
+        "dev": {
+          "precision": 0.507,
+          "recall": 1.0,
+          "f1": 0.672,
+          "fpr": 1.0,
+          "accuracy": 0.507,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.497,
+          "recall": 1.0,
+          "f1": 0.664,
+          "fpr": 1.0,
+          "accuracy": 0.497,
+          "n": 348
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "a. src IP, any-malicious": {
+        "dev": {
+          "precision": 0.837,
+          "recall": 1.0,
+          "f1": 0.911,
+          "fpr": 0.2,
+          "accuracy": 0.901,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.832,
+          "recall": 1.0,
+          "f1": 0.908,
+          "fpr": 0.2,
+          "accuracy": 0.899,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.727
+      },
+      "a. src IP, mostly-malicious": {
+        "dev": {
+          "precision": 0.837,
+          "recall": 1.0,
+          "f1": 0.911,
+          "fpr": 0.2,
+          "accuracy": 0.901,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.832,
+          "recall": 1.0,
+          "f1": 0.908,
+          "fpr": 0.2,
+          "accuracy": 0.899,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.727
+      },
+      "b. dst IP, any-malicious": {
+        "dev": {
+          "precision": 0.762,
+          "recall": 1.0,
+          "f1": 0.865,
+          "fpr": 0.32,
+          "accuracy": 0.842,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.709,
+          "recall": 1.0,
+          "f1": 0.83,
+          "fpr": 0.406,
+          "accuracy": 0.796,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.818
+      },
+      "b. dst IP, mostly-malicious": {
+        "dev": {
+          "precision": 0.986,
+          "recall": 0.909,
+          "f1": 0.946,
+          "fpr": 0.013,
+          "accuracy": 0.947,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.987,
+          "recall": 0.908,
+          "f1": 0.946,
+          "fpr": 0.011,
+          "accuracy": 0.948,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.779
+      },
+      "c. dst port, any-malicious": {
+        "dev": {
+          "precision": 0.928,
+          "recall": 1.0,
+          "f1": 0.963,
+          "fpr": 0.08,
+          "accuracy": 0.961,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.882,
+          "recall": 0.861,
+          "f1": 0.871,
+          "fpr": 0.114,
+          "accuracy": 0.874,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "c. dst port, mostly-malicious": {
+        "dev": {
+          "precision": 0.963,
+          "recall": 1.0,
+          "f1": 0.981,
+          "fpr": 0.04,
+          "accuracy": 0.98,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.881,
+          "recall": 0.855,
+          "f1": 0.868,
+          "fpr": 0.114,
+          "accuracy": 0.871,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "dev": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.98,
+          "recall": 0.861,
+          "f1": 0.917,
+          "fpr": 0.017,
+          "accuracy": 0.922,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.779
+      },
+      "e. window time span": {
+        "dev": {
+          "precision": 0.704,
+          "recall": 0.896,
+          "f1": 0.789,
+          "fpr": 0.387,
+          "accuracy": 0.757,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.682,
+          "recall": 0.867,
+          "f1": 0.763,
+          "fpr": 0.4,
+          "accuracy": 0.733,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.455,
+        "fitted": "span_min <= 0"
+      },
+      "f. mean packets per flow": {
+        "dev": {
+          "precision": 0.877,
+          "recall": 0.74,
+          "f1": 0.803,
+          "fpr": 0.107,
+          "accuracy": 0.816,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.78,
+          "recall": 0.74,
+          "f1": 0.76,
+          "fpr": 0.206,
+          "accuracy": 0.767,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.766,
+        "fitted": "mean_pkts >= 3.5"
+      },
+      "f. mean bytes per flow": {
+        "dev": {
+          "precision": 0.517,
+          "recall": 1.0,
+          "f1": 0.681,
+          "fpr": 0.96,
+          "accuracy": 0.526,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.5,
+          "recall": 0.994,
+          "f1": 0.665,
+          "fpr": 0.983,
+          "accuracy": 0.503,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.961,
+        "fitted": "mean_bytes <= 29085.1"
+      },
+      "g. calendar date, mostly (extra)": {
+        "dev": {
+          "precision": 0.656,
+          "recall": 0.818,
+          "f1": 0.728,
+          "fpr": 0.44,
+          "accuracy": 0.691,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.579,
+          "recall": 0.827,
+          "f1": 0.681,
+          "fpr": 0.594,
+          "accuracy": 0.615,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.883
+      }
+    },
+    "anon": {
+      "always malicious (floor)": {
+        "dev": {
+          "precision": 0.507,
+          "recall": 1.0,
+          "f1": 0.672,
+          "fpr": 1.0,
+          "accuracy": 0.507,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.497,
+          "recall": 1.0,
+          "f1": 0.664,
+          "fpr": 1.0,
+          "accuracy": 0.497,
+          "n": 348
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "a. src IP, any-malicious": {
+        "dev": {
+          "precision": 0.507,
+          "recall": 1.0,
+          "f1": 0.672,
+          "fpr": 1.0,
+          "accuracy": 0.507,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.497,
+          "recall": 1.0,
+          "f1": 0.664,
+          "fpr": 1.0,
+          "accuracy": 0.497,
+          "n": 348
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "a. src IP, mostly-malicious": {
+        "dev": {
+          "precision": 0.507,
+          "recall": 1.0,
+          "f1": 0.672,
+          "fpr": 1.0,
+          "accuracy": 0.507,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.497,
+          "recall": 1.0,
+          "f1": 0.664,
+          "fpr": 1.0,
+          "accuracy": 0.497,
+          "n": 348
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "b. dst IP, any-malicious": {
+        "dev": {
+          "precision": 0.507,
+          "recall": 1.0,
+          "f1": 0.672,
+          "fpr": 1.0,
+          "accuracy": 0.507,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.497,
+          "recall": 1.0,
+          "f1": 0.664,
+          "fpr": 1.0,
+          "accuracy": 0.497,
+          "n": 348
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "b. dst IP, mostly-malicious": {
+        "dev": {
+          "precision": 0.507,
+          "recall": 1.0,
+          "f1": 0.672,
+          "fpr": 1.0,
+          "accuracy": 0.507,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.497,
+          "recall": 1.0,
+          "f1": 0.664,
+          "fpr": 1.0,
+          "accuracy": 0.497,
+          "n": 348
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "c. dst port, any-malicious": {
+        "dev": {
+          "precision": 0.928,
+          "recall": 1.0,
+          "f1": 0.963,
+          "fpr": 0.08,
+          "accuracy": 0.961,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.882,
+          "recall": 0.861,
+          "f1": 0.871,
+          "fpr": 0.114,
+          "accuracy": 0.874,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "c. dst port, mostly-malicious": {
+        "dev": {
+          "precision": 0.963,
+          "recall": 1.0,
+          "f1": 0.981,
+          "fpr": 0.04,
+          "accuracy": 0.98,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.881,
+          "recall": 0.855,
+          "f1": 0.868,
+          "fpr": 0.114,
+          "accuracy": 0.871,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "dev": {
+          "precision": 0.975,
+          "recall": 1.0,
+          "f1": 0.987,
+          "fpr": 0.027,
+          "accuracy": 0.987,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.925,
+          "recall": 0.855,
+          "f1": 0.889,
+          "fpr": 0.069,
+          "accuracy": 0.894,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.455
+      },
+      "e. window time span": {
+        "dev": {
+          "precision": 0.704,
+          "recall": 0.896,
+          "f1": 0.789,
+          "fpr": 0.387,
+          "accuracy": 0.757,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.682,
+          "recall": 0.867,
+          "f1": 0.763,
+          "fpr": 0.4,
+          "accuracy": 0.733,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.455,
+        "fitted": "span_min <= 0"
+      },
+      "f. mean packets per flow": {
+        "dev": {
+          "precision": 0.877,
+          "recall": 0.74,
+          "f1": 0.803,
+          "fpr": 0.107,
+          "accuracy": 0.816,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.78,
+          "recall": 0.74,
+          "f1": 0.76,
+          "fpr": 0.206,
+          "accuracy": 0.767,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.766,
+        "fitted": "mean_pkts >= 3.5"
+      },
+      "f. mean bytes per flow": {
+        "dev": {
+          "precision": 0.517,
+          "recall": 1.0,
+          "f1": 0.681,
+          "fpr": 0.96,
+          "accuracy": 0.526,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.5,
+          "recall": 0.994,
+          "f1": 0.665,
+          "fpr": 0.983,
+          "accuracy": 0.503,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.961,
+        "fitted": "mean_bytes <= 29085.1"
+      },
+      "g. calendar date, mostly (extra)": {
+        "dev": {
+          "precision": 0.656,
+          "recall": 0.818,
+          "f1": 0.728,
+          "fpr": 0.44,
+          "accuracy": 0.691,
+          "n": 152
+        },
+        "test": {
+          "precision": 0.579,
+          "recall": 0.827,
+          "f1": 0.681,
+          "fpr": 0.594,
+          "accuracy": 0.615,
+          "n": 348
+        },
+        "recall_on_ambiguous": 0.883
+      }
+    }
+  },
+  "without_attacker_stratum": {
+    "raw": {
+      "always malicious (floor)": {
+        "dev": {
+          "precision": 0.562,
+          "recall": 1.0,
+          "f1": 0.72,
+          "fpr": 1.0,
+          "accuracy": 0.562,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.553,
+          "recall": 1.0,
+          "f1": 0.712,
+          "fpr": 1.0,
+          "accuracy": 0.553,
+          "n": 313
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "a. src IP, any-malicious": {
+        "dev": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 137
+        },
+        "test": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.727
+      },
+      "a. src IP, mostly-malicious": {
+        "dev": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 137
+        },
+        "test": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.727
+      },
+      "b. dst IP, any-malicious": {
+        "dev": {
+          "precision": 0.77,
+          "recall": 1.0,
+          "f1": 0.87,
+          "fpr": 0.383,
+          "accuracy": 0.832,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.718,
+          "recall": 1.0,
+          "f1": 0.836,
+          "fpr": 0.486,
+          "accuracy": 0.783,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.818
+      },
+      "b. dst IP, mostly-malicious": {
+        "dev": {
+          "precision": 1.0,
+          "recall": 0.909,
+          "f1": 0.952,
+          "fpr": 0.0,
+          "accuracy": 0.949,
+          "n": 137
+        },
+        "test": {
+          "precision": 1.0,
+          "recall": 0.908,
+          "f1": 0.952,
+          "fpr": 0.0,
+          "accuracy": 0.949,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.779
+      },
+      "c. dst port, any-malicious": {
+        "dev": {
+          "precision": 0.963,
+          "recall": 1.0,
+          "f1": 0.981,
+          "fpr": 0.05,
+          "accuracy": 0.978,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.925,
+          "recall": 0.861,
+          "f1": 0.892,
+          "fpr": 0.086,
+          "accuracy": 0.885,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "c. dst port, mostly-malicious": {
+        "dev": {
+          "precision": 0.963,
+          "recall": 1.0,
+          "f1": 0.981,
+          "fpr": 0.05,
+          "accuracy": 0.978,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.925,
+          "recall": 0.861,
+          "f1": 0.892,
+          "fpr": 0.086,
+          "accuracy": 0.885,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "dev": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.987,
+          "recall": 0.861,
+          "f1": 0.92,
+          "fpr": 0.014,
+          "accuracy": 0.917,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.779
+      },
+      "e. window time span": {
+        "dev": {
+          "precision": 0.802,
+          "recall": 0.896,
+          "f1": 0.847,
+          "fpr": 0.283,
+          "accuracy": 0.818,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.789,
+          "recall": 0.867,
+          "f1": 0.826,
+          "fpr": 0.286,
+          "accuracy": 0.799,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.455,
+        "fitted": "span_min <= 0"
+      },
+      "f. mean packets per flow": {
+        "dev": {
+          "precision": 0.877,
+          "recall": 0.74,
+          "f1": 0.803,
+          "fpr": 0.133,
+          "accuracy": 0.796,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.785,
+          "recall": 0.74,
+          "f1": 0.762,
+          "fpr": 0.25,
+          "accuracy": 0.744,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.766,
+        "fitted": "mean_pkts >= 3.5"
+      },
+      "f. mean bytes per flow": {
+        "dev": {
+          "precision": 0.575,
+          "recall": 1.0,
+          "f1": 0.73,
+          "fpr": 0.95,
+          "accuracy": 0.584,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.557,
+          "recall": 0.994,
+          "f1": 0.714,
+          "fpr": 0.979,
+          "accuracy": 0.559,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.961,
+        "fitted": "mean_bytes <= 29085.1"
+      },
+      "g. calendar date, mostly (extra)": {
+        "dev": {
+          "precision": 0.778,
+          "recall": 0.818,
+          "f1": 0.797,
+          "fpr": 0.3,
+          "accuracy": 0.766,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.675,
+          "recall": 0.827,
+          "f1": 0.743,
+          "fpr": 0.493,
+          "accuracy": 0.684,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.883
+      }
+    },
+    "anon": {
+      "always malicious (floor)": {
+        "dev": {
+          "precision": 0.562,
+          "recall": 1.0,
+          "f1": 0.72,
+          "fpr": 1.0,
+          "accuracy": 0.562,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.553,
+          "recall": 1.0,
+          "f1": 0.712,
+          "fpr": 1.0,
+          "accuracy": 0.553,
+          "n": 313
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "a. src IP, any-malicious": {
+        "dev": {
+          "precision": 0.562,
+          "recall": 1.0,
+          "f1": 0.72,
+          "fpr": 1.0,
+          "accuracy": 0.562,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.553,
+          "recall": 1.0,
+          "f1": 0.712,
+          "fpr": 1.0,
+          "accuracy": 0.553,
+          "n": 313
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "a. src IP, mostly-malicious": {
+        "dev": {
+          "precision": 0.562,
+          "recall": 1.0,
+          "f1": 0.72,
+          "fpr": 1.0,
+          "accuracy": 0.562,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.553,
+          "recall": 1.0,
+          "f1": 0.712,
+          "fpr": 1.0,
+          "accuracy": 0.553,
+          "n": 313
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "b. dst IP, any-malicious": {
+        "dev": {
+          "precision": 0.562,
+          "recall": 1.0,
+          "f1": 0.72,
+          "fpr": 1.0,
+          "accuracy": 0.562,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.553,
+          "recall": 1.0,
+          "f1": 0.712,
+          "fpr": 1.0,
+          "accuracy": 0.553,
+          "n": 313
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "b. dst IP, mostly-malicious": {
+        "dev": {
+          "precision": 0.562,
+          "recall": 1.0,
+          "f1": 0.72,
+          "fpr": 1.0,
+          "accuracy": 0.562,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.553,
+          "recall": 1.0,
+          "f1": 0.712,
+          "fpr": 1.0,
+          "accuracy": 0.553,
+          "n": 313
+        },
+        "recall_on_ambiguous": 1.0
+      },
+      "c. dst port, any-malicious": {
+        "dev": {
+          "precision": 0.963,
+          "recall": 1.0,
+          "f1": 0.981,
+          "fpr": 0.05,
+          "accuracy": 0.978,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.925,
+          "recall": 0.861,
+          "f1": 0.892,
+          "fpr": 0.086,
+          "accuracy": 0.885,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "c. dst port, mostly-malicious": {
+        "dev": {
+          "precision": 0.963,
+          "recall": 1.0,
+          "f1": 0.981,
+          "fpr": 0.05,
+          "accuracy": 0.978,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.925,
+          "recall": 0.861,
+          "f1": 0.892,
+          "fpr": 0.086,
+          "accuracy": 0.885,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.831
+      },
+      "d. (dst IP, dst port) pair, mostly": {
+        "dev": {
+          "precision": 0.975,
+          "recall": 1.0,
+          "f1": 0.987,
+          "fpr": 0.033,
+          "accuracy": 0.985,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.968,
+          "recall": 0.861,
+          "f1": 0.911,
+          "fpr": 0.036,
+          "accuracy": 0.907,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.455
+      },
+      "e. window time span": {
+        "dev": {
+          "precision": 0.802,
+          "recall": 0.896,
+          "f1": 0.847,
+          "fpr": 0.283,
+          "accuracy": 0.818,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.789,
+          "recall": 0.867,
+          "f1": 0.826,
+          "fpr": 0.286,
+          "accuracy": 0.799,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.455,
+        "fitted": "span_min <= 0"
+      },
+      "f. mean packets per flow": {
+        "dev": {
+          "precision": 0.877,
+          "recall": 0.74,
+          "f1": 0.803,
+          "fpr": 0.133,
+          "accuracy": 0.796,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.785,
+          "recall": 0.74,
+          "f1": 0.762,
+          "fpr": 0.25,
+          "accuracy": 0.744,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.766,
+        "fitted": "mean_pkts >= 3.5"
+      },
+      "f. mean bytes per flow": {
+        "dev": {
+          "precision": 0.575,
+          "recall": 1.0,
+          "f1": 0.73,
+          "fpr": 0.95,
+          "accuracy": 0.584,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.557,
+          "recall": 0.994,
+          "f1": 0.714,
+          "fpr": 0.979,
+          "accuracy": 0.559,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.961,
+        "fitted": "mean_bytes <= 29085.1"
+      },
+      "g. calendar date, mostly (extra)": {
+        "dev": {
+          "precision": 0.778,
+          "recall": 0.818,
+          "f1": 0.797,
+          "fpr": 0.3,
+          "accuracy": 0.766,
+          "n": 137
+        },
+        "test": {
+          "precision": 0.675,
+          "recall": 0.827,
+          "f1": 0.743,
+          "fpr": 0.493,
+          "accuracy": 0.684,
+          "n": 313
+        },
+        "recall_on_ambiguous": 0.883
+      }
+    }
+  }
+}

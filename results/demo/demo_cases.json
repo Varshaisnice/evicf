@@ -1,0 +1,62 @@
+{
+ "a": {
+  "key": [
+   "syn-0002",
+   "evicf",
+   "anon",
+   0.0,
+   true
+  ],
+  "tier": 1,
+  "why": "withheld record: round-1 ABSTAIN, requested the decisive record, found it, ended correct",
+  "candidates": 140
+ },
+ "b": {
+  "key": [
+   "syn-0101",
+   "evicf",
+   "anon",
+   0.3,
+   true
+  ],
+  "tier": 1,
+  "why": "final ABSTAIN, and a decisive event field is corrupted (abstaining is justified)",
+  "candidates": 16
+ },
+ "c": {
+  "key": [
+   "scn-0006",
+   "evicf",
+   "anon",
+   0.0,
+   false
+  ],
+  "tier": 1,
+  "why": "single-prompt wrong",
+  "candidates": 172
+ },
+ "d": {
+  "key": [
+   "scn-0011",
+   "evicf",
+   "anon",
+   0.3,
+   false
+  ],
+  "tier": 1,
+  "why": "EviCF abstains while the destination-port rule is right",
+  "candidates": 97
+ },
+ "e": {
+  "key": [
+   "syn-0041",
+   "evicf",
+   "anon",
+   0.0,
+   true
+  ],
+  "tier": 1,
+  "why": "the Verifier flagged 2 unsupported claim(s)",
+  "candidates": 3
+ }
+}

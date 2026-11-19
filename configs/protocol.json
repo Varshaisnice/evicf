@@ -1,0 +1,230 @@
+{
+  "parameters": {
+    "seed": 42,
+    "window": 8,
+    "max_span_minutes": 60,
+    "malicious_total": 250,
+    "benign_random": 200,
+    "benign_attacker_ip": 50,
+    "attacker_ip": "172.16.0.1",
+    "benign_host_cap": 3,
+    "dev_fraction": 0.3,
+    "min_pure_windows_for_headline": 30,
+    "ambiguous_per_family_cap": 10,
+    "week1_real_malicious": 30,
+    "week1_real_benign_random": 20,
+    "week1_real_benign_attacker_ip": 10
+  },
+  "outcome": {
+    "windows_total": 347462,
+    "windows_within_span": 331045,
+    "windows_dropped_by_span": {
+      "benign": 16412,
+      "malicious": 5
+    },
+    "benign_random_pool": {
+      "pure_benign_windows": 260384,
+      "distinct_hosts": 2547,
+      "capacity_under_cap": 5178
+    },
+    "benign_random_chosen": {
+      "windows": 200,
+      "distinct_hosts": 146,
+      "max_per_host": 3,
+      "top_host_share": 0.015
+    },
+    "benign_attacker_ip_pool": 395,
+    "families": {
+      "Bot": {
+        "pure_windows": 90,
+        "mixed_windows": 638,
+        "status": "headline",
+        "allocated": 23
+      },
+      "DDoS": {
+        "pure_windows": 16002,
+        "mixed_windows": 3,
+        "status": "headline",
+        "allocated": 23
+      },
+      "DoS GoldenEye": {
+        "pure_windows": 1269,
+        "mixed_windows": 26,
+        "status": "headline",
+        "allocated": 23
+      },
+      "DoS Hulk": {
+        "pure_windows": 28878,
+        "mixed_windows": 12,
+        "status": "headline",
+        "allocated": 23
+      },
+      "DoS Slowhttptest": {
+        "pure_windows": 672,
+        "mixed_windows": 33,
+        "status": "headline",
+        "allocated": 23
+      },
+      "DoS slowloris": {
+        "pure_windows": 710,
+        "mixed_windows": 26,
+        "status": "headline",
+        "allocated": 23
+      },
+      "FTP-Patator": {
+        "pure_windows": 991,
+        "mixed_windows": 0,
+        "status": "headline",
+        "allocated": 22
+      },
+      "Heartbleed": {
+        "pure_windows": 0,
+        "mixed_windows": 1,
+        "status": "case_study",
+        "allocated": 0
+      },
+      "Infiltration": {
+        "pure_windows": 0,
+        "mixed_windows": 34,
+        "status": "case_study",
+        "allocated": 0
+      },
+      "PortScan": {
+        "pure_windows": 19865,
+        "mixed_windows": 1,
+        "status": "headline",
+        "allocated": 23
+      },
+      "SSH-Patator": {
+        "pure_windows": 733,
+        "mixed_windows": 9,
+        "status": "headline",
+        "allocated": 22
+      },
+      "Web Attack - Brute Force": {
+        "pure_windows": 188,
+        "mixed_windows": 0,
+        "status": "headline",
+        "allocated": 22
+      },
+      "Web Attack - SQL Injection": {
+        "pure_windows": 2,
+        "mixed_windows": 1,
+        "status": "case_study",
+        "allocated": 0
+      },
+      "Web Attack - XSS": {
+        "pure_windows": 82,
+        "mixed_windows": 0,
+        "status": "headline",
+        "allocated": 23
+      }
+    },
+    "main_malicious_windows_with_more_than_one_label": 0,
+    "counts": {
+      "scenarios": 577,
+      "by_split_label": {
+        "ambiguous/malicious": 77,
+        "dev/benign": 75,
+        "dev/malicious": 77,
+        "test/benign": 175,
+        "test/malicious": 173
+      },
+      "by_split_stratum": {
+        "ambiguous/ambiguous:Bot": 10,
+        "ambiguous/ambiguous:DDoS": 3,
+        "ambiguous/ambiguous:DoS GoldenEye": 10,
+        "ambiguous/ambiguous:DoS Hulk": 10,
+        "ambiguous/ambiguous:DoS Slowhttptest": 10,
+        "ambiguous/ambiguous:DoS slowloris": 10,
+        "ambiguous/ambiguous:Heartbleed": 1,
+        "ambiguous/ambiguous:Infiltration": 10,
+        "ambiguous/ambiguous:PortScan": 1,
+        "ambiguous/ambiguous:SSH-Patator": 9,
+        "ambiguous/ambiguous:Web Attack - SQL Injection": 3,
+        "dev/benign_attacker_ip": 15,
+        "dev/benign_random": 60,
+        "dev/malicious:Bot": 7,
+        "dev/malicious:DDoS": 7,
+        "dev/malicious:DoS GoldenEye": 7,
+        "dev/malicious:DoS Hulk": 7,
+        "dev/malicious:DoS Slowhttptest": 7,
+        "dev/malicious:DoS slowloris": 7,
+        "dev/malicious:FTP-Patator": 7,
+        "dev/malicious:PortScan": 7,
+        "dev/malicious:SSH-Patator": 7,
+        "dev/malicious:Web Attack - Brute Force": 7,
+        "dev/malicious:Web Attack - XSS": 7,
+        "test/benign_attacker_ip": 35,
+        "test/benign_random": 140,
+        "test/malicious:Bot": 16,
+        "test/malicious:DDoS": 16,
+        "test/malicious:DoS GoldenEye": 16,
+        "test/malicious:DoS Hulk": 16,
+        "test/malicious:DoS Slowhttptest": 16,
+        "test/malicious:DoS slowloris": 16,
+        "test/malicious:FTP-Patator": 15,
+        "test/malicious:PortScan": 16,
+        "test/malicious:SSH-Patator": 15,
+        "test/malicious:Web Attack - Brute Force": 15,
+        "test/malicious:Web Attack - XSS": 16
+      }
+    },
+    "manifest_sha256": "9dcb818d04b65a6f2b68de96f5dd94e4c005b6d4cbc9e4617d9d8e914ca5494d",
+    "week1_subset": {
+      "scenarios": 60,
+      "by_stratum": {
+        "benign_attacker_ip": 10,
+        "benign_random": 20,
+        "malicious:Bot": 2,
+        "malicious:DDoS": 3,
+        "malicious:DoS GoldenEye": 3,
+        "malicious:DoS Hulk": 3,
+        "malicious:DoS Slowhttptest": 2,
+        "malicious:DoS slowloris": 3,
+        "malicious:FTP-Patator": 3,
+        "malicious:PortScan": 2,
+        "malicious:SSH-Patator": 3,
+        "malicious:Web Attack - Brute Force": 3,
+        "malicious:Web Attack - XSS": 3
+      },
+      "malicious": 30,
+      "benign": 30,
+      "scenario_ids_sha256": "d7543d0a0c513a2b19d4fb936d4e939051e500ad08c68fb982977eb8b20da337"
+    }
+  },
+  "inputs": [
+    [
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      96101069
+    ],
+    [
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      101874777
+    ],
+    [
+      "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      75386737
+    ],
+    [
+      "Monday-WorkingHours.pcap_ISCX.csv",
+      268649908
+    ],
+    [
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      108723183
+    ],
+    [
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      92030223
+    ],
+    [
+      "Tuesday-WorkingHours.pcap_ISCX.csv",
+      174696560
+    ],
+    [
+      "Wednesday-workingHours.pcap_ISCX.csv",
+      285642925
+    ]
+  ]
+}

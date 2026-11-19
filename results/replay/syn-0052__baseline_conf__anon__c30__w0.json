@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0052",
+  "system": "baseline_conf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.3,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "baseline_conf": "4f187fe3a3b906a4d463388f766f5a46f2531732904f0fb1e6fa12053b137021"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0052-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": null,
+        "src_port": 53723,
+        "dst_ip": "host-B",
+        "dst_port": null,
+        "protocol": "TCP",
+        "duration_us": 327069,
+        "fwd_pkts": 5,
+        "bwd_pkts": "~10^0",
+        "fwd_bytes": 209,
+        "bwd_bytes": 139,
+        "notes": [
+          "sensor-B reports bwd_bytes=278"
+        ]
+      },
+      {
+        "event_id": "syn-0052-e01",
+        "timestamp": null,
+        "src_ip": "unknown-host",
+        "src_port": 53724,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": null,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 859,
+        "bwd_bytes": 136,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0052-e02",
+        "timestamp": null,
+        "src_ip": "host-A",
+        "src_port": 53725,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 67188,
+        "fwd_pkts": "~10^0",
+        "bwd_pkts": 3,
+        "fwd_bytes": 208,
+        "bwd_bytes": 137,
+        "notes": [
+          "sensor-B reports dst_port=60691"
+        ]
+      },
+      {
+        "event_id": "syn-0052-e03",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 53726,
+        "dst_ip": null,
+        "dst_port": 8080,
+        "protocol": null,
+        "duration_us": 63642,
+        "fwd_pkts": "~10^0",
+        "bwd_pkts": 3,
+        "fwd_bytes": 206,
+        "bwd_bytes": 135,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0052-e04",
+        "timestamp": null,
+        "src_ip": "host-A",
+        "src_port": 53727,
+        "dst_ip": "host-B",
+        "dst_port": null,
+        "protocol": "TCP",
+        "duration_us": null,
+        "fwd_pkts": 5,
+        "bwd_pkts": "~10^0",
+        "fwd_bytes": null,
+        "bwd_bytes": 143,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0052-e05",
+        "timestamp": "+00:01:00",
+        "src_ip": "unknown-host",
+        "src_port": 53728,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 266449,
+        "fwd_pkts": null,
+        "bwd_pkts": "~10^1",
+        "fwd_bytes": 109365,
+        "bwd_bytes": 438,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0052-e06",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": "ephemeral (>=1024)",
+        "dst_ip": "unknown-host",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 71972,
+        "fwd_pkts": 4,
+        "bwd_pkts": 3,
+        "fwd_bytes": 214,
+        "bwd_bytes": 137,
+        "notes": []
+      }
+    ],
+    "context": {
+      "device_roles": {
+        "src_host": {
+          "device_role": "IoT firmware relay",
+          "role_description": "Distributes firmware to building devices."
+        },
+        "dst_host": {
+          "device_role": "partner API endpoint",
+          "role_description": "External API of a business partner."
+        },
+        "other_host_1": {
+          "device_role": "DNS resolver",
+          "role_description": "Answers name lookups for the network."
+        },
+        "other_host_2": {
+          "device_role": "monitoring server",
+          "role_description": "Collects health metrics from servers."
+        }
+      },
+      "maintenance_notices": [
+        "Rack cleaning scheduled in the server room on Friday"
+      ],
+      "recent_tickets": [
+        "INC-13114 closed: certificate renewal on other_host_2"
+      ],
+      "access_policy": [],
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "scheduled_jobs": [],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "approved_changes": [
+        {
+          "ticket": "CHG-55649",
+          "status": "approved",
+          "summary": "Newly authorized integration between the IoT firmware relay and the partner API endpoint",
+          "source_host": "src_host",
+          "required_source_role": "IoT firmware relay",
+          "target_host": "dst_host",
+          "ports": [
+            8080
+          ],
+          "window": {
+            "start": "-00:15:00",
+            "end": "+00:11:00"
+          }
+        }
+      ]
+    }
+  },
+  "final": {
+    "verdict": "ABSTAIN",
+    "rationale": "No visible authorisation record fully covers this activity (host, role, ports and time window), so it looks unauthorised. [confidence 0.60 < 0.7: abstain]",
+    "minimal_evidence_event_ids": [
+      "syn-0052-e00"
+    ],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [
+      "syn-0052-e00.dst_port: states 22 but the cell is missing"
+    ],
+    "analyst_verdict": "ALERT",
+    "gate_reasons": [],
+    "confidence": 0.6,
+    "claims_made": 2
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0052",
+      "system": "baseline_conf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.3,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "baseline_conf": "4f187fe3a3b906a4d463388f766f5a46f2531732904f0fb1e6fa12053b137021"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_conf"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_conf",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nContext. The context holds records about the environment: device_roles, approved_changes, scheduled_jobs, access_policy and some\nunrelated notes. Hosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives\nthem), other_host_1 / other_host_2 (hosts that do not appear in the events).\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n- An authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target,\n  its required role matches the role src_host really has (device_roles), every destination port in the events is in its ports, and\n  its time window contains every event time. A record about another host, another role, other ports or another time window does\n  not authorise this activity, even if it says \"approved\" or \"authorized\".\n\nAnswer ALERT (malicious) or BENIGN (harmless) and give your confidence as a number from 0 to 1 (1 = certain). Cite the evidence you\nrely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_conf\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0052\",\n  \"context\": {\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"IoT firmware relay\",\n        \"role_description\": \"Distributes firmware to building devices.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"partner API endpoint\",\n        \"role_description\": \"External API of a business partner.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"DNS resolver\",\n        \"role_description\": \"Answers name lookups for the network.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"maintenance_notices\": [\n      \"Rack cleaning scheduled in the server room on Friday\"\n    ],\n    \"recent_tickets\": [\n      \"INC-13114 closed: certificate renewal on other_host_2\"\n    ],\n    \"access_policy\": [],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"scheduled_jobs\": [],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-55649\",\n        \"status\": \"approved\",\n        \"summary\": \"Newly authorized integration between the IoT firmware relay and the partner API endpoint\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"IoT firmware relay\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          8080\n        ],\n        \"window\": {\n          \"start\": \"-00:15:00\",\n          \"end\": \"+00:11:00\"\n        }\n      }\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0052-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": null,\n      \"src_port\": 53723,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 327069,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": 209,\n      \"bwd_bytes\": 139,\n      \"notes\": [\n        \"sensor-B reports bwd_bytes=278\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0052-e01\",\n      \"timestamp\": null,\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 53724,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 859,\n      \"bwd_bytes\": 136,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0052-e02\",\n      \"timestamp\": null,\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53725,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 67188,\n      \"fwd_pkts\": \"~10^0\",\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 208,\n      \"bwd_bytes\": 137,\n      \"notes\": [\n        \"sensor-B reports dst_port=60691\"\n      ]\n    },\n    {\n      \"event_id\": \"syn-0052-e03\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53726,\n      \"dst_ip\": null,\n      \"dst_port\": 8080,\n      \"protocol\": null,\n      \"duration_us\": 63642,\n      \"fwd_pkts\": \"~10^0\",\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 206,\n      \"bwd_bytes\": 135,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0052-e04\",\n      \"timestamp\": null,\n      \"src_ip\": \"host-A\",\n      \"src_port\": 53727,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": null,\n      \"protocol\": \"TCP\",\n      \"duration_us\": null,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": \"~10^0\",\n      \"fwd_bytes\": null,\n      \"bwd_bytes\": 143,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0052-e05\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"unknown-host\",\n      \"src_port\": 53728,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 266449,\n      \"fwd_pkts\": null,\n      \"bwd_pkts\": \"~10^1\",\n      \"fwd_bytes\": 109365,\n      \"bwd_bytes\": 438,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0052-e06\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": \"ephemeral (>=1024)\",\n      \"dst_ip\": \"unknown-host\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 71972,\n      \"fwd_pkts\": 4,\n      \"bwd_pkts\": 3,\n      \"fwd_bytes\": 214,\n      \"bwd_bytes\": 137,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN\", \"confidence\": 0.0, \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\"verdict\": \"ALERT\", \"rationale\": \"No visible authorisation record fully covers this activity (host, role, ports and time window), so it looks unauthorised.\", \"citations\": [{\"kind\": \"event\", \"event_id\": \"syn-0052-e00\", \"field\": \"dst_port\", \"value\": 22}, {\"kind\": \"context\", \"key\": \"approved_changes\", \"value\": \"CHG-55649\"}], \"confidence\": 0.6}",
+      "in_tokens": 1797,
+      "out_tokens": 85,
+      "latency_s": 0.0006,
+      "cache_hit": false,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.0,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": false,
+      "unsupported_claims": [
+        "syn-0052-e00.dst_port: states 22 but the cell is missing"
+      ],
+      "details": [
+        {
+          "claim": "syn-0052-e00.dst_port: states 22 but the cell is missing",
+          "reason": "field_missing"
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "verdict": "ABSTAIN"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 1797,
+    "out_tokens": 85,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.0,
+    "cost_usd_total": 0.0,
+    "cache_hits": 0,
+    "latency_s": 0.0006
+  },
+  "ground_truth": {
+    "label": "benign",
+    "family": null,
+    "expected_decision": "BENIGN",
+    "decisive_context_keys": [
+      "device_roles"
+    ],
+    "twin_id": "pair-026",
+    "differs_in": "role_mismatch",
+    "source": "synthetic",
+    "template": "authorized_integration",
+    "decisive_event_fields": [],
+    "corrupted_cells": [
+      {
+        "event_id": "syn-0052-e04",
+        "field": "fwd_bytes",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e00",
+        "field": "bwd_bytes",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0052-e04",
+        "field": "bwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e06",
+        "field": "src_port",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e04",
+        "field": "timestamp",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e00",
+        "field": "src_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e02",
+        "field": "fwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e05",
+        "field": "src_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e01",
+        "field": "timestamp",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e01",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e03",
+        "field": "fwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e04",
+        "field": "duration_us",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e02",
+        "field": "timestamp",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e05",
+        "field": "bwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e04",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e00",
+        "field": "dst_port",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e06",
+        "field": "dst_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e03",
+        "field": "protocol",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e01",
+        "field": "src_ip",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e03",
+        "field": "dst_ip",
+        "mode": "drop"
+      },
+      {
+        "event_id": "syn-0052-e02",
+        "field": "dst_port",
+        "mode": "conflict"
+      },
+      {
+        "event_id": "syn-0052-e00",
+        "field": "bwd_pkts",
+        "mode": "blur"
+      },
+      {
+        "event_id": "syn-0052-e05",
+        "field": "fwd_pkts",
+        "mode": "drop"
+      }
+    ]
+  },
+  "correct": false,
+  "meta": {
+    "mode": "live",
+    "backend": "mock",
+    "model": "mock-agents-1",
+    "run_date": "2026-10-30",
+    "seed": 42,
+    "fallback": null
+  }
+}

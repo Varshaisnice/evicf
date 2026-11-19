@@ -1,0 +1,232 @@
+loaded 2,830,743 flows from 8 files in 40s
+
+=== STEP 1: per-file report ===
+
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+  rows_raw             225745
+  blank_rows           0
+  parse_failures       0
+  dropped_other        0
+  rows_kept            225745
+  first                2017-07-07 15:30:00
+  last                 2017-07-07 17:02:00
+  dates                ['2017-07-07']
+  hour_min             15
+  hour_max             17
+  dayfirst_rows        225745
+  monthfirst_rows      0
+  pm_inferred_rows     225745
+  negative_durations   2
+  duplicate_rows       2
+  protocol_0_rows      54
+  labels               {'DDoS': 128027, 'BENIGN': 97718}
+
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+  rows_raw             286467
+  blank_rows           0
+  parse_failures       0
+  dropped_other        0
+  rows_kept            286467
+  first                2017-07-07 13:00:00
+  last                 2017-07-07 15:29:00
+  dates                ['2017-07-07']
+  hour_min             13
+  hour_max             15
+  dayfirst_rows        286467
+  monthfirst_rows      0
+  pm_inferred_rows     286467
+  negative_durations   36
+  duplicate_rows       3
+  protocol_0_rows      101
+  labels               {'PortScan': 158930, 'BENIGN': 127537}
+
+Friday-WorkingHours-Morning.pcap_ISCX.csv
+  rows_raw             191033
+  blank_rows           0
+  parse_failures       0
+  dropped_other        0
+  rows_kept            191033
+  first                2017-07-07 08:59:00
+  last                 2017-07-07 12:59:00
+  dates                ['2017-07-07']
+  hour_min             8
+  hour_max             12
+  dayfirst_rows        191033
+  monthfirst_rows      0
+  pm_inferred_rows     0
+  negative_durations   9
+  duplicate_rows       3
+  protocol_0_rows      152
+  labels               {'BENIGN': 189067, 'Bot': 1966}
+
+Monday-WorkingHours.pcap_ISCX.csv
+  rows_raw             529918
+  blank_rows           0
+  parse_failures       0
+  dropped_other        0
+  rows_kept            529918
+  first                2017-07-03 08:55:58
+  last                 2017-07-03 17:01:34
+  dates                ['2017-07-03']
+  hour_min             8
+  hour_max             17
+  dayfirst_rows        529918
+  monthfirst_rows      0
+  pm_inferred_rows     222799
+  negative_durations   15
+  duplicate_rows       61
+  protocol_0_rows      317
+  labels               {'BENIGN': 529918}
+
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+  rows_raw             288602
+  blank_rows           0
+  parse_failures       0
+  dropped_other        0
+  rows_kept            288602
+  first                2017-07-06 13:00:00
+  last                 2017-07-06 17:04:00
+  dates                ['2017-07-06']
+  hour_min             13
+  hour_max             17
+  dayfirst_rows        288602
+  monthfirst_rows      0
+  pm_inferred_rows     288602
+  negative_durations   4
+  duplicate_rows       143
+  protocol_0_rows      285
+  labels               {'BENIGN': 288566, 'Infiltration': 36}
+
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+  rows_raw             458968
+  blank_rows           288602
+  parse_failures       0
+  dropped_other        0
+  rows_kept            170366
+  first                2017-07-06 08:59:00
+  last                 2017-07-06 12:59:00
+  dates                ['2017-07-06']
+  hour_min             8
+  hour_max             12
+  dayfirst_rows        170366
+  monthfirst_rows      0
+  pm_inferred_rows     0
+  negative_durations   11
+  duplicate_rows       3
+  protocol_0_rows      0
+  labels               {'BENIGN': 168186, 'Web Attack - Brute Force': 1507, 'Web Attack - XSS': 652, 'Web Attack - SQL Injection': 21}
+
+Tuesday-WorkingHours.pcap_ISCX.csv
+  rows_raw             445909
+  blank_rows           0
+  parse_failures       0
+  dropped_other        0
+  rows_kept            445909
+  first                2017-07-04 08:53:00
+  last                 2017-07-04 17:00:00
+  dates                ['2017-07-04']
+  hour_min             8
+  hour_max             17
+  dayfirst_rows        445909
+  monthfirst_rows      0
+  pm_inferred_rows     220766
+  negative_durations   17
+  duplicate_rows       56
+  protocol_0_rows      316
+  labels               {'BENIGN': 432074, 'FTP-Patator': 7938, 'SSH-Patator': 5897}
+
+Wednesday-workingHours.pcap_ISCX.csv
+  rows_raw             692703
+  blank_rows           0
+  parse_failures       0
+  dropped_other        0
+  rows_kept            692703
+  first                2017-07-05 08:42:00
+  last                 2017-07-05 17:10:00
+  dates                ['2017-07-05']
+  hour_min             8
+  hour_max             17
+  dayfirst_rows        692703
+  monthfirst_rows      0
+  pm_inferred_rows     227337
+  negative_durations   21
+  duplicate_rows       21
+  protocol_0_rows      330
+  labels               {'BENIGN': 440031, 'DoS Hulk': 231073, 'DoS GoldenEye': 10293, 'DoS slowloris': 5796, 'DoS Slowhttptest': 5499, 'Heartbleed': 11}
+
+all labels after standardising: ['BENIGN', 'Bot', 'DDoS', 'DoS GoldenEye', 'DoS Hulk', 'DoS Slowhttptest', 'DoS slowloris', 'FTP-Patator', 'Heartbleed', 'Infiltration', 'PortScan', 'SSH-Patator', 'Web Attack - Brute Force', 'Web Attack - SQL Injection', 'Web Attack - XSS']
+
+=== STEP 2: windows of 8 flows (built in 1s) ===
+{'window': 8, 'flows': 2830743, 'benign': 277191, 'malicious': 70271, 'malicious_mixed': 788}
+
+Bot: 1,966 attack flows | 729 windows (639 mixed)  
+   src IP (share of windows)      [('192.168.10.15', 0.2209), ('192.168.10.9', 0.214), ('192.168.10.8', 0.1687)]
+   dst IP (share of attack flows) [('205.174.165.73', 0.6394), ('192.168.10.15', 0.1063), ('192.168.10.9', 0.0743)]
+   dst port (share of attack flows) [('8080', 0.6414), ('1841', 0.0005), ('1845', 0.0005)]
+
+DDoS: 128,027 attack flows | 16,005 windows (3 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 0.9999), ('192.168.10.50', 0.0001)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0), ('172.16.0.1', 0.0)]
+   dst port (share of attack flows) [('80', 1.0), ('64869', 0.0), ('64873', 0.0)]
+
+DoS GoldenEye: 10,293 attack flows | 1,295 windows (26 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 1.0)]
+
+DoS Hulk: 231,073 attack flows | 28,890 windows (12 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 1.0)]
+
+DoS Slowhttptest: 5,499 attack flows | 705 windows (33 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 1.0)]
+
+DoS slowloris: 5,796 attack flows | 736 windows (26 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 1.0)]
+
+FTP-Patator: 7,938 attack flows | 992 windows (1 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('21', 1.0)]
+
+Heartbleed: 11 attack flows | 2 windows (2 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM, TOO FEW WINDOWS
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.51', 1.0)]
+   dst port (share of attack flows) [('444', 1.0)]
+
+Infiltration: 36 attack flows | 34 windows (34 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('192.168.10.8', 1.0)]
+   dst IP (share of attack flows) [('205.174.165.73', 1.0)]
+   dst port (share of attack flows) [('444', 1.0)]
+
+PortScan: 158,930 attack flows | 19,867 windows (2 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 0.0023), ('21', 0.0015), ('22', 0.0015)]
+
+SSH-Patator: 5,897 attack flows | 743 windows (9 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('22', 1.0)]
+
+Web Attack - Brute Force: 1,507 attack flows | 188 windows (0 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 1.0)]
+
+Web Attack - SQL Injection: 21 attack flows | 3 windows (1 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM, TOO FEW WINDOWS
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 1.0)]
+
+Web Attack - XSS: 652 attack flows | 82 windows (0 mixed)  << SINGLE SOURCE IP, SINGLE VICTIM
+   src IP (share of windows)      [('172.16.0.1', 1.0)]
+   dst IP (share of attack flows) [('192.168.10.50', 1.0)]
+   dst port (share of attack flows) [('80', 1.0)]
+
+wrote results\data_audit.json

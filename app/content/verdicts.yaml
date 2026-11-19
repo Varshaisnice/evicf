@@ -1,0 +1,13 @@
+# The three verdicts. `wording` is what the verdict card says; `meaning` is the plain explanation on the Overview.
+ALERT:
+  icon: "▲"
+  wording: "Raise the alarm: the cited evidence is verified."
+  meaning: "The cited evidence checks out and the model's own what-if answers did not contradict it."
+BENIGN:
+  icon: "○"
+  wording: "Looks like normal activity."
+  meaning: "The innocent explanation is supported and no verified evidence points to an attack."
+ABSTAIN:
+  icon: "?"
+  wording: "Not sure yet. Here is what I would ask for."
+  meaning: "Not enough reliable evidence. The system names the single most useful record to request."
