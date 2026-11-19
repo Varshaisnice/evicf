@@ -1,0 +1,4 @@
+# Vercel serves only the static site in web/ (see vercel.json). Everything else stays out of the upload.
+/*
+!/web
+!/vercel.json

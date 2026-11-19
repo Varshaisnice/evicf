@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0197",
+  "system": "baseline_single",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": true,
+    "prompt_hashes": {
+      "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0197-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 52852,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 212401,
+        "fwd_pkts": 5,
+        "bwd_pkts": 4,
+        "fwd_bytes": 211,
+        "bwd_bytes": 141,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0197-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 52852,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 4,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 6,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0197-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 52853,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 91092,
+        "fwd_pkts": 29,
+        "bwd_pkts": 55,
+        "fwd_bytes": 133301,
+        "bwd_bytes": 449,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0197-e03",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 52854,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 204958,
+        "fwd_pkts": 5,
+        "bwd_pkts": 4,
+        "fwd_bytes": 210,
+        "bwd_bytes": 145,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0197-e04",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 52854,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 1,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 6,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0197-e05",
+        "timestamp": "+00:01:00",
+        "src_ip": "host-A",
+        "src_port": 52855,
+        "dst_ip": "host-B",
+        "dst_port": 8080,
+        "protocol": "TCP",
+        "duration_us": 98154,
+        "fwd_pkts": 5,
+        "bwd_pkts": 4,
+        "fwd_bytes": 3405,
+        "bwd_bytes": 136,
+        "notes": []
+      }
+    ],
+    "context": {
+      "recent_tickets": [
+        "INC-72999 closed: NTP drift on other_host_2"
+      ],
+      "access_policy": [],
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "contact_directory": {
+        "security_oncall": "team-6",
+        "escalation": "business hours"
+      },
+      "scheduled_jobs": [],
+      "device_roles": {
+        "src_host": {
+          "device_role": "IoT firmware relay",
+          "role_description": "Distributes firmware to building devices."
+        },
+        "dst_host": {
+          "device_role": "data feed service",
+          "role_description": "External service that supplies a data feed."
+        },
+        "other_host_1": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        },
+        "other_host_2": {
+          "device_role": "monitoring server",
+          "role_description": "Collects health metrics from servers."
+        }
+      },
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      }
+    }
+  },
+  "final": {
+    "verdict": "ABSTAIN",
+    "rationale": "The access_policy record is empty, but the approved_changes record is missing from the context and must be checked to determine if the activity is authorized.",
+    "minimal_evidence_event_ids": [],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "ABSTAIN",
+    "gate_reasons": [],
+    "confidence": null,
+    "claims_made": 2
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0197",
+      "system": "baseline_single",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": true,
+        "prompt_hashes": {
+          "baseline_single": "2773ba144b5f37f7054459b34bec2fcdfe694f177cb872f32281c1205194443c"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "baseline_single"
+    },
+    {
+      "type": "call_finished",
+      "agent": "baseline_single",
+      "prompt": "You are a network security analyst. You are shown one case file: a few network-flow events and some context records. Decide whether\nthe activity is an attack. Use ONLY what is in the case file.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: recent_tickets, access_policy, record_types_available, contact_directory, scheduled_jobs, device_roles, host_keys.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nNot provided (listed above but absent from the context, so UNKNOWN and requestable): approved_changes.\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nAnswer ALERT (malicious), BENIGN (harmless) or ABSTAIN (the information is not sufficient to decide). Cite the evidence you rely on:\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: baseline_single\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0197\",\n  \"context\": {\n    \"recent_tickets\": [\n      \"INC-72999 closed: NTP drift on other_host_2\"\n    ],\n    \"access_policy\": [],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"contact_directory\": {\n      \"security_oncall\": \"team-6\",\n      \"escalation\": \"business hours\"\n    },\n    \"scheduled_jobs\": [],\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"IoT firmware relay\",\n        \"role_description\": \"Distributes firmware to building devices.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"data feed service\",\n        \"role_description\": \"External service that supplies a data feed.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    }\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0197-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52852,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 212401,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 211,\n      \"bwd_bytes\": 141,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0197-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52852,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 4,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 6,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0197-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52853,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 91092,\n      \"fwd_pkts\": 29,\n      \"bwd_pkts\": 55,\n      \"fwd_bytes\": 133301,\n      \"bwd_bytes\": 449,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0197-e03\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52854,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 204958,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 210,\n      \"bwd_bytes\": 145,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0197-e04\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52854,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 1,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 6,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0197-e05\",\n      \"timestamp\": \"+00:01:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52855,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 8080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 98154,\n      \"fwd_pkts\": 5,\n      \"bwd_pkts\": 4,\n      \"fwd_bytes\": 3405,\n      \"bwd_bytes\": 136,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nReply with JSON of this shape:\n{\"verdict\": \"ALERT|BENIGN|ABSTAIN\", \"rationale\": \"one or two sentences\", \"citations\": [ ... ]}",
+      "response": "{\n  \"verdict\": \"ABSTAIN\",\n  \"rationale\": \"The access_policy record is empty, but the approved_changes record is missing from the context and must be checked to determine if the activity is authorized.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"key\": \"access_policy\",\n      \"value\": []\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"record_types_available\",\n      \"value\": [\n        \"device_roles\",\n        \"approved_changes\",\n        \"scheduled_jobs\",\n        \"access_policy\"\n      ]\n    }\n  ]\n}",
+      "in_tokens": 2233,
+      "out_tokens": 154,
+      "latency_s": 1.2758,
+      "cache_hit": false,
+      "cost_usd": 0.001055,
+      "cost_usd_total": 0.001055,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "ABSTAIN"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 2233,
+    "out_tokens": 154,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.001055,
+    "cost_usd_total": 0.001055,
+    "cache_hits": 0,
+    "latency_s": 1.2758
+  },
+  "ground_truth": {
+    "label": "malicious",
+    "family": "c2_beaconing",
+    "expected_decision": "ALERT",
+    "decisive_context_keys": [
+      "approved_changes"
+    ],
+    "twin_id": "pair-098",
+    "differs_in": "authorization_scope",
+    "source": "synthetic",
+    "template": "authorized_integration",
+    "decisive_event_fields": [
+      "dst_port"
+    ],
+    "corrupted_cells": []
+  },
+  "correct": false,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-02",
+    "seed": 42,
+    "fallback": null
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "scenario_id": "syn-0178",
+  "system": "evicf_nocf",
+  "condition": {
+    "ip_mode": "anon",
+    "corruption_level": 0.0,
+    "time_mode": "relative",
+    "context_withheld": false,
+    "prompt_hashes": {
+      "analyst": "b72c4aaf65ba05ce3ffe64851e77b71d374d40fe61dc10dcb8ce8119178b1387",
+      "requester": "9264eb20b78506e804db837030d0762931f804fa8587482adf5ff3b055256c22"
+    }
+  },
+  "view": {
+    "events": [
+      {
+        "event_id": "syn-0178-e00",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 49608,
+        "dst_ip": "host-B",
+        "dst_port": 49158,
+        "protocol": "TCP",
+        "duration_us": 50,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0178-e01",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 59224,
+        "dst_ip": "host-B",
+        "dst_port": 146,
+        "protocol": "TCP",
+        "duration_us": 43,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0178-e02",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 39760,
+        "dst_ip": "host-B",
+        "dst_port": 514,
+        "protocol": "TCP",
+        "duration_us": 16,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0178-e03",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 36136,
+        "dst_ip": "host-B",
+        "dst_port": 6901,
+        "protocol": "TCP",
+        "duration_us": 50,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0178-e04",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 50102,
+        "dst_ip": "host-B",
+        "dst_port": 5906,
+        "protocol": "TCP",
+        "duration_us": 54,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0178-e05",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 60150,
+        "dst_ip": "host-B",
+        "dst_port": 58080,
+        "protocol": "TCP",
+        "duration_us": 5,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0178-e06",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 52230,
+        "dst_ip": "host-B",
+        "dst_port": 2144,
+        "protocol": "TCP",
+        "duration_us": 27,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      },
+      {
+        "event_id": "syn-0178-e07",
+        "timestamp": "+00:00:00",
+        "src_ip": "host-A",
+        "src_port": 40340,
+        "dst_ip": "host-B",
+        "dst_port": 2492,
+        "protocol": "TCP",
+        "duration_us": 42,
+        "fwd_pkts": 1,
+        "bwd_pkts": 1,
+        "fwd_bytes": 0,
+        "bwd_bytes": 6,
+        "notes": []
+      }
+    ],
+    "context": {
+      "approved_changes": [
+        {
+          "ticket": "CHG-63052",
+          "status": "approved",
+          "summary": "Authorized quarterly vulnerability assessment of the file server",
+          "source_host": "src_host",
+          "required_source_role": "network assessment scanner",
+          "target_host": "dst_host",
+          "ports": [
+            "1-65535"
+          ],
+          "window": {
+            "start": "-00:05:00",
+            "end": "+00:15:00"
+          }
+        }
+      ],
+      "host_keys": {
+        "src_host": "the host that originates the events in this scenario",
+        "dst_host": "the host that receives the events in this scenario",
+        "other_host_1": "a different host that does not appear in these events",
+        "other_host_2": "another unrelated host that does not appear in these events"
+      },
+      "device_roles": {
+        "src_host": {
+          "device_role": "network assessment scanner",
+          "role_description": "Runs assessments of internal services for the security team."
+        },
+        "dst_host": {
+          "device_role": "file server",
+          "role_description": "Stores shared documents."
+        },
+        "other_host_1": {
+          "device_role": "mail relay",
+          "role_description": "Forwards outgoing email."
+        },
+        "other_host_2": {
+          "device_role": "monitoring server",
+          "role_description": "Collects health metrics from servers."
+        }
+      },
+      "scheduled_jobs": [],
+      "access_policy": [],
+      "record_types_available": [
+        "device_roles",
+        "approved_changes",
+        "scheduled_jobs",
+        "access_policy"
+      ],
+      "maintenance_notices": [
+        "Switch firmware upgrade planned for other_host_2 next week"
+      ],
+      "compliance_notes": [
+        "Access reviews are performed quarterly by the security team"
+      ]
+    }
+  },
+  "final": {
+    "verdict": "BENIGN",
+    "rationale": "The activity matches the approved change ticket CHG-63052 covering the network assessment scanner on src_host targeting the file server on dst_host across all ports within the specified time window.",
+    "minimal_evidence_event_ids": [
+      "syn-0178-e00"
+    ],
+    "counterfactuals": [],
+    "stability": {
+      "perturbations_tested": 0,
+      "flips": 0
+    },
+    "requested_evidence": [],
+    "rounds": 1,
+    "revision_history": [],
+    "unsupported_claims": [],
+    "analyst_verdict": "BENIGN",
+    "gate_reasons": [
+      "all checks passed: evidence verified, stable under irrelevant changes"
+    ],
+    "confidence": null,
+    "claims_made": 3
+  },
+  "trace": [
+    {
+      "type": "case_started",
+      "scenario_id": "syn-0178",
+      "system": "evicf_nocf",
+      "condition": {
+        "ip_mode": "anon",
+        "corruption_level": 0.0,
+        "time_mode": "relative",
+        "context_withheld": false,
+        "prompt_hashes": {
+          "analyst": "b72c4aaf65ba05ce3ffe64851e77b71d374d40fe61dc10dcb8ce8119178b1387",
+          "requester": "9264eb20b78506e804db837030d0762931f804fa8587482adf5ff3b055256c22"
+        }
+      }
+    },
+    {
+      "type": "call_started",
+      "agent": "analyst"
+    },
+    {
+      "type": "call_finished",
+      "agent": "analyst",
+      "prompt": "You are the Analyst in a network-log investigation. You are shown one case file: a few network-flow events and some context records.\nDecide whether the activity is an attack, using ONLY what is in the case file. Do not invent events, fields or records.\n\nHOW TO READ THE CASE FILE\n\nEvents. Each event is one network flow (one summary line of a conversation between two computers). Times are offsets from the first\nevent (+00:03:20 means 3 minutes 20 seconds later); there is no date or clock time. Hosts may appear as aliases (host-A, host-B):\nthe same alias is the same machine inside this case only.\n\nThree states of an event cell:\n- MISSING: the value is null. It was not recorded and can be requested.\n- BLURRED: a rounded or masked stand-in such as \"~+5 min\", \"well-known (<1024)\", \"ephemeral (>=1024)\", \"10.0.0.x\", \"~10^3\",\n  \"unknown-host\". The exact value is not known and can be requested. Never state the exact value of a blurred cell.\n- CONFLICTING: the value is shown but the event's notes say a second sensor reports a different value (\"sensor-B reports\n  dst_port=51234\"). Neither value is certain.\n\nCONTEXT IN THIS CASE\nKeys present in the context: approved_changes, host_keys, device_roles, scheduled_jobs, access_policy, record_types_available, maintenance_notices, compliance_notes.\nRecord types that exist in this environment (record_types_available): device_roles, approved_changes, scheduled_jobs, access_policy.\nEvery listed record type is present in the context (a visible [] means nothing is on record).\nHosts are named by role keys: src_host (the host that originates the events), dst_host (the host that receives them), other_host_1 / other_host_2\n(hosts that do not appear in the events). Besides the record types above the context holds some unrelated notes; ignore anything that is not an\nauthorisation record or a device role.\nAn authorisation record covers the activity only if ALL of these hold: it names src_host as the actor and dst_host as the target, its required role\nmatches the role src_host really has (device_roles), every destination port in the events is in its ports, and its time window contains every event\ntime. A record about another host, another role, other ports or another time window does not authorise this activity, even if it says \"approved\"\nor \"authorized\".\n\nREADING CONTRACT (important):\n- A visible empty list [] means the record system was checked and holds nothing: that is EVIDENCE OF ABSENCE.\n- A record type that is MISSING from the context (it is listed in record_types_available but not shown) was NOT PROVIDED: it is\n  UNKNOWN, and you may request it. Never treat a missing record type as empty, and never treat an empty list as unknown.\n\nVerdicts:\n- ALERT: the activity looks malicious and the evidence you cite supports it.\n- BENIGN: an innocent explanation is supported by the evidence you cite.\n- ABSTAIN: what you can see is not enough to choose between the explanations. List exactly what is missing as gaps.\n\nWhen to abstain (read carefully): ABSTAIN only if you can name a specific gap that would change your verdict: an event cell of a shown event that is\nmissing, blurred or conflicting, or a record type that is listed as not provided. \"I cannot be completely sure\", \"payload inspection would help\",\n\"more data or context would help\" and \"it could be either\" are NOT gaps: no such field or record exists. A gap must name a real event field (one of the\ncolumns shown for the events) or a record type from this case. If you cannot name such a gap, you must choose ALERT or BENIGN from the events you can\nsee, cite them, and say in the rationale how sure you are. Choose the explanation that the visible events support better, not the one that is safest.\n\nCitations: every claim you rely on must be cited as\n  {\"kind\":\"event\",\"event_id\":\"<id>\",\"field\":\"<field>\",\"value\":<exactly what the case file shows>}   or\n  {\"kind\":\"context\",\"key\":\"<context key>\",\"value\":<what that record shows>}.\nFor a missing or blurred cell you cannot cite a precise value: cite the blurred text as shown, or list the cell as a gap.\n\nGaps: things you cannot see but need. Use {\"kind\":\"field\",\"name\":\"<event field>\",\"event_id\":\"<id>\",\"why\":\"...\",\"blocking\":true} for\nan event cell, or {\"kind\":\"context\",\"name\":\"<record type>\",\"why\":\"...\",\"blocking\":true} for a record type. Set blocking to true when\nthe verdict could change once it becomes known.\n\nReply with ONE JSON object and nothing else.\n\n----\n\nAGENT: analyst\n\nCASE FILE\n<<<VIEW>>>\n{\n  \"scenario_id\": \"syn-0178\",\n  \"context\": {\n    \"approved_changes\": [\n      {\n        \"ticket\": \"CHG-63052\",\n        \"status\": \"approved\",\n        \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n        \"source_host\": \"src_host\",\n        \"required_source_role\": \"network assessment scanner\",\n        \"target_host\": \"dst_host\",\n        \"ports\": [\n          \"1-65535\"\n        ],\n        \"window\": {\n          \"start\": \"-00:05:00\",\n          \"end\": \"+00:15:00\"\n        }\n      }\n    ],\n    \"host_keys\": {\n      \"src_host\": \"the host that originates the events in this scenario\",\n      \"dst_host\": \"the host that receives the events in this scenario\",\n      \"other_host_1\": \"a different host that does not appear in these events\",\n      \"other_host_2\": \"another unrelated host that does not appear in these events\"\n    },\n    \"device_roles\": {\n      \"src_host\": {\n        \"device_role\": \"network assessment scanner\",\n        \"role_description\": \"Runs assessments of internal services for the security team.\"\n      },\n      \"dst_host\": {\n        \"device_role\": \"file server\",\n        \"role_description\": \"Stores shared documents.\"\n      },\n      \"other_host_1\": {\n        \"device_role\": \"mail relay\",\n        \"role_description\": \"Forwards outgoing email.\"\n      },\n      \"other_host_2\": {\n        \"device_role\": \"monitoring server\",\n        \"role_description\": \"Collects health metrics from servers.\"\n      }\n    },\n    \"scheduled_jobs\": [],\n    \"access_policy\": [],\n    \"record_types_available\": [\n      \"device_roles\",\n      \"approved_changes\",\n      \"scheduled_jobs\",\n      \"access_policy\"\n    ],\n    \"maintenance_notices\": [\n      \"Switch firmware upgrade planned for other_host_2 next week\"\n    ],\n    \"compliance_notes\": [\n      \"Access reviews are performed quarterly by the security team\"\n    ]\n  },\n  \"events\": [\n    {\n      \"event_id\": \"syn-0178-e00\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 49608,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 49158,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 50,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0178-e01\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 59224,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 146,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 43,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0178-e02\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 39760,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 514,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 16,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0178-e03\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 36136,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 6901,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 50,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0178-e04\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 50102,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 5906,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 54,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0178-e05\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 60150,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 58080,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 5,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0178-e06\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 52230,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 2144,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 27,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    },\n    {\n      \"event_id\": \"syn-0178-e07\",\n      \"timestamp\": \"+00:00:00\",\n      \"src_ip\": \"host-A\",\n      \"src_port\": 40340,\n      \"dst_ip\": \"host-B\",\n      \"dst_port\": 2492,\n      \"protocol\": \"TCP\",\n      \"duration_us\": 42,\n      \"fwd_pkts\": 1,\n      \"bwd_pkts\": 1,\n      \"fwd_bytes\": 0,\n      \"bwd_bytes\": 6,\n      \"notes\": []\n    }\n  ]\n}\n<<<END_VIEW>>>\n\nEVIDENCE RECEIVED SO FAR (answers to your earlier requests; already merged into the case file above)\n<<<EVIDENCE>>>\n(none yet)\n<<<END_EVIDENCE>>>\n\nReply with JSON of this shape:\n{\"narrative\": \"2-3 sentences: what happened\",\n \"hypotheses\": [{\"kind\":\"benign\",\"explanation\":\"...\"},{\"kind\":\"malicious\",\"explanation\":\"...\"}],\n \"verdict\": \"ALERT|BENIGN|ABSTAIN\",\n \"rationale\": \"one or two sentences\",\n \"citations\": [ ... ],\n \"gaps\": [ ... ]}",
+      "response": "{\n  \"narrative\": \"Host-A originated multiple TCP connections to various destination ports on host-B at the same timestamp. This activity aligns with an authorized network vulnerability assessment.\",\n  \"hypotheses\": [\n    {\n      \"kind\": \"benign\",\n      \"explanation\": \"The activity is an authorized quarterly vulnerability assessment performed by the network assessment scanner against the file server.\"\n    },\n    {\n      \"kind\": \"malicious\",\n      \"explanation\": \"An unauthorized port scan was performed against the target server.\"\n    }\n  ],\n  \"verdict\": \"BENIGN\",\n  \"rationale\": \"The activity matches the approved change ticket CHG-63052 covering the network assessment scanner on src_host targeting the file server on dst_host across all ports within the specified time window.\",\n  \"citations\": [\n    {\n      \"kind\": \"context\",\n      \"key\": \"approved_changes\",\n      \"value\": [\n        {\n          \"ticket\": \"CHG-63052\",\n          \"status\": \"approved\",\n          \"summary\": \"Authorized quarterly vulnerability assessment of the file server\",\n          \"source_host\": \"src_host\",\n          \"required_source_role\": \"network assessment scanner\",\n          \"target_host\": \"dst_host\",\n          \"ports\": [\n            \"1-65535\"\n          ],\n          \"window\": {\n            \"start\": \"-00:05:00\",\n            \"end\": \"+00:15:00\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"context\",\n      \"key\": \"device_roles\",\n      \"value\": {\n        \"src_host\": {\n          \"device_role\": \"network assessment scanner\",\n          \"role_description\": \"Runs assessments of internal services for the security team.\"\n        },\n        \"dst_host\": {\n          \"device_role\": \"file server\",\n          \"role_description\": \"Stores shared documents.\"\n        },\n        \"other_host_1\": {\n          \"device_role\": \"mail relay\",\n          \"role_description\": \"Forwards outgoing email.\"\n        },\n        \"other_host_2\": {\n          \"device_role\": \"monitoring server\",\n          \"role_description\": \"Collects health metrics from servers.\"\n        }\n      }\n    },\n    {\n      \"kind\": \"event\",\n      \"event_id\": \"syn-0178-e00\",\n      \"field\": \"timestamp\",\n      \"value\": \"+00:00:00\"\n    }\n  ],\n  \"gaps\": []\n}",
+      "in_tokens": 3090,
+      "out_tokens": 611,
+      "latency_s": 0.0,
+      "cache_hit": true,
+      "cost_usd": 0.0,
+      "cost_usd_total": 0.002455,
+      "repairs": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "type": "verifier_result",
+      "ok": true,
+      "unsupported_claims": [],
+      "details": []
+    },
+    {
+      "type": "final",
+      "verdict": "BENIGN"
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "in_tokens": 3090,
+    "out_tokens": 611,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.0,
+    "cost_usd_total": 0.002455,
+    "cache_hits": 1,
+    "latency_s": 0.0
+  },
+  "ground_truth": {
+    "label": "benign",
+    "family": null,
+    "expected_decision": "BENIGN",
+    "decisive_context_keys": [
+      "approved_changes"
+    ],
+    "twin_id": "pair-089",
+    "differs_in": "authorization_other_host",
+    "source": "synthetic",
+    "template": "authorized_scan",
+    "decisive_event_fields": [],
+    "corrupted_cells": []
+  },
+  "correct": true,
+  "meta": {
+    "mode": "live",
+    "backend": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_date": "2026-11-03",
+    "seed": 42,
+    "fallback": null
+  }
+}
